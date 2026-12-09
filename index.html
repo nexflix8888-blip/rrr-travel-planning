@@ -809,7 +809,8 @@
     async function pushStateToFirebase(manual = false) {
       try {
         setSyncBadge("syncing", "⬆️ 上傳雲端...");
-        const res = await fetch(FIREBASE_DB_URL, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ updatedAt: Date.now(), appState }) });
+        const payload = Object.assign({}, appState, { updatedAt: Date.now() });
+        const res = await fetch(FIREBASE_DB_URL, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         if (!res.ok) throw new Error("HTTP " + res.status);
         setSyncBadge("ok", "☁️ 雙人已同步");
         if (manual) showToast("✅ 已成功強制上傳至雲端");
@@ -825,13 +826,18 @@
         const res = await fetch(FIREBASE_DB_URL);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        if (data && data.appState && Array.isArray(data.appState.trips) && data.appState.trips.length > 0) {
-          isSyncingFromCloud = true; appState = data.appState;
+        const incoming = (data && data.appState) ? data.appState : data;
+        if (incoming && Array.isArray(incoming.trips) && incoming.trips.length > 0) {
+          isSyncingFromCloud = true;
+          appState = incoming;
           localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
-          renderAll(); isSyncingFromCloud = false;
+          renderAll();
+          isSyncingFromCloud = false;
           setSyncBadge("ok", "☁️ 雙人已同步");
           if (manual) showToast("✅ 已從雲端載入最新行程");
-        } else if (manual) { await pushStateToFirebase(true); }
+        } else if (manual) {
+          await pushStateToFirebase(true);
+        }
       } catch (err) {
         setSyncBadge("error", "⚠️ 雲端連線異常");
         if (manual) showToast("⚠️ 無法讀取雲端資料，目前使用本機快取");
