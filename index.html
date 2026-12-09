@@ -2,10 +2,10 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>福岡・釜山 9日雙城慢旅｜行程・購物・門票・氣象・匯率</title>
+  <title>福岡・釜山 9日雙城慢旅｜行程及地圖・購物・門票・氣象・匯率</title>
   <style>
     :root {
       --bg-body: #F7F5F0;
@@ -69,14 +69,22 @@
 
     html {
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     body {
       background-color: var(--bg-body);
       color: var(--text-main);
       transition: background-color 0.2s ease, color 0.2s ease;
-      padding-bottom: calc(74px + env(safe-area-inset-bottom));
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+      width: 100%;
+      max-width: 100%;
       overflow-x: hidden;
+      position: relative;
     }
 
     /* Top Bar */
@@ -84,8 +92,9 @@
       position: sticky; top: 0; z-index: 120;
       background: var(--bg-nav); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color); padding: 9px 12px;
+      width: 100%;
     }
-    .topbar-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .topbar-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
     .topbar-title-area { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; }
     .topbar-title { font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .topbar-right-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
@@ -127,27 +136,27 @@
     .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
     .icon-btn.accent-outline { border: 1px dashed var(--accent); background: var(--accent-soft); color: var(--accent); }
 
-    /* Layout */
-    .page-container { max-width: 1200px; margin: 0 auto; padding: 12px 14px 24px; }
-    .tab-view { display: none; }
+    /* Layout - Anti-Zoom / Anti-Overflow Guard */
+    .page-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 12px 14px 24px; overflow-x: hidden; }
+    .tab-view { display: none; width: 100%; min-width: 0; }
     .tab-view.active { display: block; }
 
     /* Itinerary & Map */
-    .day-scroll-header { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-sub); margin-bottom: 6px; padding: 0 2px; gap: 8px; }
-    .day-scroll-hint { color: var(--accent); font-weight: 700; animation: nudgeRight 1.6s infinite ease-in-out; }
+    .day-scroll-header { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-sub); margin-bottom: 6px; padding: 0 2px; gap: 8px; min-width: 0; }
+    .day-scroll-hint { color: var(--accent); font-weight: 700; animation: nudgeRight 1.6s infinite ease-in-out; white-space: nowrap; }
     .day-scroll-hint.hidden { opacity: 0; pointer-events: none; }
     @keyframes nudgeRight { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
 
     .jump-today-btn { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; cursor: pointer; white-space: nowrap; }
 
-    .day-nav-wrapper { position: relative; margin-bottom: 10px; }
+    .day-nav-wrapper { position: relative; margin-bottom: 10px; width: 100%; min-width: 0; overflow: hidden; }
     .day-nav-wrapper::after {
       content: ''; position: absolute; top: 0; right: 0; bottom: 8px; width: 34px;
       background: linear-gradient(to right, rgba(247, 245, 240, 0), var(--bg-body)); pointer-events: none;
     }
     .day-nav-wrapper.at-end::after { opacity: 0; }
 
-    .day-nav-strip { display: flex; overflow-x: auto; gap: 8px; padding: 0 26px 8px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .day-nav-strip { display: flex; overflow-x: auto; gap: 8px; padding: 0 26px 8px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; width: 100%; }
     .day-nav-strip::-webkit-scrollbar { display: none; }
 
     .day-pill-card {
@@ -164,34 +173,45 @@
     .day-pill-city-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 78px; }
     .day-pill-card.active .day-pill-bottom { color: rgba(255, 255, 255, 0.92); }
 
-    .itinerary-map-grid { display: grid; grid-template-columns: 1fr 410px; gap: 16px; align-items: start; }
-    @media (max-width: 960px) { .itinerary-map-grid { grid-template-columns: 1fr; gap: 14px; } }
+    .itinerary-map-grid { display: grid; grid-template-columns: minmax(0, 1fr) 410px; gap: 16px; align-items: start; width: 100%; min-width: 0; }
+    @media (max-width: 960px) { .itinerary-map-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+    #itineraryContainer { width: 100%; min-width: 0; }
 
-    .panel { background: var(--bg-panel); border-radius: 14px; border: 1px solid var(--border-color); box-shadow: var(--shadow); padding: 15px; overflow: hidden; }
+    .panel { background: var(--bg-panel); border-radius: 14px; border: 1px solid var(--border-color); box-shadow: var(--shadow); padding: 15px; overflow: hidden; width: 100%; min-width: 0; }
 
-    .day-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); }
-    .day-title-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: 1; }
-    .day-badge { background: var(--accent); color: #FFF; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .day-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); min-width: 0; }
+    .day-title-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: 1; min-width: 0; }
+    .day-badge { background: var(--accent); color: #FFF; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; flex-shrink: 0; }
     .day-heading { font-size: 16px; font-weight: 700; }
-    .day-subcity { font-size: 14px; font-weight: 600; color: var(--text-sub); }
+    .day-subcity { font-size: 14px; font-weight: 600; color: var(--text-sub); word-break: break-word; }
     .day-header-edit-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; }
 
-    .day-tag-filter-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
-    .day-tag-filter-strip::-webkit-scrollbar { display: none; }
+    /* Unified Single Filter Bar (Used in both Itinerary & Shopping) */
+    .unified-filter-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px; background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 7px 10px; width: 100%; min-width: 0;
+    }
+    .unified-filter-select {
+      flex: 1; min-width: 0; background: var(--bg-panel); color: var(--text-main);
+      border: 1px solid var(--border-color); border-radius: 8px;
+      padding: 7px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .filter-count-pill { font-size: 11.5px; font-weight: 700; color: var(--text-sub); white-space: nowrap; flex-shrink: 0; }
 
     .linked-shop-banner {
       background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 9px;
       padding: 8px 11px; margin-bottom: 11px; display: flex; justify-content: space-between;
-      align-items: center; gap: 8px; font-size: 12.5px; cursor: pointer;
+      align-items: center; gap: 8px; font-size: 12.5px; cursor: pointer; word-break: break-word;
     }
 
     .add-btn, .btn-confirm { background: var(--accent); color: #FFF; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .add-btn { padding: 6px 11px; font-size: 12.5px; }
-    .btn-confirm { padding: 7px 15px; font-size: 13px; }
+    .add-btn { padding: 6px 11px; font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
+    .btn-confirm { padding: 8px 16px; font-size: 13.5px; }
 
-    .spot-list, .prep-list { display: flex; flex-direction: column; gap: 11px; }
+    .spot-list, .prep-list { display: flex; flex-direction: column; gap: 11px; width: 100%; min-width: 0; }
 
-    .spot-card, .prep-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 13px 14px; overflow: hidden; }
+    .spot-card, .prep-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 13px 14px; overflow: hidden; width: 100%; min-width: 0; }
     .spot-card.next-up { border: 2px solid var(--accent); box-shadow: 0 3px 12px rgba(224, 122, 95, 0.14); }
     .spot-card.done, .prep-item.done { background: var(--done-bg); opacity: 0.74; border: 1px solid var(--border-color); box-shadow: none; }
     .spot-card.done .spot-title, .prep-item.done .prep-title { text-decoration: line-through; color: var(--done-text); }
@@ -216,14 +236,14 @@
     .tax-free-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #E6F6EC; color: #2F855A; border: 1px solid #9AE6B4; }
     body.dark-mode .tax-free-badge { background: #1D3829; color: #9AE6B4; border-color: #2F855A; }
 
-    .spot-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.4; }
-    .spot-address-line { font-size: 12px; color: var(--text-sub); margin-bottom: 4px; }
+    .spot-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.4; word-break: break-word; }
+    .spot-address-line { font-size: 12px; color: var(--text-sub); margin-bottom: 4px; word-break: break-word; }
     .spot-mapcode-pill {
       display: inline-block; font-size: 11.5px; font-weight: 700; color: #2B6CB0;
-      background: #E6F0FA; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; cursor: pointer;
+      background: #E6F0FA; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; cursor: pointer; word-break: break-all;
     }
     body.dark-mode .spot-mapcode-pill { background: #1E334A; color: #90CDF4; }
-    .spot-note { font-size: 13px; color: var(--text-sub); line-height: 1.55; white-space: pre-line; }
+    .spot-note { font-size: 13px; color: var(--text-sub); line-height: 1.55; white-space: pre-line; word-break: break-word; }
 
     .multi-img-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .multi-img-grid img { width: 96px; height: 96px; border-radius: 8px; border: 1px solid var(--border-color); object-fit: cover; cursor: pointer; background: var(--bg-panel); }
@@ -246,10 +266,12 @@
 
     .mini-btn {
       background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-sub);
-      font-size: 11.5px; padding: 5px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+      font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 7px; cursor: pointer; white-space: nowrap;
     }
     .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .mini-btn.del:hover { border-color: #E53E3E; color: #E53E3E; }
+    .mini-btn.del { color: #C53030; border-color: #FEB2B2; }
+    body.dark-mode .mini-btn.del { color: #FEB2B2; border-color: #742A2A; }
+    .mini-btn.del:hover { background: #FDE8E8; border-color: #E53E3E; color: #E53E3E; }
     .mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .move-day-select {
@@ -258,13 +280,13 @@
     }
 
     /* Map Panel */
-    .map-sticky-desktop { position: sticky; top: 64px; }
+    .map-sticky-desktop { position: sticky; top: 64px; width: 100%; min-width: 0; }
     @media (max-width: 960px) { .map-sticky-desktop { position: static; } }
     .map-engine-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #E6F0FA; color: #2B6CB0; }
-    .map-info-bar { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; font-size: 12.5px; }
+    .map-info-bar { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; font-size: 12.5px; word-break: break-word; }
     .map-loc-name { font-weight: 700; color: var(--accent); margin-bottom: 2px; }
     .map-frame-wrap { width: 100%; height: 340px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-card); }
-    .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
+    .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
     .map-external-links { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
     .external-map-link {
       display: block; text-align: center; text-decoration: none; font-size: 12.5px; font-weight: 700;
@@ -282,24 +304,16 @@
       margin-bottom: 12px; display: flex; flex-direction: column; gap: 9px;
     }
     .budget-split-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .budget-stat-box { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 10px; }
+    .budget-stat-box { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 10px; min-width: 0; }
     .budget-stat-label { font-size: 11px; color: var(--text-sub); font-weight: 700; }
-    .budget-stat-num { font-size: 15.5px; font-weight: 800; margin-top: 2px; }
+    .budget-stat-num { font-size: 15.5px; font-weight: 800; margin-top: 2px; word-break: break-all; }
     .budget-stat-num.paid { color: #2F855A; }
     .budget-stat-num.tax { color: #2B6CB0; }
     .budget-stat-num.pending { color: var(--accent); }
     body.dark-mode .budget-stat-num.paid { color: #9AE6B4; }
     body.dark-mode .budget-stat-num.tax { color: #90CDF4; }
 
-    .shop-filter-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 12px; background: var(--bg-card); border: 1px solid var(--border-color);
-      border-radius: 10px; padding: 7px 10px;
-    }
-    .shop-filter-select { flex: 1; background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .shop-count-pill { font-size: 11.5px; font-weight: 700; color: var(--text-sub); white-space: nowrap; }
-
-    .prep-row { display: flex; align-items: flex-start; gap: 9px; }
+    .prep-row { display: flex; align-items: flex-start; gap: 9px; width: 100%; min-width: 0; }
     .prep-check { accent-color: var(--accent); width: 18px; height: 18px; margin-top: 2px; cursor: pointer; flex-shrink: 0; }
     .prep-content { flex: 1; min-width: 0; }
     .prep-top-badges { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
@@ -307,13 +321,13 @@
     .proxy-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #EFE9FA; color: #6B46C1; border: 1px solid #D6BCFA; }
     body.dark-mode .proxy-badge { background: #2D2242; color: #D6BCFA; border-color: #6B46C1; }
     .date-badge { font-size: 11px; color: var(--text-sub); }
-    .prep-title { font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+    .prep-title { font-size: 14.5px; font-weight: 700; line-height: 1.4; word-break: break-word; }
     .prep-price-box { margin-top: 6px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .prep-orig-price { font-size: 13.5px; font-weight: 700; }
     .prep-tax-deduct { font-size: 12px; font-weight: 700; color: #2B6CB0; background: #E6F0FA; padding: 2px 7px; border-radius: 5px; }
     body.dark-mode .prep-tax-deduct { background: #1E334A; color: #90CDF4; }
     .prep-hkd-conv { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; font-size: 12px; }
-    .prep-note { font-size: 12.5px; color: var(--text-sub); margin-top: 4px; line-height: 1.45; white-space: pre-line; }
+    .prep-note { font-size: 12.5px; color: var(--text-sub); margin-top: 4px; line-height: 1.45; white-space: pre-line; word-break: break-word; }
 
     .prep-links-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .ext-url-btn, .tax-co-btn { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; text-decoration: none; }
@@ -363,30 +377,76 @@
     .fx-res-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 13px 14px; display: flex; justify-content: space-between; align-items: center; }
     .fx-res-box.highlight { background: var(--accent-soft); border-color: var(--accent); }
 
-    /* Forms */
-    .edit-form { display: flex; flex-direction: column; gap: 10px; width: 100%; overflow: hidden; }
-    .form-field-group { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
-    .form-sublabel { font-size: 11.5px; font-weight: 700; color: var(--text-sub); }
+    /* Redesigned Forms, Shopping Payment Grid & QR Upload Box */
+    .edit-form { display: flex; flex-direction: column; gap: 11px; width: 100%; overflow: hidden; }
+    .form-field-group { display: flex; flex-direction: column; gap: 5px; width: 100%; min-width: 0; }
+    .form-sublabel { font-size: 12px; font-weight: 700; color: var(--text-sub); }
     .edit-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; min-width: 0; }
+    .edit-grid-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+
     .edit-input, .edit-select, .edit-textarea {
       width: 100%; max-width: 100%; min-width: 0; display: block;
       background: var(--bg-panel); color: var(--text-main);
-      border: 1px solid var(--border-color); border-radius: 8px;
-      padding: 8px 10px; font-size: 14px; font-family: inherit;
+      border: 1px solid var(--border-color); border-radius: 9px;
+      padding: 9px 11px; font-size: 14.5px; font-family: inherit;
     }
-    input[type="date"].edit-input { -webkit-appearance: none; appearance: none; min-height: 38px; }
+    .edit-select { min-height: 40px; }
+    input[type="date"].edit-input { -webkit-appearance: none; appearance: none; min-height: 40px; }
     .edit-textarea.large-note { min-height: 92px; resize: vertical; }
     .edit-textarea { min-height: 54px; resize: vertical; }
-    .qr-edit-list { display: flex; flex-direction: column; gap: 7px; background: var(--bg-panel); padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); width: 100%; }
-    .qr-edit-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; padding: 5px 7px; background: var(--bg-card); border-radius: 6px; }
+
+    /* Redesigned Spacious QR Code & Media Card */
+    .qr-edit-list {
+      display: flex; flex-direction: column; gap: 10px;
+      background: var(--bg-panel); padding: 11px; border-radius: 10px;
+      border: 1px solid var(--border-color); width: 100%;
+    }
+    .qr-edit-card {
+      display: flex; flex-direction: column; gap: 9px;
+      padding: 10px; background: var(--bg-card);
+      border: 1px solid var(--border-color); border-radius: 9px; width: 100%;
+    }
+    .qr-edit-card-top {
+      display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
+    }
+    .qr-edit-card-top img {
+      width: 52px; height: 52px; object-fit: contain; background: #FFF;
+      border-radius: 6px; border: 1px solid var(--border-color); flex-shrink: 0;
+    }
+    .qr-edit-card-info {
+      flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; word-break: break-word;
+    }
+    .qr-edit-card-actions {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%;
+    }
+    .qr-edit-card-actions .mini-btn {
+      width: 100%; text-align: center; padding: 7px 10px; font-size: 12.5px;
+    }
+    .qr-add-panel {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 10px; background: var(--accent-soft);
+      border: 1px dashed var(--accent); border-radius: 9px; width: 100%;
+    }
+    .file-picker-input {
+      width: 100%; font-size: 13px; padding: 7px 8px;
+      background: var(--bg-panel); border: 1px solid var(--border-color);
+      border-radius: 8px; color: var(--text-main);
+    }
+    .qr-add-full-btn {
+      width: 100%; padding: 9px 12px; border-radius: 8px;
+      background: var(--accent); color: #FFF; border: none;
+      font-size: 13px; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .qr-add-full-btn:hover { background: var(--accent-hover); }
+
     .edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
-    .btn-cancel { background: transparent; color: var(--text-sub); border: 1px solid var(--border-color); padding: 7px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+    .btn-cancel { background: transparent; color: var(--text-sub); border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 8px; font-size: 13.5px; cursor: pointer; }
 
     /* Quick Info & Bottom Nav */
     .quick-info-block { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
     .quick-info-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .quick-info-title { font-size: 13.5px; font-weight: 800; color: var(--accent); }
-    .quick-info-body { font-size: 12.5px; line-height: 1.5; white-space: pre-line; color: var(--text-main); }
+    .quick-info-body { font-size: 12.5px; line-height: 1.5; white-space: pre-line; color: var(--text-main); word-break: break-word; }
 
     .bottom-tab-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
@@ -394,6 +454,7 @@
       border-top: 1px solid var(--border-color);
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+      width: 100%;
     }
     .bottom-tab-inner { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .bottom-nav-btn {
@@ -501,7 +562,7 @@
 
   <main class="page-container">
 
-    <!-- 分頁 1：行程・地圖 -->
+    <!-- 分頁 1：行程及地圖 -->
     <section class="tab-view active" id="view-itinerary">
       <div class="day-scroll-header">
         <div style="display:flex; align-items:center; gap:6px;">
@@ -581,9 +642,9 @@
           </div>
         </div>
 
-        <div class="shop-filter-bar">
+        <div class="unified-filter-bar">
           <span style="font-size:12.5px; font-weight:700; color:var(--text-sub); white-space:nowrap;">🔍 篩選：</span>
-          <select class="shop-filter-select" id="shopFilterSelect">
+          <select class="unified-filter-select" id="shopFilterSelect">
             <option value="ALL">全部項目</option>
             <optgroup label="購買狀態與付款">
               <option value="UNDONE">🛒 尚未購買</option>
@@ -596,7 +657,7 @@
             </optgroup>
             <optgroup label="商品與行前分類標籤" id="shopFilterTagGroup"></optgroup>
           </select>
-          <span class="shop-count-pill" id="shopFilterCountLabel">0 項</span>
+          <span class="filter-count-pill" id="shopFilterCountLabel">0 項</span>
         </div>
 
         <div class="prep-list" id="prepList"></div>
@@ -620,7 +681,7 @@
             <button type="button" class="filter-chip" data-tfilter="UNUSED">🟢 未使用</button>
             <button type="button" class="filter-chip" data-tfilter="USED">☑️ 已使用</button>
           </div>
-          <span class="shop-count-pill" id="ticketsTotalBadge">共 0 張</span>
+          <span class="filter-count-pill" id="ticketsTotalBadge">共 0 張</span>
         </div>
 
         <div id="ticketsWalletContainer"></div>
@@ -722,7 +783,7 @@
     <div class="bottom-tab-inner">
       <button type="button" class="bottom-nav-btn active" data-target="view-itinerary">
         <span class="nav-ico">📅</span>
-        <span class="nav-lbl">行程・地圖</span>
+        <span class="nav-lbl">行程及地圖</span>
       </button>
       <button type="button" class="bottom-nav-btn" data-target="view-shopping">
         <span class="nav-ico">🛍️</span>
@@ -764,7 +825,7 @@
       </div>
       <div class="form-field-group">
         <label class="form-sublabel">選擇 QR Code 截圖或圖片</label>
-        <input type="file" accept="image/*" id="standaloneTicketFile" style="font-size:13px;" />
+        <input type="file" accept="image/*" id="standaloneTicketFile" class="file-picker-input" />
       </div>
       <div class="edit-actions">
         <button type="button" class="btn-cancel" data-close-modal="addTicketModal">取消</button>
@@ -821,8 +882,8 @@
         <label class="form-sublabel">旅程名稱</label>
         <input class="edit-input" id="newTripNameInput" placeholder="例如：2027 東京五日自由行" />
       </div>
-      <div class="edit-row">
-        <div class="form-field-group" style="flex:1;">
+      <div class="edit-grid-2col">
+        <div class="form-field-group">
           <label class="form-sublabel">主要地區</label>
           <select class="edit-select" id="newTripRegionSelect">
             <option value="fukuoka">日本・福岡 (JMA)</option>
@@ -833,7 +894,7 @@
             <option value="hongkong">香港 (HKO)</option>
           </select>
         </div>
-        <div class="form-field-group" style="width:90px;">
+        <div class="form-field-group">
           <label class="form-sublabel">天數</label>
           <input type="number" min="1" max="21" value="5" class="edit-input" id="newTripDaysCount" />
         </div>
@@ -1249,7 +1310,6 @@
       showToast(customMsg || `已複製：${str}`);
     }
 
-    // Safe CSP-compliant arithmetic evaluator (no Function/eval)
     function evaluateMathAmount(rawStr) {
       const cleaned = String(rawStr || '').replace(/,/g, '').replace(/\s+/g, '');
       if (!cleaned) return 0;
@@ -1553,7 +1613,6 @@
       try {
         const localTs = Number(workspace.updatedAt) || 0;
 
-        // 13-byte lightweight timestamp check first
         if (!forceOverride && localTs > 0) {
           const tsRes = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json?t=${Date.now()}`, { method: 'GET' }, 1);
           const cloudTs = Number(await tsRes.json()) || 0;
@@ -2047,7 +2106,7 @@
       compressImageToDataUrl(file, isQrCode).then(b64 => { if (b64) callback(b64); });
     }
 
-    // ================= 11. Itinerary & Map (Safe Event Delegation) =================
+    // ================= 11. Itinerary & Map (Safe Event Delegation + Anti-Zoom) =================
     const dayNavStripEl = $('dayNavStrip');
     const dayNavWrapperEl = $('dayNavWrapper');
     const dayScrollHintEl = $('dayScrollHint');
@@ -2216,13 +2275,22 @@
         </div>
       `;
 
+      const filteredCount = dayTagFilter === 'ALL'
+        ? day.items.length
+        : day.items.filter(s => s.tag === dayTagFilter).length;
+
+      // Consolidated Single Select Dropdown for Itinerary Tags
       const tagFilterHtml = `
-        <div class="day-tag-filter-strip">
-          <button type="button" class="filter-chip ${dayTagFilter === 'ALL' ? 'active' : ''}" data-it-action="filter-tag" data-tag="ALL">全部 (${day.items.length})</button>
-          ${ITINERARY_TAGS.map(t => {
-            const cnt = day.items.filter(s => s.tag === t).length;
-            return (cnt === 0 && dayTagFilter !== t) ? '' : `<button type="button" class="filter-chip ${dayTagFilter === t ? 'active' : ''}" data-it-action="filter-tag" data-tag="${t}">${t} (${cnt})</button>`;
-          }).join('')}
+        <div class="unified-filter-bar">
+          <span style="font-size:12.5px; font-weight:700; color:var(--text-sub); white-space:nowrap;">🏷️ 分類：</span>
+          <select class="unified-filter-select" data-it-change="filter-tag-select">
+            <option value="ALL" ${dayTagFilter === 'ALL' ? 'selected' : ''}>全部行程 (${day.items.length})</option>
+            ${ITINERARY_TAGS.map(t => {
+              const cnt = day.items.filter(s => s.tag === t).length;
+              return `<option value="${t}" ${dayTagFilter === t ? 'selected' : ''}>${t} (${cnt})</option>`;
+            }).join('')}
+          </select>
+          <span class="filter-count-pill">${filteredCount} 項</span>
         </div>
       `;
 
@@ -2250,37 +2318,39 @@
           cardsHtml += `
             <article class="spot-card" data-spot-id="${spot.id}">
               <div class="edit-form">
-                <div class="edit-row">
-                  <div class="form-field-group" style="flex:1;">
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
                     <span class="form-sublabel">開始時間</span>
                     <input class="edit-input" id="spot-start-${spot.id}" value="${escapeHtml(spot.startTime || '')}" />
                   </div>
-                  <div class="form-field-group" style="flex:1;">
+                  <div class="form-field-group">
                     <span class="form-sublabel">結束時間</span>
                     <input class="edit-input" id="spot-end-${spot.id}" value="${escapeHtml(spot.endTime || '')}" />
                   </div>
-                  <div class="form-field-group" style="width:100px;">
+                </div>
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
                     <span class="form-sublabel">分類 Tag</span>
                     <select class="edit-select" id="spot-tag-${spot.id}">
                       ${ITINERARY_TAGS.map(t => `<option value="${t}" ${spot.tag === t ? 'selected' : ''}>${t}</option>`).join('')}
                     </select>
                   </div>
-                </div>
-                <div class="edit-row" style="justify-content:space-between;">
-                  <div class="form-field-group" style="flex:1;">
-                    <span class="form-sublabel">行程項目標題</span>
-                    <input class="edit-input" id="spot-title-${spot.id}" value="${escapeHtml(spot.title)}" />
+                  <div class="form-field-group" style="justify-content:flex-end;">
+                    <label style="font-size:13.5px; font-weight:700; display:flex; align-items:center; gap:6px; min-height:40px; padding:0 6px; cursor:pointer;">
+                      <input type="checkbox" id="spot-res-${spot.id}" ${spot.reserved ? 'checked' : ''} style="accent-color:#F59E0B; width:18px; height:18px;" /> 🔔 已預約
+                    </label>
                   </div>
-                  <label style="font-size:13px; font-weight:700; display:flex; align-items:center; gap:5px; padding-top:16px; cursor:pointer;">
-                    <input type="checkbox" id="spot-res-${spot.id}" ${spot.reserved ? 'checked' : ''} style="accent-color:#F59E0B; width:17px; height:17px;" /> 🔔 已預約
-                  </label>
                 </div>
-                <div class="edit-row">
-                  <div class="form-field-group" style="flex:1; min-width:160px;">
+                <div class="form-field-group">
+                  <span class="form-sublabel">行程項目標題</span>
+                  <input class="edit-input" id="spot-title-${spot.id}" value="${escapeHtml(spot.title)}" />
+                </div>
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
                     <span class="form-sublabel">地圖地址 / 店名</span>
                     <input class="edit-input" id="spot-map-${spot.id}" value="${escapeHtml(spot.mapQuery || '')}" />
                   </div>
-                  <div class="form-field-group" style="flex:1; min-width:150px;">
+                  <div class="form-field-group">
                     <span class="form-sublabel">🚗 自駕 MapCode / 電話</span>
                     <input class="edit-input" id="spot-mapcode-${spot.id}" value="${escapeHtml(spot.mapCode || '')}" />
                   </div>
@@ -2293,46 +2363,49 @@
                   <span class="form-sublabel">📷 參考圖片</span>
                   <div class="qr-edit-list">
                     ${currentImgDraft ? `
-                      <div class="qr-edit-row">
-                        <div style="display:flex; align-items:center; gap:8px;">
-                          <img src="${getImageSrcSync(currentImgDraft)}" data-img-ref="${escapeHtml(currentImgDraft)}" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border-color);" />
-                          <span>已上傳參考圖片</span>
+                      <div class="qr-edit-card">
+                        <div class="qr-edit-card-top">
+                          <img src="${getImageSrcSync(currentImgDraft)}" data-img-ref="${escapeHtml(currentImgDraft)}" />
+                          <div class="qr-edit-card-info"><strong>已上傳參考圖片</strong></div>
                         </div>
-                        <div style="display:flex; gap:5px;">
-                          <button type="button" class="mini-btn" data-it-action="trigger-spot-img">更換</button>
-                          <button type="button" class="mini-btn del" data-it-action="remove-spot-img">✕ 刪除</button>
+                        <div class="qr-edit-card-actions">
+                          <button type="button" class="mini-btn" data-it-action="trigger-spot-img">🔄 更換圖片</button>
+                          <button type="button" class="mini-btn del" data-it-action="remove-spot-img">🗑️ 刪除圖片</button>
                         </div>
                       </div>
                     ` : ''}
-                    <input type="file" accept="image/*" id="spot-img-${spot.id}" data-it-file="spot-img" style="font-size:12px;" />
+                    <input type="file" accept="image/*" id="spot-img-${spot.id}" data-it-file="spot-img" class="file-picker-input" />
                   </div>
                 </div>
                 <div class="form-field-group">
                   <span class="form-sublabel">📱 電子票券 QR Code</span>
                   <div class="qr-edit-list">
-                    ${qrList.length === 0 ? '<span style="font-size:11.5px; color:var(--text-sub);">尚未加入 QR Code</span>' : qrList.map((qr, qIdx) => `
-                      <div class="qr-edit-row" data-qr-idx="${qIdx}">
-                        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                          <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" style="width:38px; height:38px; object-fit:contain; background:#FFF; border-radius:4px; border:1px solid var(--border-color);" />
-                          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><strong>QR ${qIdx + 1}</strong>：${escapeHtml(qr.label || '電子憑證')}</span>
+                    ${qrList.length === 0 ? '<span style="font-size:12px; color:var(--text-sub);">尚未加入 QR Code，可於下方新增：</span>' : qrList.map((qr, qIdx) => `
+                      <div class="qr-edit-card" data-qr-idx="${qIdx}">
+                        <div class="qr-edit-card-top">
+                          <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" />
+                          <div class="qr-edit-card-info">
+                            <strong>QR 憑證 #${qIdx + 1}</strong><br/>
+                            <span style="color:var(--text-sub);">${escapeHtml(qr.label || '電子憑證')}</span>
+                          </div>
                         </div>
-                        <div style="display:flex; gap:5px; flex-shrink:0;">
+                        <div class="qr-edit-card-actions">
                           <input type="file" accept="image/*" id="replace-spot-qr-${spot.id}-${qIdx}" data-it-file="replace-spot-qr" data-qr-idx="${qIdx}" style="display:none;" />
-                          <button type="button" class="mini-btn" data-it-action="trigger-replace-spot-qr" data-qr-idx="${qIdx}">更換</button>
-                          <button type="button" class="mini-btn del" data-it-action="remove-spot-qr" data-qr-idx="${qIdx}">✕ 刪除</button>
+                          <button type="button" class="mini-btn" data-it-action="trigger-replace-spot-qr" data-qr-idx="${qIdx}">🔄 更換 QR</button>
+                          <button type="button" class="mini-btn del" data-it-action="remove-spot-qr" data-qr-idx="${qIdx}">🗑️ 刪除 QR</button>
                         </div>
                       </div>
                     `).join('')}
-                    <div style="display:flex; gap:6px; align-items:center; margin-top:4px; flex-wrap:wrap;">
-                      <input type="text" class="edit-input" style="flex:1; min-width:110px;" id="new-qr-label-${spot.id}" placeholder="票券名稱（可選）" />
-                      <input type="file" accept="image/*" id="new-qr-file-${spot.id}" style="font-size:11px; flex:1; min-width:0;" />
-                      <button type="button" class="mini-btn" data-it-action="add-spot-qr">+ 加入 QR</button>
+                    <div class="qr-add-panel">
+                      <input type="text" class="edit-input" id="new-qr-label-${spot.id}" placeholder="輸入票券名稱或備註（可選）" />
+                      <input type="file" accept="image/*" id="new-qr-file-${spot.id}" class="file-picker-input" />
+                      <button type="button" class="qr-add-full-btn" data-it-action="add-spot-qr">+ 加入電子票券 QR Code</button>
                     </div>
                   </div>
                 </div>
                 <div class="edit-actions">
                   <button type="button" class="btn-cancel" data-it-action="cancel-spot">取消</button>
-                  <button type="button" class="btn-confirm" data-it-action="confirm-spot">確定</button>
+                  <button type="button" class="btn-confirm" data-it-action="confirm-spot">✓ 儲存行程</button>
                 </div>
               </div>
             </article>
@@ -2416,9 +2489,6 @@
         saveWorkspace(`DAY:${day.id}`);
         renderDayNavStrip(false);
         renderSingleDayItinerary();
-      } else if (action === 'filter-tag') {
-        dayTagFilter = actEl.dataset.tag;
-        renderSingleDayItinerary();
       } else if (action === 'goto-shop') {
         switchBottomTab('view-shopping');
       } else if (action === 'add-spot') {
@@ -2455,6 +2525,7 @@
           const ref = storeImageAsset(b64, true);
           (tempQrDrafts[spot.id] ||= []).push({ label, data: ref, used: false });
           renderSingleDayItinerary();
+          showToast('✅ 已加入 QR Code');
         }
       } else if (action === 'trigger-replace-spot-qr' && spot) {
         $(`replace-spot-qr-${spot.id}-${actEl.dataset.qrIdx}`)?.click();
@@ -2540,6 +2611,13 @@
       const trip = getActiveTrip();
       const day = trip.days.find(d => d.id === selectedDayId);
       if (!day) return;
+
+      if (e.target.dataset.itChange === 'filter-tag-select') {
+        dayTagFilter = e.target.value;
+        renderSingleDayItinerary();
+        return;
+      }
+
       const card = e.target.closest('.spot-card');
       const spotId = card?.dataset.spotId;
       const spot = spotId ? day.items.find(s => s.id === spotId) : null;
@@ -2580,7 +2658,7 @@
       if (img) openScannerLightbox(img.dataset.imgRef || img.src, img.dataset.qrLabel);
     });
 
-    // ================= 12. Shopping List (Safe Event Delegation) =================
+    // ================= 12. Shopping List (Safe Event Delegation + Spacious Payment & QR UI) =================
     function initShopFilterDropdown() {
       const tagGroup = $('shopFilterTagGroup');
       if (!tagGroup) return;
@@ -2717,63 +2795,63 @@
           return `
             <div class="prep-item" data-prep-id="${item.id}">
               <div class="edit-form">
-                <div class="edit-row">
-                  <div class="form-field-group" style="flex:1; min-width:95px;">
-                    <span class="form-sublabel">分類標籤</span>
-                    <select class="edit-select" id="prep-cat-${item.id}" data-prep-change="toggle-proxy">
-                      ${SHOPPING_TAGS.map(c => `<option value="${c}" ${item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
-                    </select>
-                  </div>
-                  <div class="form-field-group" style="flex:1; min-width:95px;">
-                    <span class="form-sublabel">付款方式</span>
+                <div class="form-field-group">
+                  <span class="form-sublabel">🏷️ 分類標籤</span>
+                  <select class="edit-select" id="prep-cat-${item.id}" data-prep-change="toggle-proxy">
+                    ${SHOPPING_TAGS.map(c => `<option value="${c}" ${item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
+                    <span class="form-sublabel">💳 付款方式</span>
                     <select class="edit-select" id="prep-pay-${item.id}">
                       <option value="信用卡" ${(item.payment || '信用卡') === '信用卡' ? 'selected' : ''}>💳 信用卡</option>
                       <option value="現金" ${item.payment === '現金' ? 'selected' : ''}>💵 現金</option>
                     </select>
                   </div>
-                  <div class="form-field-group" style="flex:1; min-width:90px;">
-                    <span class="form-sublabel">付款人</span>
+                  <div class="form-field-group">
+                    <span class="form-sublabel">👤 付款人</span>
                     <select class="edit-select" id="prep-payer-${item.id}">
                       <option value="我" ${(item.payer || '我') === '我' ? 'selected' : ''}>👤 我</option>
                       <option value="旅伴" ${item.payer === '旅伴' ? 'selected' : ''}>👫 旅伴</option>
                     </select>
                   </div>
                 </div>
-                <div class="edit-row" id="prep-proxy-box-${item.id}" style="display:${item.category === '代購' ? 'flex' : 'none'}; background:var(--bg-panel); padding:8px; border-radius:8px; border:1px dashed #6B46C1;">
-                  <div class="form-field-group" style="flex:1; min-width:120px;">
+                <div class="edit-row" id="prep-proxy-box-${item.id}" style="display:${item.category === '代購' ? 'flex' : 'none'}; background:var(--bg-panel); padding:10px; border-radius:9px; border:1px dashed #6B46C1;">
+                  <div class="form-field-group" style="flex:1; min-width:140px;">
                     <span class="form-sublabel">🤝 代購對象（朋友姓名）</span>
                     <input class="edit-input" id="prep-proxy-for-${item.id}" placeholder="例如：阿明 / 表妹" value="${escapeHtml(item.proxyFor || '')}" />
                   </div>
-                  <label style="font-size:12.5px; font-weight:700; display:flex; align-items:center; gap:5px; padding-top:16px; cursor:pointer; color:#6B46C1;">
-                    <input type="checkbox" id="prep-proxy-paid-${item.id}" ${item.proxyPaid ? 'checked' : ''} style="accent-color:#6B46C1; width:17px; height:17px;" /> 💰 對方已轉帳回款
+                  <label style="font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px; padding-top:14px; cursor:pointer; color:#6B46C1;">
+                    <input type="checkbox" id="prep-proxy-paid-${item.id}" ${item.proxyPaid ? 'checked' : ''} style="accent-color:#6B46C1; width:18px; height:18px;" /> 💰 對方已轉帳回款
                   </label>
                 </div>
-                <div class="edit-row">
-                  <div class="form-field-group" style="width:92px; flex-shrink:0;">
-                    <span class="form-sublabel">貨幣</span>
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
+                    <span class="form-sublabel">💱 貨幣</span>
                     <select class="edit-select" id="prep-cur-${item.id}">
                       ${['JPY','KRW','HKD'].map(cur => `<option value="${cur}" ${(item.currency || 'JPY') === cur ? 'selected' : ''}>${cur}</option>`).join('')}
                     </select>
                   </div>
-                  <div class="form-field-group" style="flex:1; min-width:110px;">
+                  <div class="form-field-group">
                     <span class="form-sublabel">含稅原價（支援算式）</span>
                     <input type="text" inputmode="decimal" class="edit-input" style="font-size:15px; font-weight:700;" id="prep-price-${item.id}" value="${item.price ?? ''}" />
                   </div>
-                  <div class="form-field-group" style="flex:1; min-width:110px;">
-                    <span class="form-sublabel">🧾 退稅金額（自動扣減）</span>
-                    <input type="text" inputmode="decimal" class="edit-input" style="font-size:15px; font-weight:700; color:#2B6CB0;" id="prep-tax-${item.id}" value="${item.taxRefund || ''}" />
-                  </div>
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">🧾 退稅金額（自動扣減）</span>
+                  <input type="text" inputmode="decimal" class="edit-input" style="font-size:15px; font-weight:700; color:#2B6CB0;" id="prep-tax-${item.id}" value="${item.taxRefund || ''}" />
                 </div>
                 <div class="form-field-group">
                   <span class="form-sublabel">🏛️ 退稅公司 / 退稅管道</span>
                   <select class="edit-select" id="prep-tax-co-${item.id}">${taxCoOptions}</select>
                 </div>
-                <div class="edit-row">
-                  <div class="form-field-group" style="flex:1; min-width:130px;">
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
                     <span class="form-sublabel">購買日期</span>
                     <input type="date" class="edit-input" id="prep-date-${item.id}" value="${escapeHtml(item.buyDate || '')}" />
                   </div>
-                  <div class="form-field-group" style="flex:1; min-width:130px;">
+                  <div class="form-field-group">
                     <span class="form-sublabel">📅 關聯行程天數</span>
                     <select class="edit-select" id="prep-linked-day-${item.id}"><option value="">不指定天數</option>${dayOptions}</select>
                   </div>
@@ -2794,21 +2872,21 @@
                   <span class="form-sublabel">📷 參考圖片</span>
                   <div class="qr-edit-list">
                     ${imgDrafts.map((src, iIdx) => `
-                      <div class="qr-edit-row">
-                        <div style="display:flex; align-items:center; gap:8px;">
-                          <img src="${getImageSrcSync(src)}" data-img-ref="${escapeHtml(src)}" style="width:44px; height:44px; object-fit:cover; border-radius:6px; border:1px solid var(--border-color);" />
-                          <span>圖片 #${iIdx + 1}</span>
+                      <div class="qr-edit-card">
+                        <div class="qr-edit-card-top">
+                          <img src="${getImageSrcSync(src)}" data-img-ref="${escapeHtml(src)}" />
+                          <div class="qr-edit-card-info"><strong>參考圖片 #${iIdx + 1}</strong></div>
                         </div>
-                        <div style="display:flex; gap:5px;">
+                        <div class="qr-edit-card-actions">
                           <input type="file" accept="image/*" id="replace-prep-img-${item.id}-${iIdx}" data-prep-file="replace-img" data-idx="${iIdx}" style="display:none;" />
-                          <button type="button" class="mini-btn" data-prep-action="trigger-replace-img" data-idx="${iIdx}">更換</button>
-                          <button type="button" class="mini-btn del" data-prep-action="remove-img" data-idx="${iIdx}">✕ 刪除</button>
+                          <button type="button" class="mini-btn" data-prep-action="trigger-replace-img" data-idx="${iIdx}">🔄 更換圖片</button>
+                          <button type="button" class="mini-btn del" data-prep-action="remove-img" data-idx="${iIdx}">🗑️ 刪除圖片</button>
                         </div>
                       </div>
                     `).join('')}
-                    <div style="display:flex; gap:6px; align-items:center; margin-top:4px; flex-wrap:wrap;">
-                      <input type="file" accept="image/*" multiple id="prep-multi-img-${item.id}" style="font-size:11.5px; flex:1; min-width:0;" />
-                      <button type="button" class="mini-btn" data-prep-action="add-imgs">+ 加入圖片</button>
+                    <div class="qr-add-panel">
+                      <input type="file" accept="image/*" multiple id="prep-multi-img-${item.id}" class="file-picker-input" />
+                      <button type="button" class="qr-add-full-btn" data-prep-action="add-imgs">+ 加入參考圖片</button>
                     </div>
                   </div>
                 </div>
@@ -2816,28 +2894,31 @@
                   <span class="form-sublabel">📱 電子票券 / 兌換 QR Code</span>
                   <div class="qr-edit-list">
                     ${qrDrafts.map((qr, qIdx) => `
-                      <div class="qr-edit-row">
-                        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                          <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" style="width:38px; height:38px; object-fit:contain; background:#FFF; border-radius:4px; border:1px solid var(--border-color);" />
-                          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><strong>QR ${qIdx + 1}</strong>：${escapeHtml(qr.label || '電子憑證')}</span>
+                      <div class="qr-edit-card">
+                        <div class="qr-edit-card-top">
+                          <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" />
+                          <div class="qr-edit-card-info">
+                            <strong>QR 憑證 #${qIdx + 1}</strong><br/>
+                            <span style="color:var(--text-sub);">${escapeHtml(qr.label || '電子憑證')}</span>
+                          </div>
                         </div>
-                        <div style="display:flex; gap:5px; flex-shrink:0;">
+                        <div class="qr-edit-card-actions">
                           <input type="file" accept="image/*" id="replace-prep-qr-${item.id}-${qIdx}" data-prep-file="replace-qr" data-idx="${qIdx}" style="display:none;" />
-                          <button type="button" class="mini-btn" data-prep-action="trigger-replace-qr" data-idx="${qIdx}">更換</button>
-                          <button type="button" class="mini-btn del" data-prep-action="remove-qr" data-idx="${qIdx}">✕ 刪除</button>
+                          <button type="button" class="mini-btn" data-prep-action="trigger-replace-qr" data-idx="${qIdx}">🔄 更換 QR</button>
+                          <button type="button" class="mini-btn del" data-prep-action="remove-qr" data-idx="${qIdx}">🗑️ 刪除 QR</button>
                         </div>
                       </div>
                     `).join('')}
-                    <div style="display:flex; gap:6px; align-items:center; margin-top:4px; flex-wrap:wrap;">
-                      <input type="text" class="edit-input" style="flex:1; min-width:110px;" id="new-prep-qr-label-${item.id}" placeholder="QR 備註（可選）" />
-                      <input type="file" accept="image/*" id="new-prep-qr-file-${item.id}" style="font-size:11px; flex:1; min-width:0;" />
-                      <button type="button" class="mini-btn" data-prep-action="add-qr">+ 加入 QR</button>
+                    <div class="qr-add-panel">
+                      <input type="text" class="edit-input" id="new-prep-qr-label-${item.id}" placeholder="輸入 QR 票券名稱或備註（可選）" />
+                      <input type="file" accept="image/*" id="new-prep-qr-file-${item.id}" class="file-picker-input" />
+                      <button type="button" class="qr-add-full-btn" data-prep-action="add-qr">+ 加入電子票券 QR Code</button>
                     </div>
                   </div>
                 </div>
                 <div class="edit-actions">
                   <button type="button" class="btn-cancel" data-prep-action="cancel">取消</button>
-                  <button type="button" class="btn-confirm" data-prep-action="confirm">確定</button>
+                  <button type="button" class="btn-confirm" data-prep-action="confirm">✓ 儲存項目</button>
                 </div>
               </div>
             </div>
@@ -2948,6 +3029,7 @@
         const refs = b64Arr.filter(Boolean).map(b => storeImageAsset(b, true));
         (tempPrepImgDrafts[id] ||= []).push(...refs);
         renderPrepList();
+        showToast('✅ 已加入參考圖片');
       } else if (action === 'trigger-replace-img') {
         $(`replace-prep-img-${id}-${actEl.dataset.idx}`)?.click();
       } else if (action === 'remove-img') {
@@ -2961,6 +3043,7 @@
         if (b64) {
           (tempPrepQrDrafts[id] ||= []).push({ label, data: storeImageAsset(b64, true), used: false });
           renderPrepList();
+          showToast('✅ 已加入 QR Code');
         }
       } else if (action === 'trigger-replace-qr') {
         $(`replace-prep-qr-${id}-${actEl.dataset.idx}`)?.click();
@@ -3219,7 +3302,7 @@
     function registerOfflineServiceWorker() {
       if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
       const swCode = `
-        const CACHE = 'travel-app-v15';
+        const CACHE = 'travel-app-v16';
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE).then(c => c.add(self.location.href)).catch(() => {}));
           self.skipWaiting();
