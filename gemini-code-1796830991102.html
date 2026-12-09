@@ -1,0 +1,3370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>福岡・釜山 9日雙城慢旅｜行程及地圖・購物・門票・氣象・匯率</title>
+  <style>
+    :root {
+      --bg-body: #F7F5F0;
+      --bg-panel: #FFFFFF;
+      --bg-card: #FAF9F6;
+      --bg-nav: rgba(255, 255, 255, 0.96);
+      --text-main: #2D2D2D;
+      --text-sub: #6E6A63;
+      --accent: #E07A5F;
+      --accent-hover: #C9664C;
+      --accent-soft: #FDF0EC;
+      --border-color: #E6E1D8;
+      --shadow: 0 4px 16px rgba(45, 45, 45, 0.06);
+      --done-bg: #F1EFE9;
+      --done-text: #9E9A93;
+      --past-bg: #ECE9E2;
+      --past-text: #9A958C;
+      --res-bg: #FFFBEB;
+      --res-border: #F59E0B;
+      --res-text: #B45309;
+      --tag-flight-bg: #E6F0FA;    --tag-flight-text: #2B6CB0;
+      --tag-hotel-bg: #EFE9FA;     --tag-hotel-text: #6B46C1;
+      --tag-spot-bg: #E6F6EC;      --tag-spot-text: #2F855A;
+      --tag-breakfast-bg: #FFF5EB; --tag-breakfast-text: #C05621;
+      --tag-lunch-bg: #FEF3C7;     --tag-lunch-text: #B7791F;
+      --tag-dinner-bg: #FDE8E8;    --tag-dinner-text: #C53030;
+      --tag-shop-bg: #FCE7F3;      --tag-shop-text: #B83280;
+      --tag-trans-bg: #EDF2F7;     --tag-trans-text: #4A5568;
+    }
+
+    body.dark-mode {
+      --bg-body: #141414;
+      --bg-panel: #1F1F1F;
+      --bg-card: #272727;
+      --bg-nav: rgba(31, 31, 31, 0.96);
+      --text-main: #EAE6DF;
+      --text-sub: #A39E95;
+      --accent: #E88D72;
+      --accent-hover: #F09C84;
+      --accent-soft: #382520;
+      --border-color: #33312E;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      --done-bg: #1B1B1B;
+      --done-text: #66635E;
+      --past-bg: #1A1A1A;
+      --past-text: #63605A;
+      --res-bg: #3A2E16;
+      --res-border: #D97706;
+      --res-text: #FCD34D;
+      --tag-flight-bg: #1E334A;    --tag-flight-text: #90CDF4;
+      --tag-hotel-bg: #2D2242;     --tag-hotel-text: #D6BCFA;
+      --tag-spot-bg: #1D3829;      --tag-spot-text: #9AE6B4;
+      --tag-breakfast-bg: #3D2616; --tag-breakfast-text: #FBD38D;
+      --tag-lunch-bg: #3D3118;     --tag-lunch-text: #F6E05E;
+      --tag-dinner-bg: #422020;    --tag-dinner-text: #FEB2B2;
+      --tag-shop-bg: #3D1E31;      --tag-shop-text: #FBB6CE;
+      --tag-trans-bg: #2D333B;     --tag-trans-text: #CBD5E0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Top Bar */
+    .compact-topbar {
+      position: sticky; top: 0; z-index: 120;
+      background: var(--bg-nav); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color); padding: 9px 12px;
+      width: 100%;
+    }
+    .topbar-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+    .topbar-title-area { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; }
+    .topbar-title { font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .sync-badge {
+      font-size: 10px; font-weight: 700; padding: 4px 7px; border-radius: 99px;
+      background: #E6F6EC; color: #2F855A; border: 1px solid #9AE6B4; white-space: nowrap; cursor: pointer;
+    }
+    .sync-badge.syncing { background: #FEF3C7; color: #B7791F; border-color: #F6E05E; }
+    .sync-badge.error { background: #FDE8E8; color: #C53030; border-color: #FEB2B2; }
+    body.dark-mode .sync-badge { background: #1D3829; color: #9AE6B4; border-color: #2F855A; }
+
+    .info-trigger-btn, .settings-trigger-btn {
+      padding: 4px 8px; border-radius: 8px; font-size: 11.5px; cursor: pointer; white-space: nowrap;
+    }
+    .info-trigger-btn { background: #E6F0FA; border: 1px solid #90CDF4; color: #2B6CB0; font-weight: 800; }
+    body.dark-mode .info-trigger-btn { background: #1E334A; border-color: #2B6CB0; color: #90CDF4; }
+    .settings-trigger-btn { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); font-weight: 700; }
+    .settings-trigger-btn.open, .settings-trigger-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    /* Settings Drawer */
+    .settings-drawer {
+      display: none; max-width: 1200px; margin: 10px auto 2px; padding: 12px;
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
+      box-shadow: var(--shadow); flex-direction: column; gap: 12px;
+    }
+    .settings-drawer.open { display: flex; }
+    .settings-section-title { font-size: 11.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
+    .settings-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    .trip-tab, .icon-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px;
+      border-radius: 8px; font-size: 12.5px; cursor: pointer;
+      border: 1px solid var(--border-color); background: var(--bg-panel);
+    }
+    .trip-tab { font-weight: 700; color: var(--text-sub); }
+    .trip-tab.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .icon-btn { font-weight: 600; color: var(--text-main); }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .icon-btn.accent-outline { border: 1px dashed var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    /* Layout - Anti-Zoom / Anti-Overflow Guard */
+    .page-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 12px 14px 24px; overflow-x: hidden; }
+    .tab-view { display: none; width: 100%; min-width: 0; }
+    .tab-view.active { display: block; }
+
+    /* Itinerary & Map */
+    .day-scroll-header { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-sub); margin-bottom: 6px; padding: 0 2px; gap: 8px; min-width: 0; }
+    .day-scroll-hint { color: var(--accent); font-weight: 700; animation: nudgeRight 1.6s infinite ease-in-out; white-space: nowrap; }
+    .day-scroll-hint.hidden { opacity: 0; pointer-events: none; }
+    @keyframes nudgeRight { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+
+    .jump-today-btn { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; cursor: pointer; white-space: nowrap; }
+
+    .day-nav-wrapper { position: relative; margin-bottom: 10px; width: 100%; min-width: 0; overflow: hidden; }
+    .day-nav-wrapper::after {
+      content: ''; position: absolute; top: 0; right: 0; bottom: 8px; width: 34px;
+      background: linear-gradient(to right, rgba(247, 245, 240, 0), var(--bg-body)); pointer-events: none;
+    }
+    .day-nav-wrapper.at-end::after { opacity: 0; }
+
+    .day-nav-strip { display: flex; overflow-x: auto; gap: 8px; padding: 0 26px 8px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; width: 100%; }
+    .day-nav-strip::-webkit-scrollbar { display: none; }
+
+    .day-pill-card {
+      flex: 0 0 auto; min-width: 112px; background: var(--bg-panel); border: 1px solid var(--border-color);
+      border-radius: 11px; padding: 7px 10px; color: var(--text-main);
+      display: flex; flex-direction: column; gap: 2px; cursor: pointer; user-select: none;
+    }
+    .day-pill-card.past-day { background: var(--past-bg); color: var(--past-text); opacity: 0.78; }
+    .day-pill-card.active { background: var(--accent); border-color: var(--accent); color: #FFF; opacity: 1; box-shadow: 0 3px 10px rgba(224, 122, 95, 0.28); }
+    .day-pill-top, .day-pill-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+    .day-pill-top { font-weight: 700; }
+    .day-pill-date { font-size: 12.5px; font-weight: 700; }
+    .day-pill-bottom { gap: 6px; color: var(--text-sub); }
+    .day-pill-city-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 78px; }
+    .day-pill-card.active .day-pill-bottom { color: rgba(255, 255, 255, 0.92); }
+
+    .itinerary-map-grid { display: grid; grid-template-columns: minmax(0, 1fr) 410px; gap: 16px; align-items: start; width: 100%; min-width: 0; }
+    @media (max-width: 960px) { .itinerary-map-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+    #itineraryContainer { width: 100%; min-width: 0; }
+
+    .panel { background: var(--bg-panel); border-radius: 14px; border: 1px solid var(--border-color); box-shadow: var(--shadow); padding: 15px; overflow: hidden; width: 100%; min-width: 0; }
+
+    .day-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); min-width: 0; }
+    .day-title-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: 1; min-width: 0; }
+    .day-badge { background: var(--accent); color: #FFF; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; flex-shrink: 0; }
+    .day-heading { font-size: 16px; font-weight: 700; }
+    .day-subcity { font-size: 14px; font-weight: 600; color: var(--text-sub); word-break: break-word; }
+    .day-header-edit-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; }
+
+    /* Unified Single Filter Bar (Used in both Itinerary & Shopping) */
+    .unified-filter-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px; background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 7px 10px; width: 100%; min-width: 0;
+    }
+    .unified-filter-select {
+      flex: 1; min-width: 0; background: var(--bg-panel); color: var(--text-main);
+      border: 1px solid var(--border-color); border-radius: 8px;
+      padding: 7px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .filter-count-pill { font-size: 11.5px; font-weight: 700; color: var(--text-sub); white-space: nowrap; flex-shrink: 0; }
+
+    .linked-shop-banner {
+      background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 9px;
+      padding: 8px 11px; margin-bottom: 11px; display: flex; justify-content: space-between;
+      align-items: center; gap: 8px; font-size: 12.5px; cursor: pointer; word-break: break-word;
+    }
+
+    .add-btn, .btn-confirm { background: var(--accent); color: #FFF; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .add-btn { padding: 6px 11px; font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
+    .btn-confirm { padding: 8px 16px; font-size: 13.5px; }
+
+    .spot-list, .prep-list { display: flex; flex-direction: column; gap: 11px; width: 100%; min-width: 0; }
+
+    .spot-card, .prep-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 13px 14px; overflow: hidden; width: 100%; min-width: 0; }
+    .spot-card.next-up { border: 2px solid var(--accent); box-shadow: 0 3px 12px rgba(224, 122, 95, 0.14); }
+    .spot-card.done, .prep-item.done { background: var(--done-bg); opacity: 0.74; border: 1px solid var(--border-color); box-shadow: none; }
+    .spot-card.done .spot-title, .prep-item.done .prep-title { text-decoration: line-through; color: var(--done-text); }
+
+    .spot-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
+    .spot-meta-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .spot-time, .prep-cat { font-size: 11.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
+    .next-up-pill { font-size: 10.5px; font-weight: 800; background: var(--accent); color: #FFF; padding: 2px 7px; border-radius: 6px; }
+
+    .tag-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .tag-航班 { background: var(--tag-flight-bg); color: var(--tag-flight-text); }
+    .tag-酒店 { background: var(--tag-hotel-bg); color: var(--tag-hotel-text); }
+    .tag-景點 { background: var(--tag-spot-bg); color: var(--tag-spot-text); }
+    .tag-早餐 { background: var(--tag-breakfast-bg); color: var(--tag-breakfast-text); }
+    .tag-午餐 { background: var(--tag-lunch-bg); color: var(--tag-lunch-text); }
+    .tag-晚餐 { background: var(--tag-dinner-bg); color: var(--tag-dinner-text); }
+    .tag-商店 { background: var(--tag-shop-bg); color: var(--tag-shop-text); }
+    .tag-交通 { background: var(--tag-trans-bg); color: var(--tag-trans-text); }
+
+    .reserved-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--res-bg); color: var(--res-text); border: 1px solid var(--res-border); }
+    .tax-free-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #E6F6EC; color: #2F855A; border: 1px solid #9AE6B4; }
+    body.dark-mode .tax-free-badge { background: #1D3829; color: #9AE6B4; border-color: #2F855A; }
+
+    .spot-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.4; word-break: break-word; }
+    .spot-address-line { font-size: 12px; color: var(--text-sub); margin-bottom: 4px; word-break: break-word; }
+    .spot-mapcode-pill {
+      display: inline-block; font-size: 11.5px; font-weight: 700; color: #2B6CB0;
+      background: #E6F0FA; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; cursor: pointer; word-break: break-all;
+    }
+    body.dark-mode .spot-mapcode-pill { background: #1E334A; color: #90CDF4; }
+    .spot-note { font-size: 13px; color: var(--text-sub); line-height: 1.55; white-space: pre-line; word-break: break-word; }
+
+    .multi-img-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .multi-img-grid img { width: 96px; height: 96px; border-radius: 8px; border: 1px solid var(--border-color); object-fit: cover; cursor: pointer; background: var(--bg-panel); }
+    .multi-img-grid.single-large img { width: auto; max-width: 100%; max-height: 180px; height: auto; }
+
+    .spot-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-color); }
+    .action-btns-left { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .map-trigger-btn, .driver-card-btn, .naver-ext-btn, .uber-ext-btn, .qr-trigger-btn {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700;
+      padding: 5px 9px; border-radius: 8px; cursor: pointer; text-decoration: none;
+    }
+    .map-trigger-btn { background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-main); font-weight: 600; }
+    .map-trigger-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .driver-card-btn { background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E; }
+    body.dark-mode .driver-card-btn { background: #3A2E16; border-color: #D97706; color: #FCD34D; }
+    .naver-ext-btn { background: #E6F9ED; border: 1px solid #03C75A; color: #029E47; }
+    .uber-ext-btn { background: #1A1A1A; border: 1px solid #333; color: #FFF; }
+    .qr-trigger-btn { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
+
+    .mini-btn {
+      background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-sub);
+      font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+    }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mini-btn.del { color: #C53030; border-color: #FEB2B2; }
+    body.dark-mode .mini-btn.del { color: #FEB2B2; border-color: #742A2A; }
+    .mini-btn.del:hover { background: #FDE8E8; border-color: #E53E3E; color: #E53E3E; }
+    .mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .move-day-select {
+      background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-sub);
+      font-size: 11px; padding: 5px; border-radius: 6px; cursor: pointer; max-width: 82px;
+    }
+
+    /* Map Panel */
+    .map-sticky-desktop { position: sticky; top: 64px; width: 100%; min-width: 0; }
+    @media (max-width: 960px) { .map-sticky-desktop { position: static; } }
+    .map-engine-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #E6F0FA; color: #2B6CB0; }
+    .map-info-bar { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; font-size: 12.5px; word-break: break-word; }
+    .map-loc-name { font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+    .map-frame-wrap { width: 100%; height: 340px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-card); }
+    .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .map-external-links { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .external-map-link {
+      display: block; text-align: center; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      color: var(--text-sub); padding: 8px; border: 1px solid var(--border-color); border-radius: 9px;
+      cursor: pointer; background: var(--bg-panel);
+    }
+    .external-map-link.naver { color: #029E47; border-color: #03C75A; background: #F0FDF4; }
+    .external-map-link.uber { color: #FFF; border-color: #111; background: #1A1A1A; }
+    body.dark-mode .external-map-link.naver { background: #142E1E; color: #4ADE80; }
+
+    /* Shopping List */
+    .budget-summary-card {
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-card));
+      border: 1px solid var(--border-color); border-radius: 12px; padding: 13px 14px;
+      margin-bottom: 12px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .budget-split-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .budget-stat-box { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 10px; min-width: 0; }
+    .budget-stat-label { font-size: 11px; color: var(--text-sub); font-weight: 700; }
+    .budget-stat-num { font-size: 15.5px; font-weight: 800; margin-top: 2px; word-break: break-all; }
+    .budget-stat-num.paid { color: #2F855A; }
+    .budget-stat-num.tax { color: #2B6CB0; }
+    .budget-stat-num.pending { color: var(--accent); }
+    body.dark-mode .budget-stat-num.paid { color: #9AE6B4; }
+    body.dark-mode .budget-stat-num.tax { color: #90CDF4; }
+
+    .prep-row { display: flex; align-items: flex-start; gap: 9px; width: 100%; min-width: 0; }
+    .prep-check { accent-color: var(--accent); width: 18px; height: 18px; margin-top: 2px; cursor: pointer; flex-shrink: 0; }
+    .prep-content { flex: 1; min-width: 0; }
+    .prep-top-badges { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
+    .pay-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--border-color); background: var(--bg-panel); color: var(--text-sub); }
+    .proxy-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #EFE9FA; color: #6B46C1; border: 1px solid #D6BCFA; }
+    body.dark-mode .proxy-badge { background: #2D2242; color: #D6BCFA; border-color: #6B46C1; }
+    .date-badge { font-size: 11px; color: var(--text-sub); }
+    .prep-title { font-size: 14.5px; font-weight: 700; line-height: 1.4; word-break: break-word; }
+    .prep-price-box { margin-top: 6px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .prep-orig-price { font-size: 13.5px; font-weight: 700; }
+    .prep-tax-deduct { font-size: 12px; font-weight: 700; color: #2B6CB0; background: #E6F0FA; padding: 2px 7px; border-radius: 5px; }
+    body.dark-mode .prep-tax-deduct { background: #1E334A; color: #90CDF4; }
+    .prep-hkd-conv { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; font-size: 12px; }
+    .prep-note { font-size: 12.5px; color: var(--text-sub); margin-top: 4px; line-height: 1.45; white-space: pre-line; word-break: break-word; }
+
+    .prep-links-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .ext-url-btn, .tax-co-btn { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; text-decoration: none; }
+    .ext-url-btn { background: #E6F0FA; border: 1px solid #90CDF4; color: #2B6CB0; }
+    .tax-co-btn { background: #E6F6EC; border: 1px solid #9AE6B4; color: #2F855A; }
+    body.dark-mode .ext-url-btn { background: #1E334A; border-color: #2B6CB0; color: #90CDF4; }
+    body.dark-mode .tax-co-btn { background: #1D3829; border-color: #2F855A; color: #9AE6B4; }
+    .card-actions { display: flex; gap: 7px; margin-top: 9px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+
+    /* Tickets Wallet */
+    .ticket-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .ticket-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+    .ticket-card.used-dimmed { opacity: 0.44; filter: grayscale(85%); background: var(--done-bg); }
+    .ticket-source-tag { font-size: 11px; font-weight: 700; color: var(--text-sub); background: var(--bg-panel); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border-color); display: inline-block; }
+    .ticket-qr-box { background: #FFF; border-radius: 10px; padding: 12px; text-align: center; border: 1px solid var(--border-color); cursor: pointer; }
+    .ticket-qr-box img { max-width: 210px; width: 100%; height: auto; display: block; margin: 0 auto; min-height: 120px; object-fit: contain; }
+    .ticket-used-btn { width: 100%; padding: 8px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; border: 1px solid var(--border-color); background: var(--bg-panel); color: var(--text-main); }
+    .ticket-used-btn.is-used { background: #2F855A; color: #FFF; border-color: #2F855A; }
+
+    /* Weather & FX */
+    .weather-page-grid, .forecast-list { display: flex; flex-direction: column; gap: 10px; }
+    .weather-city-selector { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-chip { padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-sub); cursor: pointer; white-space: nowrap; }
+    .filter-chip.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .weather-hero-card { background: linear-gradient(135deg, var(--bg-panel) 0%, var(--accent-soft) 100%); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
+    .weather-hero-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .weather-hero-temp { font-size: 44px; font-weight: 800; color: var(--accent); line-height: 1; }
+    .weather-metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .weather-metric-box { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px; text-align: center; }
+    .weather-metric-label { font-size: 11px; color: var(--text-sub); margin-bottom: 3px; }
+    .weather-metric-val { font-size: 14px; font-weight: 700; }
+    .forecast-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+
+    .fx-page-card { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px; }
+    .fx-big-input-box { background: var(--bg-card); border: 2px solid var(--border-color); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+    .fx-big-input-box:focus-within { border-color: var(--accent); }
+    .fx-big-input { flex: 1; width: 100%; min-width: 0; border: none; background: transparent; color: var(--text-main); font-size: 26px; font-weight: 800; outline: none; }
+    .fx-big-select { background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 10px; font-size: 15px; font-weight: 700; }
+    .fx-quick-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .fx-quick-btn { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .fx-quick-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .fx-results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 600px) { .fx-results-grid { grid-template-columns: 1fr; } }
+    .fx-res-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 13px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .fx-res-box.highlight { background: var(--accent-soft); border-color: var(--accent); }
+
+    /* Redesigned Forms, Shopping Payment Grid & QR Upload Box */
+    .edit-form { display: flex; flex-direction: column; gap: 11px; width: 100%; overflow: hidden; }
+    .form-field-group { display: flex; flex-direction: column; gap: 5px; width: 100%; min-width: 0; }
+    .form-sublabel { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+    .edit-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; min-width: 0; }
+    .edit-grid-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+
+    .edit-input, .edit-select, .edit-textarea {
+      width: 100%; max-width: 100%; min-width: 0; display: block;
+      background: var(--bg-panel); color: var(--text-main);
+      border: 1px solid var(--border-color); border-radius: 9px;
+      padding: 9px 11px; font-size: 14.5px; font-family: inherit;
+    }
+    .edit-select { min-height: 40px; }
+    input[type="date"].edit-input { -webkit-appearance: none; appearance: none; min-height: 40px; }
+    .edit-textarea.large-note { min-height: 92px; resize: vertical; }
+    .edit-textarea { min-height: 54px; resize: vertical; }
+
+    /* Redesigned Spacious QR Code & Media Card */
+    .qr-edit-list {
+      display: flex; flex-direction: column; gap: 10px;
+      background: var(--bg-panel); padding: 11px; border-radius: 10px;
+      border: 1px solid var(--border-color); width: 100%;
+    }
+    .qr-edit-card {
+      display: flex; flex-direction: column; gap: 9px;
+      padding: 10px; background: var(--bg-card);
+      border: 1px solid var(--border-color); border-radius: 9px; width: 100%;
+    }
+    .qr-edit-card-top {
+      display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
+    }
+    .qr-edit-card-top img {
+      width: 52px; height: 52px; object-fit: contain; background: #FFF;
+      border-radius: 6px; border: 1px solid var(--border-color); flex-shrink: 0;
+    }
+    .qr-edit-card-info {
+      flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; word-break: break-word;
+    }
+    .qr-edit-card-actions {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%;
+    }
+    .qr-edit-card-actions .mini-btn {
+      width: 100%; text-align: center; padding: 7px 10px; font-size: 12.5px;
+    }
+    .qr-add-panel {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 10px; background: var(--accent-soft);
+      border: 1px dashed var(--accent); border-radius: 9px; width: 100%;
+    }
+    .file-picker-input {
+      width: 100%; font-size: 13px; padding: 7px 8px;
+      background: var(--bg-panel); border: 1px solid var(--border-color);
+      border-radius: 8px; color: var(--text-main);
+    }
+    .qr-add-full-btn {
+      width: 100%; padding: 9px 12px; border-radius: 8px;
+      background: var(--accent); color: #FFF; border: none;
+      font-size: 13px; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .qr-add-full-btn:hover { background: var(--accent-hover); }
+
+    .edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    .btn-cancel { background: transparent; color: var(--text-sub); border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 8px; font-size: 13.5px; cursor: pointer; }
+
+    /* Quick Info & Bottom Nav */
+    .quick-info-block { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .quick-info-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .quick-info-title { font-size: 13.5px; font-weight: 800; color: var(--accent); }
+    .quick-info-body { font-size: 12.5px; line-height: 1.5; white-space: pre-line; color: var(--text-main); word-break: break-word; }
+
+    .bottom-tab-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: var(--bg-nav); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-color);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+      width: 100%;
+    }
+    .bottom-tab-inner { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .bottom-nav-btn {
+      background: transparent; border: none; border-radius: 10px; padding: 6px 2px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; color: var(--text-sub); cursor: pointer;
+    }
+    .bottom-nav-btn .nav-ico { font-size: 18px; line-height: 1.1; }
+    .bottom-nav-btn .nav-lbl { font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .bottom-nav-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+    /* Modals, Lightbox & Undo Toast */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      z-index: 999; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 14px;
+      padding: 18px; width: 100%; max-width: 470px; max-height: 88vh; overflow-y: auto;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+    }
+    .qr-display-item { background: #FFF; color: #222; border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; text-align: center; }
+    .qr-display-label { font-size: 14px; font-weight: 700; color: #E07A5F; margin-bottom: 8px; }
+    .qr-display-item img { max-width: 240px; width: 100%; height: auto; border-radius: 8px; }
+
+    .scanner-lightbox {
+      display: none; position: fixed; inset: 0; background: #FFF; color: #111;
+      z-index: 1500; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; text-align: center; gap: 16px;
+    }
+    .scanner-lightbox.open { display: flex; }
+    .scanner-lightbox img { max-width: 92vw; max-height: 68vh; object-fit: contain; }
+
+    .driver-flashcard {
+      background: #FFF; color: #111; border-radius: 16px; padding: 22px 18px;
+      width: 100%; max-width: 480px; text-align: center; display: flex; flex-direction: column;
+      gap: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    .driver-greeting { font-size: 17px; font-weight: 800; color: #E07A5F; background: #FDF0EC; padding: 8px 12px; border-radius: 10px; }
+    .driver-big-dest { font-size: 26px; font-weight: 900; line-height: 1.3; word-break: break-word; }
+    .driver-sub-addr { font-size: 16px; font-weight: 700; color: #4A5568; line-height: 1.4; }
+
+    .toast-banner {
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      background: #2D2D2D; color: #FFF; font-size: 12.5px; font-weight: 700;
+      padding: 8px 14px; border-radius: 99px; box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      z-index: 1200; opacity: 0; pointer-events: none; transition: all 0.25s ease;
+      display: inline-flex; align-items: center; gap: 10px; max-width: 92vw;
+    }
+    .toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .toast-undo-btn {
+      background: var(--accent); color: #FFF; border: none; border-radius: 99px;
+      padding: 3px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast-banner" id="toastBanner">
+    <span id="toastText">已複製到剪貼簿</span>
+    <button type="button" class="toast-undo-btn" id="toastUndoBtn" style="display:none;">↩ 復原</button>
+  </div>
+
+  <header class="compact-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title-area">
+        <span style="font-size:16px;">✈️</span>
+        <h1 class="topbar-title" id="activeTripTitle">福岡・釜山 9日冬季之旅</h1>
+      </div>
+      <div class="topbar-right-actions">
+        <button type="button" class="info-trigger-btn" id="openQuickInfoBtn">📋 資料</button>
+        <span class="sync-badge syncing" id="cloudSyncStatus" title="點擊立即與旅伴同步">🔄 連線中</span>
+        <button type="button" class="settings-trigger-btn" id="settingsToggleBtn">⚙️ 設定</button>
+      </div>
+    </div>
+
+    <div class="settings-drawer" id="settingsDrawer">
+      <div>
+        <div class="settings-section-title">📂 切換或新增旅程分頁</div>
+        <div class="settings-row" id="tripTabsList"></div>
+        <div class="settings-row" style="margin-top:7px;">
+          <button type="button" class="icon-btn accent-outline" id="openNewTripModalBtn">+ 新增旅程分頁</button>
+          <button type="button" class="icon-btn" id="renameTripBtn">✎ 改名目前旅程</button>
+          <button type="button" class="icon-btn" id="deleteTripBtn">🗑 刪除此分頁</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="settings-section-title">☁️ 雙人即時協作與備份（<span id="storageSizeLabel">資料體積計算中...</span>）</div>
+        <div class="settings-row">
+          <button type="button" class="icon-btn" id="forcePullCloudBtn">☁️ 立即從雲端同步</button>
+          <button type="button" class="icon-btn" id="forcePushCloudBtn">⬆️ 強制上傳本機至雲端</button>
+          <button type="button" class="icon-btn" id="openFirebaseRuleBtn">🔐 永久雲端規則說明</button>
+          <button type="button" class="icon-btn" id="addDayBtn">+ 新增天數</button>
+          <button type="button" class="icon-btn" id="themeToggle">🌙 深色模式</button>
+          <button type="button" class="icon-btn" id="exportBackupBtn">📤 匯出備份</button>
+          <button type="button" class="icon-btn" id="importBackupBtn">📥 匯入備份</button>
+          <input type="file" id="importBackupFile" accept=".json" style="display:none;" />
+          <button type="button" class="icon-btn" id="resetDataBtn">↺ 重設預設</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+
+    <!-- 分頁 1：行程及地圖 -->
+    <section class="tab-view active" id="view-itinerary">
+      <div class="day-scroll-header">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span id="dayCountLabel">共 9 天行程</span>
+          <button type="button" class="jump-today-btn" id="jumpTodayBtn">📍 回到今天</button>
+        </div>
+        <span class="day-scroll-hint" id="dayScrollHint">👈 往右滑動查看後面的日子 ➔</span>
+      </div>
+      <div class="day-nav-wrapper" id="dayNavWrapper">
+        <nav class="day-nav-strip" id="dayNavStrip"></nav>
+      </div>
+
+      <div class="itinerary-map-grid">
+        <div id="itineraryContainer"></div>
+
+        <aside class="panel map-sticky-desktop" id="mapSectionCard">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border-color);">
+            <span style="font-size:15px; font-weight:700;">📍 即時地圖</span>
+            <span class="map-engine-badge" id="mapEngineBadge">Google Maps 預覽</span>
+          </div>
+          <div class="map-info-bar">
+            <div class="map-loc-name" id="mapLocTitle">靜鐵 Prezio 飯店 博多站前</div>
+            <div style="color: var(--text-sub); font-size: 11.5px;" id="mapLocSub">點擊行程「📍 地圖」即時查看位置</div>
+          </div>
+          <div class="map-frame-wrap">
+            <iframe id="liveMapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
+          </div>
+          <div class="map-external-links">
+            <a class="external-map-link" id="externalGoogleMapLink" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%9C%E9%90%B5Prezio%E9%A3%AF%E5%BA%97%E5%8D%9A%E5%A4%9A%E7%AB%99%E5%89%8D" target="_blank" rel="noopener">
+              ↗ 在 Google Maps App 開啟導航
+            </a>
+            <a class="external-map-link naver" id="externalNaverMapLink" style="display:none;" href="https://map.naver.com/" target="_blank" rel="noopener">
+              🇳 開啟 Naver Map 韓國精準導航
+            </a>
+            <button type="button" class="external-map-link uber" id="externalUberBtn" style="display:none;">
+              🚕 複製目的地並開啟 Uber 叫車
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 分頁 2：購物清單 -->
+    <section class="tab-view" id="view-shopping">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 style="font-size:17px; font-weight:800;">🛍️ 購物清單與退稅分帳</h2>
+          <button type="button" class="add-btn" id="addPrepBtn">+ 新增項目</button>
+        </div>
+
+        <div class="budget-summary-card">
+          <div class="budget-split-grid">
+            <div class="budget-stat-box">
+              <div class="budget-stat-label">💳 總消費（扣稅前）</div>
+              <div class="budget-stat-num" id="budgetGrossHkd">HKD 0.00</div>
+            </div>
+            <div class="budget-stat-box">
+              <div class="budget-stat-label">🧾 退稅總額合計</div>
+              <div class="budget-stat-num tax" id="budgetTaxRefundHkd">- HKD 0.00</div>
+            </div>
+            <div class="budget-stat-box">
+              <div class="budget-stat-label">✅ 扣稅後已付淨額</div>
+              <div class="budget-stat-num paid" id="budgetPaidNetHkd">HKD 0.00</div>
+            </div>
+            <div class="budget-stat-box">
+              <div class="budget-stat-label">🛒 待購買預算（淨額）</div>
+              <div class="budget-stat-num pending" id="budgetPendingHkd">HKD 0.00</div>
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--text-sub); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span id="budgetPayerSplit">👤 我: HKD 0 ｜ 👫 旅伴: HKD 0</span>
+            <span id="budgetPayBreakdown">💳 信用卡: HKD 0 ｜ 💵 現金: HKD 0</span>
+          </div>
+          <div id="budgetProxyNote" style="font-size:11.5px; color:#6B46C1; font-weight:700; display:none;"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="mini-btn" id="copySettlementBtn">📊 複製結算明細（對數用）</button>
+          </div>
+        </div>
+
+        <div class="unified-filter-bar">
+          <span style="font-size:12.5px; font-weight:700; color:var(--text-sub); white-space:nowrap;">🔍 篩選：</span>
+          <select class="unified-filter-select" id="shopFilterSelect">
+            <option value="ALL">全部項目</option>
+            <optgroup label="購買狀態與付款">
+              <option value="UNDONE">🛒 尚未購買</option>
+              <option value="TAX_REFUND">🧾 有退稅紀錄項目</option>
+              <option value="PROXY_UNPAID">🤝 代購（未收款）</option>
+              <option value="ME">👤 我付款</option>
+              <option value="PARTNER">👫 旅伴付款</option>
+              <option value="CARD">💳 信用卡付款</option>
+              <option value="CASH">💵 現金付款</option>
+            </optgroup>
+            <optgroup label="商品與行前分類標籤" id="shopFilterTagGroup"></optgroup>
+          </select>
+          <span class="filter-count-pill" id="shopFilterCountLabel">0 項</span>
+        </div>
+
+        <div class="prep-list" id="prepList"></div>
+      </div>
+    </section>
+
+    <!-- 分頁 3：門票 -->
+    <section class="tab-view" id="view-tickets">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <h2 style="font-size:17px; font-weight:800;">🎟️ 電子門票與憑證 QR Code</h2>
+            <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">點擊 QR Code 開啟純白最大對比視窗（自動保持螢幕常亮）</p>
+          </div>
+          <button type="button" class="add-btn" id="openAddTicketModalBtn">+ 直接新增門票 QR</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:14px; flex-wrap:wrap;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" id="ticketStatusFilterPills">
+            <button type="button" class="filter-chip active" data-tfilter="ALL">全部票券</button>
+            <button type="button" class="filter-chip" data-tfilter="UNUSED">🟢 未使用</button>
+            <button type="button" class="filter-chip" data-tfilter="USED">☑️ 已使用</button>
+          </div>
+          <span class="filter-count-pill" id="ticketsTotalBadge">共 0 張</span>
+        </div>
+
+        <div id="ticketsWalletContainer"></div>
+      </div>
+    </section>
+
+    <!-- 分頁 4：天氣報告 -->
+    <section class="tab-view" id="view-weather">
+      <div class="weather-page-grid">
+        <div class="weather-city-selector" id="weatherCityButtons">
+          <button type="button" class="filter-chip active" data-region="fukuoka">🇯🇵 福岡 (日本氣象廳 JMA)</button>
+          <button type="button" class="filter-chip" data-region="busan">🇰🇷 釜山 (韓國氣象廳 KMA)</button>
+          <button type="button" class="filter-chip" data-region="hongkong">🇭🇰 香港 (對照參考)</button>
+        </div>
+
+        <div class="weather-hero-card">
+          <div class="weather-hero-top">
+            <div>
+              <span class="map-engine-badge" id="wPageSource" style="margin-bottom:6px; display:inline-block;">🇯🇵 日本氣象廳 JMA</span>
+              <h2 style="font-size:24px; font-weight:800;" id="wPageCityName">福岡市</h2>
+              <div style="font-size:13.5px; color:var(--text-sub); margin-top:2px;" id="wPageDesc">載入即時氣象中...</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:36px;" id="wPageIcon">⛅</div>
+              <div class="weather-hero-temp" id="wPageTemp">--°C</div>
+            </div>
+          </div>
+
+          <div class="weather-metrics-grid">
+            <div class="weather-metric-box">
+              <div class="weather-metric-label">體感溫度</div>
+              <div class="weather-metric-val" id="wPageApparent">--°C</div>
+            </div>
+            <div class="weather-metric-box">
+              <div class="weather-metric-label">相對濕度</div>
+              <div class="weather-metric-val" id="wPageHumidity">--%</div>
+            </div>
+            <div class="weather-metric-box">
+              <div class="weather-metric-label">風速</div>
+              <div class="weather-metric-val" id="wPageWind">-- km/h</div>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-panel); border:1px solid var(--border-color); border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.5; color:var(--text-sub);">
+            🧥 冬季穿搭提示：海港與沿海地區（門司港、糸島、海雲台、廣安里）風勢較大，建議內搭發熱衣或衛衣，外加防風抓絨外套或輕羽絨，並配戴手套與耳罩。
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="font-size:15px; font-weight:800; margin-bottom:10px;">📆 未來 7 日逐日氣象預報</h3>
+          <div class="forecast-list" id="wPageForecastList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 5：匯率換算 -->
+    <section class="tab-view" id="view-fx">
+      <div class="fx-page-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h2 style="font-size:18px; font-weight:800;">💱 三幣即時匯率換算</h2>
+            <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">輸入任何一種貨幣，即時同步換算其他兩種貨幣</p>
+          </div>
+          <button type="button" class="icon-btn" id="openFxRateModalBtn">⚙️ 設定匯率</button>
+        </div>
+
+        <div class="fx-big-input-box">
+          <input type="number" inputmode="decimal" class="fx-big-input" id="fxAmountInput" value="1000" min="0" step="any" placeholder="0" />
+          <select class="fx-big-select" id="fxFromCurrency">
+            <option value="JPY">🇯🇵 JPY 日圓</option>
+            <option value="KRW">🇰🇷 KRW 韓元</option>
+            <option value="HKD">🇭🇰 HKD 港幣</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="form-sublabel" style="margin-bottom:6px;">⚡ 常用金額一鍵代入：</div>
+          <div class="fx-quick-chips" id="fxQuickChips">
+            <button type="button" class="fx-quick-btn" data-val="500">500</button>
+            <button type="button" class="fx-quick-btn" data-val="1000">1,000</button>
+            <button type="button" class="fx-quick-btn" data-val="3000">3,000</button>
+            <button type="button" class="fx-quick-btn" data-val="5000">5,000</button>
+            <button type="button" class="fx-quick-btn" data-val="10000">10,000</button>
+            <button type="button" class="fx-quick-btn" data-val="30000">30,000</button>
+            <button type="button" class="fx-quick-btn" data-val="50000">50,000</button>
+            <button type="button" class="fx-quick-btn" data-val="100000">100,000</button>
+          </div>
+        </div>
+
+        <div class="fx-results-grid" id="fxResultsGrid"></div>
+
+        <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; padding:11px 13px; font-size:12.5px; color:var(--text-sub); line-height:1.6;" id="fxRateInfoCard"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-tab-bar" aria-label="主功能分頁切換">
+    <div class="bottom-tab-inner">
+      <button type="button" class="bottom-nav-btn active" data-target="view-itinerary">
+        <span class="nav-ico">📅</span>
+        <span class="nav-lbl">行程及地圖</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-target="view-shopping">
+        <span class="nav-ico">🛍️</span>
+        <span class="nav-lbl">購物清單</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-target="view-tickets">
+        <span class="nav-ico">🎟️</span>
+        <span class="nav-lbl">門票<span id="navTicketCount"></span></span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-target="view-weather">
+        <span class="nav-ico">⛅</span>
+        <span class="nav-lbl">天氣報告</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-target="view-fx">
+        <span class="nav-ico">💱</span>
+        <span class="nav-lbl">匯率換算</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 純白最大對比 QR 掃碼燈箱 -->
+  <div class="scanner-lightbox" id="scannerLightbox">
+    <div style="font-size:16px; font-weight:800; color:#E07A5F;" id="scannerCaption">電子門票 QR Code</div>
+    <img id="scannerTargetImg" src="" alt="QR Code 掃描" />
+    <div style="font-size:12px; color:#666;">💡 已自動啟用螢幕常亮防休眠，點擊任意空白處關閉</div>
+    <button type="button" class="btn-confirm" id="closeScannerBtn" style="padding:10px 24px; font-size:14px;">✕ 完成掃描並關閉</button>
+  </div>
+
+  <!-- 獨立新增門票彈窗 -->
+  <div class="modal-backdrop" id="addTicketModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:16px;">🎟️ 直接新增門票 / 憑證 QR Code</h3>
+        <button type="button" class="btn-cancel" data-close-modal="addTicketModal">✕</button>
+      </div>
+      <div class="form-field-group">
+        <label class="form-sublabel">票券名稱 / 場次備註</label>
+        <input class="edit-input" id="standaloneTicketLabel" placeholder="例如：JR 特急指定席車票 / 優惠券" />
+      </div>
+      <div class="form-field-group">
+        <label class="form-sublabel">選擇 QR Code 截圖或圖片</label>
+        <input type="file" accept="image/*" id="standaloneTicketFile" class="file-picker-input" />
+      </div>
+      <div class="edit-actions">
+        <button type="button" class="btn-cancel" data-close-modal="addTicketModal">取消</button>
+        <button type="button" class="btn-confirm" id="confirmAddStandaloneTicketBtn">💾 儲存門票</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 給司機看超大字卡彈窗 -->
+  <div class="modal-backdrop" id="driverFlashcardModal">
+    <div class="driver-flashcard">
+      <div class="driver-greeting" id="driverGreetingText"></div>
+      <div class="driver-big-dest" id="driverBigDestText"></div>
+      <div class="driver-sub-addr" id="driverSubAddrText"></div>
+      <div style="display:flex; gap:8px; justify-content:center; margin-top:4px;">
+        <button type="button" class="mini-btn" style="font-size:13px; padding:8px 14px;" id="driverCopyBtn">📋 複製地址</button>
+        <button type="button" class="btn-confirm" data-close-modal="driverFlashcardModal">✕ 關閉字卡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 設定匯率彈窗 -->
+  <div class="modal-backdrop" id="fxRateModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:16px;">⚙️ 設定自訂匯率（對港幣 HKD）</h3>
+        <button type="button" class="btn-cancel" data-close-modal="fxRateModal">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-sub); line-height:1.5;">
+        可同時設定日圓與韓元的兌換率，儲存後會即時套用到匯率計算器與「購物清單」港幣總額（並同步給旅伴）。
+      </p>
+      <div class="form-field-group">
+        <label class="form-sublabel">🇯🇵 1 日圓 (JPY) = 多少港幣 (HKD)</label>
+        <input type="number" inputmode="decimal" step="0.0001" class="edit-input" style="font-size:16px; font-weight:700;" id="modalJpyRateInput" />
+        <span style="font-size:11.5px; color:var(--text-sub);" id="modalJpyPreview"></span>
+      </div>
+      <div class="form-field-group">
+        <label class="form-sublabel">🇰🇷 1 韓元 (KRW) = 多少港幣 (HKD)</label>
+        <input type="number" inputmode="decimal" step="0.0001" class="edit-input" style="font-size:16px; font-weight:700;" id="modalKrwRateInput" />
+        <span style="font-size:11.5px; color:var(--text-sub);" id="modalKrwPreview"></span>
+      </div>
+      <div class="edit-actions">
+        <button type="button" class="btn-cancel" data-close-modal="fxRateModal">取消</button>
+        <button type="button" class="btn-confirm" id="saveFxRateModalBtn">💾 儲存匯率</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增旅程分頁彈窗 -->
+  <div class="modal-backdrop" id="newTripModal">
+    <div class="modal-card">
+      <h3 style="font-size:16px;">建立新的旅遊行程分頁</h3>
+      <div class="form-field-group">
+        <label class="form-sublabel">旅程名稱</label>
+        <input class="edit-input" id="newTripNameInput" placeholder="例如：2027 東京五日自由行" />
+      </div>
+      <div class="edit-grid-2col">
+        <div class="form-field-group">
+          <label class="form-sublabel">主要地區</label>
+          <select class="edit-select" id="newTripRegionSelect">
+            <option value="fukuoka">日本・福岡 (JMA)</option>
+            <option value="tokyo">日本・東京 (JMA)</option>
+            <option value="osaka">日本・大阪 (JMA)</option>
+            <option value="busan">韓國・釜山 (KMA)</option>
+            <option value="seoul">韓國・首爾 (KMA)</option>
+            <option value="hongkong">香港 (HKO)</option>
+          </select>
+        </div>
+        <div class="form-field-group">
+          <label class="form-sublabel">天數</label>
+          <input type="number" min="1" max="21" value="5" class="edit-input" id="newTripDaysCount" />
+        </div>
+      </div>
+      <div class="edit-actions">
+        <button type="button" class="btn-cancel" data-close-modal="newTripModal">取消</button>
+        <button type="button" class="btn-confirm" id="createTripConfirmBtn">建立分頁</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 常用資料彈窗 -->
+  <div class="modal-backdrop" id="quickInfoModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:16px;">📋 過關・住宿・租車速查資料</h3>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="mini-btn" id="toggleEditQuickInfoBtn">✎ 編輯</button>
+          <button type="button" class="btn-cancel" data-close-modal="quickInfoModal">✕</button>
+        </div>
+      </div>
+      <div id="quickInfoBodyContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- QR 檢視彈窗 -->
+  <div class="modal-backdrop" id="qrViewerModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:16px;" id="qrViewerTitle">📱 電子票券 QR Code</h3>
+        <button type="button" class="btn-cancel" data-close-modal="qrViewerModal">✕ 關閉</button>
+      </div>
+      <div id="qrViewerList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 圖片燈箱 -->
+  <div class="modal-backdrop" id="imgLightboxModal">
+    <div class="modal-card" style="text-align:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="lightboxCaption" style="font-size:13px; font-weight:700; color:var(--accent);"></span>
+        <button type="button" class="btn-cancel" data-close-modal="imgLightboxModal">✕ 關閉</button>
+      </div>
+      <img id="imgLightboxTarget" src="" alt="放大預覽" style="max-width:100%; max-height:74vh; border-radius:10px; object-fit:contain; margin:0 auto;" />
+    </div>
+  </div>
+
+  <!-- Firebase 規則彈窗 -->
+  <div class="modal-backdrop" id="firebaseRuleModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:16px;">🔐 延長 Firebase 雲端資料庫有效期限</h3>
+        <button type="button" class="btn-cancel" data-close-modal="firebaseRuleModal">✕ 關閉</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-sub); line-height:1.55;">
+        預設測試模式會在建立 30 天後過期。請登入 Firebase 控制台 → <strong>Realtime Database</strong> → <strong>規則 (Rules)</strong> 分頁，貼上以下規則並點擊「發布」即可永久有效：
+      </p>
+      <pre id="firebaseRuleCode" style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:8px; padding:10px; font-size:12px; overflow-x:auto;">{
+  "rules": {
+    ".read": true,
+    ".write": true
+  }
+}</pre>
+      <button type="button" class="btn-confirm" id="copyFirebaseRuleBtn">📋 一鍵複製規則代碼</button>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_BASE_URL = 'https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const STORAGE_KEY_WORKSPACE = 'travel_workspace_trips_v14';
+    const STORAGE_KEY_IMAGES = 'travel_img_vault_v15';
+    const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+    const CITY_COORDS = {
+      fukuoka:  { name: '福岡市', short: '福岡', lat: 33.5904, lon: 130.4017, source: '🇯🇵 日本氣象廳 JMA', model: 'jma_seamless' },
+      busan:    { name: '釜山廣域市', short: '釜山', lat: 35.1796, lon: 129.0756, source: '🇰🇷 韓國氣象廳 KMA', model: 'best_match' },
+      tokyo:    { name: '東京都', short: '東京', lat: 35.6762, lon: 139.6503, source: '🇯🇵 日本氣象廳 JMA', model: 'jma_seamless' },
+      osaka:    { name: '大阪市', short: '大阪', lat: 34.6937, lon: 135.5023, source: '🇯🇵 日本氣象廳 JMA', model: 'jma_seamless' },
+      seoul:    { name: '首爾特別市', short: '首爾', lat: 37.5665, lon: 126.9780, source: '🇰🇷 韓國氣象廳 KMA', model: 'best_match' },
+      hongkong: { name: '香港', short: '香港', lat: 22.3193, lon: 114.1694, source: '🇭🇰 香港區域氣象', model: 'best_match' }
+    };
+
+    const SHOPPING_TAGS = ['手信', '藥妝', '衣服', '波鞋', '代購', '玩具', '保險', '飾品', '電話卡', '現金', '門票', '租車', '餐廳訂位', '入境登記'];
+    const ITINERARY_TAGS = ['航班', '酒店', '景點', '早餐', '午餐', '晚餐', '商店', '交通'];
+
+    const TAX_COMPANIES = [
+      { id: '', name: '無 / 未選擇退稅公司', url: '' },
+      { id: 'DIRECT_STORE', name: '🏪 店內直接免稅 (不需另辦退稅)', url: '' },
+      { id: 'GLOBAL_BLUE', name: 'Global Blue (藍聯退稅)', url: 'https://www.globalblue.com/en/shoppers/how-to-shop-tax-free' },
+      { id: 'PIE_VAT', name: 'PIE VAT (日本電子退稅)', url: 'https://pievat.com/' },
+      { id: 'TAX_FREE_ONLINE', name: 'Tax-Free Online.jp (日本百貨)', url: 'https://www.taxfreeonline.jp/' },
+      { id: 'GTF_KR', name: 'Global Tax Free (韓國 GTF)', url: 'https://www.gtf.co.kr/' },
+      { id: 'CUBE_KR', name: 'Cube Refund (韓國退稅)', url: 'https://www.cuberefund.com/' },
+      { id: 'EASY_TAX_KR', name: 'Easy Tax Refund (韓國退稅)', url: 'https://www.easytaxrefund.co.kr/' },
+      { id: 'CUSTOMS_AIRPORT', name: '✈️ 機場海關退稅櫃檯', url: '' }
+    ];
+
+    const DEFAULT_QUICK_INFO = [
+      { id: 'qi-1', title: '✈️ 三段航班時刻與代號', copyVal: 'UO668 / TW232 / UO675', body: '• 12/25 (五) UO668：香港 HKG 11:05 ➔ 福岡 FUK 15:10\n• 12/29 (二) TW232：福岡 FUK 11:00 ➔ 釜山 PUS 12:00\n• 01/02 (六) UO675：釜山 PUS 13:55 ➔ 香港 HKG 16:40' },
+      { id: 'qi-2', title: '🏨 福岡住宿 (12/25–12/28 連住4晚)', copyVal: 'Shizutetsu Hotel Prezio Hakata Ekimae, 4-17-6 Hakata Ekimae, Hakata-ku, Fukuoka 812-0011 | TEL: +81-92-474-7777', body: '靜鐵 Prezio 飯店 博多站前 (Shizutetsu Hotel Prezio Hakata Ekimae)\n英文地址：4-17-6 Hakata Ekimae, Hakata-ku, Fukuoka 812-0011\n電話：+81-92-474-7777' },
+      { id: 'qi-3', title: '🏨 釜山住宿 (12/29–01/02 連住4晚)', copyVal: 'Avani Central Busan, 133 Jeonpo-daero, Nam-gu, Busan 48400 | TEL: +82-51-791-5800', body: '釜山阿瓦尼中央酒店 (Avani Central Busan)\n英文地址：133 Jeonpo-daero, Nam-gu, Busan 48400\n電話：+82-51-791-5800' },
+      { id: 'qi-4', title: '🚗 福岡自駕租車 (12/28 糸島行程)', copyVal: 'NISSAN Rent a Car Hakata Station South | TEL: 092-441-4123', body: '車型：Honda N-Box (09:00 取車)\n店鋪：NISSAN Rent a Car 博多站南店 (TEL: 092-441-4123)\n必帶：香港正式駕照 + 國際駕照 (IDP) + 護照 + 信用卡' }
+    ];
+
+    const INITIAL_TRIPS = [
+      {
+        id: 'trip-fb-2026',
+        name: '福岡・釜山 9日冬季之旅 (12/25–1/2)',
+        defaultRegion: 'fukuoka',
+        rates: { JPY: 0.052, KRW: 0.0059 },
+        quickInfo: structuredClone(DEFAULT_QUICK_INFO),
+        standaloneTickets: [],
+        prep: [
+          { id: 'p-1796817676812', category: '現金', currency: 'KRW', price: 170000, taxRefund: 0, taxCompany: '', payment: '現金', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-13', linkedDayId: '', url: '', title: '韓元現金', note: '韓元現金 17萬Won', done: false, imgs: [], qrs: [], _order: 0 },
+          { id: 'p1', category: '電話卡', currency: 'HKD', price: 270, taxRefund: 0, taxCompany: '', payment: '現金', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-19', linkedDayId: '', url: '', title: '日本5天 + 韓國5天 5G電話卡', note: '日本5天 5G無限上網 $75 x2\n韓國5天 5G無限上網 $60 x2', done: false, imgs: [], qrs: [], _order: 1 },
+          { id: 'p-1796817634148', category: '現金', currency: 'JPY', price: 100000, taxRefund: 0, taxCompany: '', payment: '現金', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-09', linkedDayId: '', url: '', title: '日元現金', note: '日元現金 10萬Yen', done: true, imgs: [], qrs: [], _order: 2 },
+          { id: 'p-1796817369737', category: '門票', currency: 'JPY', price: 0, taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-11-13', linkedDayId: 'day8', url: '', title: '松島海上纜車門票', note: '已預訂 1月1日 水晶車廂, 由松島灣站➔岩南公園', done: true, imgs: [], qrs: [], _order: 3 },
+          { id: 'p3', category: '門票', currency: 'HKD', price: 288, taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-10', linkedDayId: 'day6', url: '', title: '天空膠囊列車門票', note: '已預訂 12/30 雙人車廂, 由尾浦站➔青沙浦站', done: true, imgs: [], qrs: [], _order: 4 },
+          { id: 'p2', category: '保險', currency: 'HKD', price: 382.2, taxRefund: 0, taxCompany: '', payment: '現金', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-01', linkedDayId: '', url: '', title: 'Blue Cross 旅遊保險', note: 'Blue Cross 旅遊保險 12月25 - 1月2日', done: true, imgs: [], qrs: [], _order: 5 },
+          { id: 'p4', category: '租車', currency: 'HKD', price: 350, taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-02', linkedDayId: 'day4', url: '', title: '租車 Honda N-Box', note: 'NISSAN Rent a Car 博多站南店取車，帶齊香港正式駕照、國際駕照 (IDP) 及護照。', done: true, imgs: [], qrs: [], _order: 6 }
+        ],
+        days: [
+          {
+            id: 'day1', badge: 'DAY 1', isoDate: '2026-12-25', date: '12月25日 (五)', shortDate: '12/25 (五)', city: '香港 ➔ 福岡', region: 'fukuoka',
+            items: [
+              { id: 'd1-1', startTime: '11:05am', endTime: '15:10pm', tag: '航班', reserved: true, title: '搭乘 UO668 航班（香港 HKG ➔ 福岡 FUK）', mapQuery: 'Fukuoka Airport', mapCode: '', note: '11:05am 由香港出發，15:10pm 抵達福岡機場國際線航廈。', done: false, img: '', qrs: [] },
+              { id: 'd1-2', startTime: '16:00pm', endTime: '16:45pm', tag: '酒店', reserved: true, title: '入住 靜鐵 Prezio 飯店 博多站前', mapQuery: '靜鐵Prezio飯店博多站前', mapCode: 'TEL: 092-474-7777', note: '連住 4 晚（12/25–12/28），放下行李稍作休息。', done: false, img: '', qrs: [] },
+              { id: 'd1-3', startTime: '17:30pm', endTime: '20:15pm', tag: '商店', reserved: false, title: '博多運河城 (Canal City Hakata) & 聖誕燈飾', mapQuery: 'Canal City Hakata', mapCode: '', note: '聖誕節當晚感受博多站前燈飾氣氛，逛運河城運動與潮流店舖。', done: false, img: '', qrs: [] },
+              { id: 'd1-4', startTime: '21:00pm', endTime: '22:30pm', tag: '晚餐', reserved: true, title: '博多水炊き 鳥田 藥院店', mapQuery: '博多水炊き とり田 薬院店', mapCode: '', note: '聖誕夜暖胃雞肉水炊鍋，品嚐濃郁雞白湯與柚子胡椒。', done: false, img: '', qrs: [] }
+            ]
+          },
+          {
+            id: 'day2', badge: 'DAY 2', isoDate: '2026-12-26', date: '12月26日 (六)', shortDate: '12/26 (六)', city: '門司港・小倉', region: 'fukuoka',
+            items: [
+              { id: 'd2-1', startTime: '09:30am', endTime: '10:20am', tag: '交通', reserved: false, title: '博多站搭乘 JR 前往門司港站', mapQuery: 'JR Hakata Station', mapCode: '', note: '搭新幹線至小倉站轉乘 JR 鹿兒島本線至門司港站。', done: false, img: '', qrs: [] },
+              { id: 'd2-2', startTime: '10:30am', endTime: '12:15pm', tag: '景點', reserved: false, title: '門司港懷舊區 (Mojiko Retro) & 藍翼門司吊橋', mapQuery: '門司港懷舊區', mapCode: '', note: '漫步大正浪漫紅磚建築群、舊門司三井俱樂部與海港碼頭。', done: false, img: '', qrs: [] },
+              { id: 'd2-3', startTime: '12:30pm', endTime: '13:45pm', tag: '午餐', reserved: false, title: 'BEAR FRUITS 門司港名物燒咖哩', mapQuery: 'BEAR FRUITS Mojiko', mapCode: '', note: '門司港必吃起司焗烤燒咖哩，搭配特製辣油風味更佳。', done: false, img: '', qrs: [] },
+              { id: 'd2-4', startTime: '14:30pm', endTime: '17:30pm', tag: '景點', reserved: false, title: '小倉城 & 魚町銀天街', mapQuery: '小倉城', mapCode: '', note: '搭 JR 返回小倉站，參觀小倉城天守閣並於商店街散步逛街。', done: false, img: '', qrs: [] },
+              { id: 'd2-5', startTime: '18:30pm', endTime: '20:00pm', tag: '晚餐', reserved: false, title: '京壽司 (Kyo Sushi) 小倉店', mapQuery: '小倉 京壽司', mapCode: '', note: '品嚐北九州新鮮迴轉壽司後搭 JR 返回博多飯店休息。', done: false, img: '', qrs: [] }
+            ]
+          },
+          {
+            id: 'day3', badge: 'DAY 3', isoDate: '2026-12-27', date: '12月27日 (日)', shortDate: '12/27 (日)', city: '藥院・天神・大名', region: 'fukuoka',
+            items: [
+              { id: 'd3-1', startTime: '10:30am', endTime: '12:00pm', tag: '早餐', reserved: false, title: '藥院 (Yakuin) 精品咖啡廳早餐與選物散步', mapQuery: '福岡 藥院', mapCode: '', note: '喝杯手沖黑咖啡配吐司，探索藥院周邊生活雜貨與獨立小店。', done: false, img: '', qrs: [] },
+              { id: 'd3-2', startTime: '12:30pm', endTime: '13:45pm', tag: '午餐', reserved: false, title: '釜喜利烏龍麵 (Kamakiri Udon) 或 吉村烏龍麵', mapQuery: '釜喜利うどん 福岡', mapCode: '', note: '福岡特色軟彈烏龍麵配現炸牛蒡天婦羅。', done: false, img: '', qrs: [] },
+              { id: 'd3-3', startTime: '14:00pm', endTime: '17:00pm', tag: '商店', reserved: false, title: '天神 (Tenjin) & 大名 (Daimyo) 潮流球鞋購物區', mapQuery: '福岡 大名', mapCode: '', note: '主攻大名街頭品牌與球鞋名所（Billy\'s、atmos、ABC-MART Grand Stage）。', done: false, img: '', qrs: [] },
+              { id: 'd3-4', startTime: '17:00pm', endTime: '19:00pm', tag: '景點', reserved: false, title: '赤坂 (Akasaka) 街區散步', mapQuery: '福岡 赤坂', mapCode: '', note: '從大名步行延伸至赤坂一帶咖啡店與潮流選物店。', done: false, img: '', qrs: [] },
+              { id: 'd3-5', startTime: '19:30pm', endTime: '21:15pm', tag: '晚餐', reserved: true, title: '燒肉 Benjamin (Yakiniku Benjamin)', mapQuery: 'Yakiniku Benjamin Fukuoka', mapCode: '', note: '準時 19:30 入座享用高品質和牛燒肉晚餐。', done: false, img: '', qrs: [] }
+            ]
+          },
+          {
+            id: 'day4', badge: 'DAY 4', isoDate: '2026-12-28', date: '12月28日 (一)', shortDate: '12/28 (一)', city: '糸島自駕・LaLaport', region: 'fukuoka',
+            items: [
+              { id: 'd4-1', startTime: '09:00am', endTime: '09:30am', tag: '交通', reserved: true, title: 'NISSAN Rent a Car 博多站南店取車 (Honda N-Box)', mapQuery: 'NISSAN Rent a Car 博多站南', mapCode: 'TEL: 092-441-4123', note: '檢查車身與設定導航後自駕出發前往糸島（車程約 45 分鐘）。', done: false, img: '', qrs: [] },
+              { id: 'd4-2', startTime: '10:15am', endTime: '11:30am', tag: '景點', reserved: false, title: '櫻井二見浦 夫婦岩 (Sakurai Futamigaura)', mapQuery: '櫻井二見浦', mapCode: 'MapCode: 224 720 065*33', note: '海邊白色鳥居與夫婦岩地標，冬季海風強勁注意保暖。', done: false, img: '', qrs: [] },
+              { id: 'd4-3', startTime: '12:00pm', endTime: '13:15pm', tag: '午餐', reserved: false, title: '糸島海鮮堂 (Itoshima Kaisen-do)', mapQuery: '糸島海鮮堂', mapCode: 'TEL: 092-809-2311', note: '面海景觀享用新鮮海膽鮭魚卵海鮮丼。', done: false, img: '', qrs: [] },
+              { id: 'd4-4', startTime: '13:30pm', endTime: '14:45pm', tag: '景點', reserved: false, title: 'Palm Beach The Gardens (糸島)', mapQuery: 'Palm Beach The Gardens Itoshima', mapCode: 'MapCode: 224 631 285*44', note: '打卡天使之翼壁畫與海岸散步喝咖啡。', done: false, img: '', qrs: [] },
+              { id: 'd4-5', startTime: '15:30pm', endTime: '18:30pm', tag: '商店', reserved: false, title: '三井購物園區 LaLaport 福岡 (1:1 實物大牛高達)', mapQuery: '三井購物園區 LaLaport 福岡', mapCode: 'TEL: 092-707-9820', note: '商場大型停車場好停，逛街採購並與門口巨型鋼彈合照；傍晚加滿油還車。', done: false, img: '', qrs: [] },
+              { id: 'd4-6', startTime: '20:00pm', endTime: '22:00pm', tag: '晚餐', reserved: true, title: '鳥雞研究團 (Toritori Kenkyudan) Omakase 套餐', mapQuery: '鳥雞研究團 福岡', mapCode: '', note: '主廚發辦雞肉料理 Omakase 套餐，為福岡行程畫下完美句點。', done: false, img: '', qrs: [] }
+            ]
+          },
+          {
+            id: 'day5', badge: 'DAY 5', isoDate: '2026-12-29', date: '12月29日 (二)', shortDate: '12/29 (二)', city: '福岡 ➔ 釜山', region: 'busan',
+            items: [
+              { id: 'd5-1', startTime: '08:30am', endTime: '09:15am', tag: '交通', reserved: false, title: '靜鐵 Prezio 飯店退房 ➔ 福岡機場國際線', mapQuery: 'Fukuoka Airport International Terminal', mapCode: '', note: '提前 2.5 小時抵達機場辦理登機與出境手續。', done: false, img: '', qrs: [] },
+              { id: 'd5-2', startTime: '11:00am', endTime: '12:00pm', tag: '航班', reserved: true, title: '搭乘 TW232 航班（福岡 FUK ➔ 釜山 PUS）', mapQuery: 'Gimhae International Airport Busan', mapCode: '', note: '11:00am 由福岡出發，12:00pm 抵達釜山金海國際機場。', done: false, img: '', qrs: [] },
+              { id: 'd5-3', startTime: '13:30pm', endTime: '14:15pm', tag: '酒店', reserved: true, title: '入住 釜山阿瓦尼中央酒店 (Avani Central Busan)', mapQuery: 'Avani Central Busan', mapCode: '', note: '從金海機場搭 Uber / 計程車直達酒店（連住 4 晚：12/29–1/2）。', done: false, img: '', qrs: [] },
+              { id: 'd5-4', startTime: '14:30pm', endTime: '15:45pm', tag: '午餐', reserved: false, title: '機張手工刀切麵 (Gijang Kalguksu) 西面店', mapQuery: 'Gijang Kalguksu Seomyeon Busan', mapCode: '', note: '釜山抵達第一餐，熱騰騰手工刀切麵配紫菜飯捲。', done: false, img: '', qrs: [] },
+              { id: 'd5-5', startTime: '16:00pm', endTime: '19:00pm', tag: '商店', reserved: false, title: '田浦咖啡街 (Jeonpo Cafe Street) & 西面潮流商圈', mapQuery: 'Jeonpo Cafe Street Busan', mapCode: '', note: '逛田浦洞韓系設計師服飾與特色咖啡廳，採買保暖手套與耳罩。', done: false, img: '', qrs: [] },
+              { id: 'd5-6', startTime: '19:30pm', endTime: '21:15pm', tag: '晚餐', reserved: false, title: '味贊王鹽烤肉 (Matchandeul) 西面店', mapQuery: 'Matchandeul Wang Sogeum Gui Seomyeon Busan', mapCode: '', note: '專人代烤厚切五花肉與梅花肉，搭配石鍋飯與大醬湯。', done: false, img: '', qrs: [] }
+            ]
+          },
+          {
+            id: 'day6', badge: 'DAY 6', isoDate: '2026-12-30', date: '12月30日 (三)', shortDate: '12/30 (三)', city: '海雲台・青沙浦・廣安里', region: 'busan',
+            items: [
+              { id: 'd6-1', startTime: '10:00am', endTime: '11:15am', tag: '早餐', reserved: false, title: '海雲台 巨大韓牛湯 (Geodae Gomtang)', mapQuery: 'Geodae Gomtang Haeundae Busan', mapCode: '', note: '濃郁純白牛骨湯早午餐，暖身又高蛋白。', done: false, img: '', qrs: [] },
+              { id: 'd6-2', startTime: '11:30am', endTime: '12:30pm', tag: '景點', reserved: true, title: '海雲台藍線公園 天空膠囊列車 (尾浦 ➔ 青沙浦)', mapQuery: 'Haeundae Blueline Park Mipo Station Busan', mapCode: '', note: '已預訂車廂，現場請切換至底部「🎟️ 門票」分頁或點擊下方按鈕出示 QR Code。', done: false, img: '', qrs: [] },
+              { id: 'd6-3', startTime: '13:00pm', endTime: '16:00pm', tag: '景點', reserved: false, title: '青沙浦 (Cheongsapo) 紅白燈塔 & 海岸平交道', mapQuery: 'Cheongsapo Busan', mapCode: '', note: '下車後打卡青沙浦平交道、天空步道與海景咖啡廳小憩。', done: false, img: '', qrs: [] },
+              { id: 'd6-4', startTime: '17:00pm', endTime: '18:45pm', tag: '景點', reserved: false, title: '廣安里海水浴場 (Gwangalli Beach) & 廣安大橋夜景', mapQuery: 'Gwangalli Beach Busan', mapCode: '', note: '搭計程車前往廣安里，欣賞日落後點燈的廣安大橋跨海夜景。', done: false, img: '', qrs: [] },
+              { id: 'd6-5', startTime: '19:00pm', endTime: '20:45pm', tag: '晚餐', reserved: false, title: 'Nasari Sikdang (나사리식당) 廣安里海景餐廳', mapQuery: 'Nasari Sikdang Gwangalli Busan', mapCode: '', note: '面對廣安大橋享用海鮮刀切麵與海鮮煎餅晚餐。', done: false, img: '', qrs: [] }
+            ]
+          },
+          {
+            id: 'day7', badge: 'DAY 7', isoDate: '2026-12-31', date: '12月31日 (四)', shortDate: '12/31 (四)', city: '新世界 Centum City・跨年', region: 'busan',
+            items: [
+              { id: 'd7-1', startTime: '11:30am', endTime: '17:30pm', tag: '商店', reserved: false, title: '新世界百貨 Centum City 店 & Spa Land 汗蒸幕', mapQuery: 'Shinsegae Centum City Busan', mapCode: '', note: '世界最大百貨公司，室內吹暖氣逛韓國潮牌、國際精品，下午可體驗 Spa Land 汗蒸幕。', done: false, img: '', qrs: [] },
+              { id: 'd7-2', startTime: '13:30pm', endTime: '14:45pm', tag: '午餐', reserved: false, title: '新世界百貨美食街 / 精品韓食餐廳', mapQuery: 'Shinsegae Centum City Busan', mapCode: '', note: '百貨內選擇極多，免受寒風吹襲輕鬆享用午餐。', done: false, img: '', qrs: [] },
+              { id: 'd7-3', startTime: '20:00pm', endTime: '22:30pm', tag: '晚餐', reserved: false, title: '2026 除夕跨年夜大餐（西面 / 廣安里）', mapQuery: 'Seomyeon Busan', mapCode: '', note: '跨年夜人潮眾多，建議提早用餐並使用 Uber 叫車返回阿瓦尼中央酒店。', done: false, img: '', qrs: [] }
+            ]
+          },
+          {
+            id: 'day8', badge: 'DAY 8', isoDate: '2027-01-01', date: '1月1日 (五)', shortDate: '1/1 (五)', city: '南浦洞・影島・松島纜車', region: 'busan',
+            items: [
+              { id: 'd8-1', startTime: '10:30am', endTime: '12:15pm', tag: '商店', reserved: false, title: '南浦洞 (Nampo-dong) 光復路時尚街 & BIFF 廣場', mapQuery: 'BIFF Square Busan', mapCode: '', note: '元旦走訪釜山舊城區，品嚐現煎黑糖堅果餅與逛運動品牌街。', done: false, img: '', qrs: [] },
+              { id: 'd8-2', startTime: '12:30pm', endTime: '13:45pm', tag: '午餐', reserved: false, title: '李在模披薩 (Lee Jae Mo Pizza) 南浦總店', mapQuery: 'Lee Jae Mo Pizza Busan', mapCode: '', note: '釜山超人氣濃郁起司披薩名店，建議先抽號碼牌。', done: false, img: '', qrs: [] },
+              { id: 'd8-3', startTime: '14:00pm', endTime: '16:00pm', tag: '景點', reserved: false, title: '影島 (Yeongdo) 白淺灘文化村 & Momos Coffee', mapQuery: 'Huinnyeoul Culture Village Busan', mapCode: '', note: '搭計程車過影島大橋，沿海岸懸崖步道散步並到世界冠軍咖啡 Momos 喝咖啡。', done: false, img: '', qrs: [] },
+              { id: 'd8-4', startTime: '16:30pm', endTime: '18:15pm', tag: '景點', reserved: false, title: '松島海上纜車 (Songdo Marine Cable Car)', mapQuery: 'Songdo Marine Cable Car Busan', mapCode: '', note: '搭乘透明水晶車廂橫跨海面，欣賞岩南公園與海上日落美景。', done: false, img: '', qrs: [] },
+              { id: 'd8-5', startTime: '19:30pm', endTime: '21:15pm', tag: '晚餐', reserved: false, title: '札嘎其市場海鮮 / 西面韓式晚餐', mapQuery: 'Jagalchi Market Busan', mapCode: '', note: '晚餐後返回酒店整理 9 天戰利品與行李。', done: false, img: '', qrs: [] }
+            ]
+          },
+          {
+            id: 'day9', badge: 'DAY 9', isoDate: '2027-01-02', date: '1月2日 (六)', shortDate: '1/2 (六)', city: '釜山 ➔ 香港', region: 'busan',
+            items: [
+              { id: 'd9-1', startTime: '09:30am', endTime: '11:00am', tag: '早餐', reserved: false, title: '西面咖啡廳早餐 & 阿瓦尼中央酒店退房', mapQuery: 'Avani Central Busan', mapCode: '', note: '享用簡單早餐後辦理 Check-out，確認護照與退稅單據。', done: false, img: '', qrs: [] },
+              { id: 'd9-2', startTime: '11:15am', endTime: '12:00pm', tag: '交通', reserved: false, title: '搭乘 Uber / 計程車前往釜山金海國際機場', mapQuery: 'Gimhae International Airport Busan', mapCode: '', note: '車程約 25–35 分鐘，抵達機場辦理行李託運與退稅手續。', done: false, img: '', qrs: [] },
+              { id: 'd9-3', startTime: '13:55pm', endTime: '16:40pm', tag: '航班', reserved: true, title: '搭乘 UO675 航班（釜山 PUS ➔ 香港 HKG）', mapQuery: 'Hong Kong International Airport', mapCode: '', note: '13:55pm 由釜山金海機場起飛，順利返抵香港國際機場！', done: false, img: '', qrs: [] }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ================= 1. Image Vault Engine (Decoupled Storage) =================
+    let imageVault = {};
+    try {
+      imageVault = JSON.parse(localStorage.getItem(STORAGE_KEY_IMAGES)) || {};
+    } catch (e) { imageVault = {}; }
+    const inFlightImages = {};
+
+    function saveImageVaultLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY_IMAGES, JSON.stringify(imageVault));
+      } catch (e) {
+        showToast('⚠️ 手機本機圖片快取已滿，圖片仍會同步至雲端');
+      }
+    }
+
+    function storeImageAsset(dataUrl, pushToCloud = true) {
+      if (!dataUrl) return '';
+      if (dataUrl.startsWith('img_')) return dataUrl;
+      const imgId = 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      imageVault[imgId] = dataUrl;
+      saveImageVaultLocal();
+      if (pushToCloud) {
+        fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/images/${imgId}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dataUrl)
+        }, 2).catch(() => {});
+      }
+      return imgId;
+    }
+
+    function getImageSrcSync(ref) {
+      if (!ref) return '';
+      if (ref.startsWith('data:')) return ref;
+      return imageVault[ref] || TRANSPARENT_PIXEL;
+    }
+
+    async function resolveImageAsync(ref) {
+      if (!ref) return '';
+      if (ref.startsWith('data:')) return ref;
+      if (imageVault[ref]) return imageVault[ref];
+      if (inFlightImages[ref]) return inFlightImages[ref];
+
+      inFlightImages[ref] = (async () => {
+        try {
+          const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/images/${ref}.json`, { method: 'GET' }, 1);
+          const dataUrl = await res.json();
+          if (typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
+            imageVault[ref] = dataUrl;
+            saveImageVaultLocal();
+            return dataUrl;
+          }
+        } catch (e) {}
+        return TRANSPARENT_PIXEL;
+      })();
+
+      const out = await inFlightImages[ref];
+      delete inFlightImages[ref];
+      return out;
+    }
+
+    function hydrateLazyImages(rootEl = document) {
+      rootEl.querySelectorAll('img[data-img-ref]').forEach(img => {
+        const ref = img.dataset.imgRef;
+        if (!ref) return;
+        if (ref.startsWith('data:') || imageVault[ref]) {
+          img.src = ref.startsWith('data:') ? ref : imageVault[ref];
+          img.removeAttribute('data-img-ref');
+        } else {
+          resolveImageAsync(ref).then(src => {
+            if (src && src !== TRANSPARENT_PIXEL) {
+              img.src = src;
+              img.removeAttribute('data-img-ref');
+            }
+          });
+        }
+      });
+    }
+
+    function extractInlineBase64FromWorkspace(ws, pushExtracted = false) {
+      let migrated = false;
+      (ws.trips || []).forEach(trip => {
+        (trip.standaloneTickets || []).forEach(tk => {
+          if (tk.data && tk.data.startsWith('data:')) { tk.data = storeImageAsset(tk.data, pushExtracted); migrated = true; }
+        });
+        (trip.days || []).forEach(d => (d.items || []).forEach(s => {
+          if (s.img && s.img.startsWith('data:')) { s.img = storeImageAsset(s.img, pushExtracted); migrated = true; }
+          (s.qrs || []).forEach(qr => {
+            if (qr.data && qr.data.startsWith('data:')) { qr.data = storeImageAsset(qr.data, pushExtracted); migrated = true; }
+          });
+        }));
+        (trip.prep || []).forEach(p => {
+          if (p.img && p.img.startsWith('data:')) {
+            p.imgs = [storeImageAsset(p.img, pushExtracted), ...(p.imgs || [])];
+            delete p.img;
+            migrated = true;
+          }
+          if (Array.isArray(p.imgs)) {
+            p.imgs = p.imgs.map(src => {
+              if (src && src.startsWith('data:')) { migrated = true; return storeImageAsset(src, pushExtracted); }
+              return src;
+            });
+          }
+          (p.qrs || []).forEach(qr => {
+            if (qr.data && qr.data.startsWith('data:')) { qr.data = storeImageAsset(qr.data, pushExtracted); migrated = true; }
+          });
+        });
+      });
+      return migrated;
+    }
+
+    // ================= 2. App State & Safe Parsers =================
+    let workspace = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_WORKSPACE));
+      } catch (e) { return null; }
+    })() || {
+      updatedAt: 0,
+      activeTripId: INITIAL_TRIPS[0].id,
+      trips: structuredClone(INITIAL_TRIPS)
+    };
+
+    let selectedDayId = null;
+    let dayTagFilter = 'ALL';
+    let editingPrepId = null;
+    let editingSpotId = null;
+    let editingDayHeader = false;
+    let editingQuickInfo = false;
+    let shopFilterMode = 'ALL';
+    let ticketFilterMode = 'ALL';
+    let currentTabId = 'view-itinerary';
+    let selectedWeatherRegion = 'fukuoka';
+    let currentMapQueryText = '靜鐵Prezio飯店博多站前';
+    let mapInitialized = false;
+    let wakeLockSentinel = null;
+    let undoSnapshot = null;
+
+    const tempSpotImgDraft = {};
+    const tempQrDrafts = {};
+    const tempPrepImgDrafts = {};
+    const tempPrepQrDrafts = {};
+    const weatherCache = {};
+    const inFlightWeather = {};
+
+    let activeSyncCount = 0;
+    let syncDebounceTimer = null;
+    const pendingSyncSlices = new Set();
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, undoAction = null) {
+      const banner = $('toastBanner');
+      const undoBtn = $('toastUndoBtn');
+      $('toastText').textContent = msg;
+      undoSnapshot = undoAction;
+
+      if (undoAction) {
+        undoBtn.style.display = 'inline-block';
+      } else {
+        undoBtn.style.display = 'none';
+      }
+
+      banner.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.remove('show');
+        undoSnapshot = null;
+      }, undoAction ? 4200 : 2200);
+    }
+
+    $('toastUndoBtn').addEventListener('click', () => {
+      if (typeof undoSnapshot === 'function') {
+        const fn = undoSnapshot;
+        undoSnapshot = null;
+        $('toastBanner').classList.remove('show');
+        fn();
+      }
+    });
+
+    function copyTextWithToast(text, customMsg) {
+      const str = String(text ?? '');
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(str).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      showToast(customMsg || `已複製：${str}`);
+    }
+
+    function evaluateMathAmount(rawStr) {
+      const cleaned = String(rawStr || '').replace(/,/g, '').replace(/\s+/g, '');
+      if (!cleaned) return 0;
+      if (!/^[0-9+\-*/().]+$/.test(cleaned)) return parseFloat(cleaned) || 0;
+      try {
+        const tokens = cleaned.match(/(\d+\.?\d*|\.\d+|[+\-*/()])/g);
+        if (!tokens) return 0;
+        const output = [], ops = [];
+        const prec = { '+': 1, '-': 1, '*': 2, '/': 2 };
+        tokens.forEach((tok, idx) => {
+          if (!isNaN(tok)) {
+            output.push(parseFloat(tok));
+          } else if (tok === '(') {
+            ops.push(tok);
+          } else if (tok === ')') {
+            while (ops.length && ops[ops.length - 1] !== '(') output.push(ops.pop());
+            ops.pop();
+          } else {
+            if (tok === '-' && (idx === 0 || ['(', '+', '-', '*', '/'].includes(tokens[idx - 1]))) output.push(0);
+            while (ops.length && prec[ops[ops.length - 1]] >= prec[tok]) output.push(ops.pop());
+            ops.push(tok);
+          }
+        });
+        while (ops.length) output.push(ops.pop());
+        const stack = [];
+        output.forEach(item => {
+          if (typeof item === 'number') stack.push(item);
+          else {
+            const b = stack.pop() ?? 0, a = stack.pop() ?? 0;
+            if (item === '+') stack.push(a + b);
+            else if (item === '-') stack.push(a - b);
+            else if (item === '*') stack.push(a * b);
+            else if (item === '/') stack.push(b !== 0 ? a / b : 0);
+          }
+        });
+        const res = stack[0];
+        if (typeof res === 'number' && isFinite(res) && res >= 0) return Math.round(res * 100) / 100;
+      } catch (e) {}
+      return parseFloat(cleaned) || 0;
+    }
+
+    function getTodayIsoString() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function isDayPast(day) {
+      return Boolean(day.isoDate && day.isoDate < getTodayIsoString());
+    }
+
+    function pickInitialDayForTrip(trip) {
+      const todayIso = getTodayIsoString();
+      const exact = trip.days.find(d => d.isoDate === todayIso);
+      if (exact) return exact.id;
+      const upcoming = trip.days.find(d => !d.isoDate || d.isoDate >= todayIso);
+      return upcoming ? upcoming.id : (trip.days[0]?.id || null);
+    }
+
+    function normalizePrepItem(item, idx = 0) {
+      if (!Array.isArray(item.imgs)) item.imgs = item.img ? [item.img] : [];
+      if (!Array.isArray(item.qrs)) item.qrs = [];
+      item.payer = item.payer || '我';
+      item.url = item.url ?? '';
+      item.linkedDayId = item.linkedDayId ?? '';
+      item.taxRefund = Number(item.taxRefund) || 0;
+      item.taxCompany = item.taxCompany ?? '';
+      item.proxyFor = item.proxyFor ?? '';
+      item.proxyPaid = Boolean(item.proxyPaid);
+      item._order = typeof item._order === 'number' ? item._order : idx;
+      return item;
+    }
+
+    function getActiveTrip() {
+      let trip = workspace.trips.find(t => t.id === workspace.activeTripId);
+      if (!trip) {
+        trip = workspace.trips[0];
+        workspace.activeTripId = trip.id;
+      }
+      trip.rates = trip.rates || { JPY: 0.052, KRW: 0.0059 };
+      if (!Array.isArray(trip.quickInfo)) trip.quickInfo = structuredClone(DEFAULT_QUICK_INFO);
+      if (!Array.isArray(trip.standaloneTickets)) trip.standaloneTickets = [];
+      if (!Array.isArray(trip.prep)) trip.prep = [];
+      trip.prep.forEach((p, idx) => normalizePrepItem(p, idx));
+      return trip;
+    }
+
+    function convertToHkd(amount, currency) {
+      const trip = getActiveTrip();
+      const val = Number(amount) || 0;
+      if (currency === 'JPY') return val * (trip.rates.JPY || 0.052);
+      if (currency === 'KRW') return val * (trip.rates.KRW || 0.0059);
+      return val;
+    }
+
+    function persistWorkspaceLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY_WORKSPACE, JSON.stringify(workspace));
+      } catch (e) {
+        showToast('⚠️ 本機儲存空間已滿，建議清理舊旅程分頁');
+      }
+    }
+
+    // ================= 3. Weather Engine =================
+    function wmoToIconAndText(code) {
+      if (code === 0) return { icon: '☀️', text: '晴朗無雲' };
+      if (code <= 3) return { icon: '⛅', text: '多雲時晴' };
+      if (code <= 48) return { icon: '🌫️', text: '有霧' };
+      if (code <= 67) return { icon: '🌧️', text: '有雨' };
+      if (code <= 77) return { icon: '❄️', text: '降雪' };
+      if (code <= 82) return { icon: '🌦️', text: '短暫陣雨' };
+      return { icon: '⛈️', text: '雷陣雨' };
+    }
+
+    async function fetchCityWeather(cityKey) {
+      const cfg = CITY_COORDS[cityKey] || CITY_COORDS.fukuoka;
+      if (weatherCache[cityKey]) return weatherCache[cityKey];
+      if (inFlightWeather[cityKey]) return inFlightWeather[cityKey];
+
+      inFlightWeather[cityKey] = (async () => {
+        for (const m of [cfg.model, 'best_match']) {
+          try {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=auto&models=${m}`;
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const data = await res.json();
+            const cur = data.current;
+            if (!cur || cur.temperature_2m == null) continue;
+
+            const info = wmoToIconAndText(cur.weather_code);
+            const daily = data.daily;
+            const forecast = (daily?.time || []).map((t, idx) => {
+              const dInfo = wmoToIconAndText(daily.weather_code[idx]);
+              return {
+                date: t,
+                icon: dInfo.icon,
+                text: dInfo.text,
+                max: daily.temperature_2m_max[idx] != null ? Math.round(daily.temperature_2m_max[idx]) : '--',
+                min: daily.temperature_2m_min[idx] != null ? Math.round(daily.temperature_2m_min[idx]) : '--',
+                pop: daily.precipitation_probability_max?.[idx] ?? null
+              };
+            });
+
+            const result = {
+              cityName: cfg.name, shortName: cfg.short, source: cfg.source,
+              icon: info.icon, text: info.text,
+              temp: Math.round(cur.temperature_2m),
+              apparent: Math.round(cur.apparent_temperature ?? cur.temperature_2m),
+              humidity: cur.relative_humidity_2m != null ? Math.round(cur.relative_humidity_2m) : '--',
+              wind: cur.wind_speed_10m != null ? Math.round(cur.wind_speed_10m) : '--',
+              forecast
+            };
+            weatherCache[cityKey] = result;
+            return result;
+          } catch (e) {}
+        }
+        return { cityName: cfg.name, shortName: cfg.short, source: cfg.source, icon: '⛅', text: '暫無連線', temp: '--', apparent: '--', humidity: '--', wind: '--', forecast: [] };
+      })();
+
+      const out = await inFlightWeather[cityKey];
+      delete inFlightWeather[cityKey];
+      return out;
+    }
+
+    async function renderWeatherPage(regionKey) {
+      selectedWeatherRegion = regionKey || selectedWeatherRegion;
+      document.querySelectorAll('#weatherCityButtons .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.region === selectedWeatherRegion);
+      });
+
+      const w = await fetchCityWeather(selectedWeatherRegion);
+      $('wPageSource').textContent = w.source;
+      $('wPageCityName').textContent = w.cityName;
+      $('wPageDesc').textContent = `${w.text}（即時更新）`;
+      $('wPageIcon').textContent = w.icon;
+      $('wPageTemp').textContent = `${w.temp}°C`;
+      $('wPageApparent').textContent = `${w.apparent}°C`;
+      $('wPageHumidity').textContent = `${w.humidity}%`;
+      $('wPageWind').textContent = `${w.wind} km/h`;
+
+      const fList = $('wPageForecastList');
+      if (!w.forecast.length) {
+        fList.innerHTML = `<div style="font-size:13px; color:var(--text-sub);">暫無未來預報資料</div>`;
+        return;
+      }
+      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+      fList.innerHTML = w.forecast.map((d, idx) => {
+        const dt = new Date(d.date + 'T00:00:00');
+        const label = idx === 0 ? '今天' : `${d.date.slice(5).replace('-', '/')} (${weekdays[dt.getDay()]})`;
+        return `
+          <div class="forecast-row">
+            <span style="font-weight:700; min-width:92px;">${label}</span>
+            <span>${d.icon} ${d.text}</span>
+            <span style="font-size:12px; color:var(--text-sub);">${d.pop != null ? `💧 ${d.pop}%` : ''}</span>
+            <span style="font-weight:700;"><span style="color:#3B82F6;">${d.min}°</span> / <span style="color:var(--accent);">${d.max}°</span></span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('#weatherCityButtons .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => renderWeatherPage(btn.dataset.region));
+    });
+
+    // ================= 4. Firebase 13-Byte Heartbeat & Granular Sync =================
+    function setSyncBadge(state, text) {
+      const badge = $('cloudSyncStatus');
+      if (!badge) return;
+      badge.className = `sync-badge ${state}`;
+      badge.textContent = text;
+    }
+
+    async function fetchWithRetry(url, options, retries = 2) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8500);
+          const res = await fetch(url, { ...options, signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res;
+        } catch (err) {
+          if (attempt === retries) throw err;
+          await new Promise(r => setTimeout(r, 450 * (attempt + 1)));
+        }
+      }
+    }
+
+    async function flushPendingCloudPush() {
+      const slices = Array.from(pendingSyncSlices);
+      pendingSyncSlices.clear();
+      if (!slices.length) return;
+
+      activeSyncCount++;
+      setSyncBadge('syncing', '🔄 同步中');
+      try {
+        const trip = getActiveTrip();
+        const updates = {
+          'workspace/updatedAt': workspace.updatedAt,
+          [`workspace/tripsMeta/${trip.id}`]: {
+            id: trip.id,
+            name: trip.name,
+            defaultRegion: trip.defaultRegion || 'fukuoka',
+            rates: trip.rates || { JPY: 0.052, KRW: 0.0059 },
+            quickInfo: trip.quickInfo || DEFAULT_QUICK_INFO,
+            standaloneTickets: trip.standaloneTickets || []
+          }
+        };
+
+        slices.forEach(slice => {
+          if (slice === 'ALL') {
+            const prepMap = {};
+            trip.prep.forEach((p, idx) => { prepMap[p.id] = { ...p, _order: idx }; });
+            updates[`workspace/tripsPrepMap/${trip.id}`] = prepMap;
+
+            const daysMap = {};
+            trip.days.forEach((d, idx) => { daysMap[d.id] = { ...d, _order: idx }; });
+            updates[`workspace/tripsDays/${trip.id}`] = daysMap;
+          } else if (slice === 'PREP') {
+            const prepMap = {};
+            trip.prep.forEach((p, idx) => { prepMap[p.id] = { ...p, _order: idx }; });
+            updates[`workspace/tripsPrepMap/${trip.id}`] = prepMap;
+          } else if (slice.startsWith('PREP_ITEM:')) {
+            const pId = slice.slice(10);
+            const idx = trip.prep.findIndex(p => p.id === pId);
+            updates[`workspace/tripsPrepMap/${trip.id}/${pId}`] = idx > -1 ? { ...trip.prep[idx], _order: idx } : null;
+          } else if (slice.startsWith('DAY:')) {
+            const dId = slice.slice(4);
+            const idx = trip.days.findIndex(d => d.id === dId);
+            if (idx > -1) updates[`workspace/tripsDays/${trip.id}/${dId}`] = { ...trip.days[idx], _order: idx };
+          }
+        });
+
+        await fetchWithRetry(`${FIREBASE_BASE_URL}/.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updates)
+        }, 2);
+
+        setSyncBadge('', '☁️ 雙人已同步');
+      } catch (err) {
+        setSyncBadge('error', '⚠️ 離線暫存');
+      } finally {
+        activeSyncCount = Math.max(0, activeSyncCount - 1);
+      }
+    }
+
+    function saveWorkspace(slices = 'ALL', immediate = false) {
+      workspace.updatedAt = Date.now();
+      persistWorkspaceLocal();
+      updateTicketsNavBadge();
+
+      const arr = Array.isArray(slices) ? slices : [slices];
+      arr.forEach(s => pendingSyncSlices.add(s));
+      clearTimeout(syncDebounceTimer);
+      if (immediate) flushPendingCloudPush();
+      else syncDebounceTimer = setTimeout(flushPendingCloudPush, 350);
+    }
+
+    async function pullWorkspaceFromCloud(forceOverride = false) {
+      if ((activeSyncCount > 0 || pendingSyncSlices.size > 0) && !forceOverride) return;
+      try {
+        const localTs = Number(workspace.updatedAt) || 0;
+
+        if (!forceOverride && localTs > 0) {
+          const tsRes = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json?t=${Date.now()}`, { method: 'GET' }, 1);
+          const cloudTs = Number(await tsRes.json()) || 0;
+          if (cloudTs > 0 && cloudTs <= localTs) {
+            setSyncBadge('', '☁️ 雙人已同步');
+            return;
+          }
+        }
+
+        const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace.json?t=${Date.now()}`, { method: 'GET' }, 1);
+        const raw = await res.json();
+
+        if (!raw) {
+          saveWorkspace('ALL', true);
+          return;
+        }
+
+        const cloudTs = Number(raw.updatedAt) || 0;
+        if (forceOverride || cloudTs > localTs) {
+          if (raw.tripsMeta && typeof raw.tripsMeta === 'object') {
+            const currentActiveId = workspace.activeTripId;
+            const rebuiltTrips = Object.values(raw.tripsMeta).map(meta => {
+              let cloudPrep = raw.tripsPrepMap?.[meta.id]
+                ? Object.values(raw.tripsPrepMap[meta.id]).filter(Boolean).sort((a, b) => (a._order ?? 0) - (b._order ?? 0))
+                : [];
+              const cloudDays = raw.tripsDays?.[meta.id]
+                ? Object.values(raw.tripsDays[meta.id]).sort((a, b) => (a._order ?? 0) - (b._order ?? 0))
+                : structuredClone(INITIAL_TRIPS[0].days);
+
+              const localTrip = workspace.trips.find(t => t.id === meta.id);
+              if (editingPrepId && localTrip) {
+                const lItem = localTrip.prep.find(p => p.id === editingPrepId);
+                if (lItem) {
+                  cloudPrep = cloudPrep.some(p => p.id === editingPrepId)
+                    ? cloudPrep.map(p => p.id === editingPrepId ? lItem : p)
+                    : [lItem, ...cloudPrep];
+                }
+              }
+
+              let mergedDays = cloudDays;
+              if (editingSpotId && localTrip) {
+                mergedDays = mergedDays.map(cDay => {
+                  const lDay = localTrip.days.find(d => d.id === cDay.id);
+                  const lSpot = lDay?.items.find(s => s.id === editingSpotId);
+                  if (!lSpot) return cDay;
+                  return {
+                    ...cDay,
+                    items: cDay.items.some(s => s.id === editingSpotId)
+                      ? cDay.items.map(s => s.id === editingSpotId ? lSpot : s)
+                      : [...cDay.items, lSpot]
+                  };
+                });
+              }
+
+              return {
+                ...meta,
+                standaloneTickets: Array.isArray(meta.standaloneTickets) ? meta.standaloneTickets : [],
+                quickInfo: (editingQuickInfo && localTrip) ? localTrip.quickInfo : (Array.isArray(meta.quickInfo) ? meta.quickInfo : structuredClone(DEFAULT_QUICK_INFO)),
+                prep: cloudPrep,
+                days: mergedDays
+              };
+            });
+
+            if (rebuiltTrips.length) {
+              workspace = {
+                updatedAt: cloudTs,
+                activeTripId: rebuiltTrips.some(t => t.id === currentActiveId) ? currentActiveId : rebuiltTrips[0].id,
+                trips: rebuiltTrips
+              };
+            }
+          }
+          const migrated = extractInlineBase64FromWorkspace(workspace, true);
+          persistWorkspaceLocal();
+          if (migrated) saveWorkspace('ALL', false);
+          renderActiveViewOnly();
+        }
+        setSyncBadge('', '☁️ 雙人已同步');
+      } catch (err) {
+        setSyncBadge('error', '⚠️ 連線異常');
+      }
+    }
+
+    $('cloudSyncStatus').addEventListener('click', () => { setSyncBadge('syncing', '🔄 同步中'); pullWorkspaceFromCloud(true); });
+    $('forcePullCloudBtn').addEventListener('click', () => { setSyncBadge('syncing', '🔄 同步中'); pullWorkspaceFromCloud(true); });
+    $('forcePushCloudBtn').addEventListener('click', () => saveWorkspace('ALL', true));
+    $('openFirebaseRuleBtn').addEventListener('click', () => $('firebaseRuleModal').classList.add('open'));
+    $('copyFirebaseRuleBtn').addEventListener('click', () => copyTextWithToast($('firebaseRuleCode').textContent, '已複製 Firebase 規則代碼！'));
+
+    setInterval(() => { if (document.visibilityState === 'visible') pullWorkspaceFromCloud(false); }, 5000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullWorkspaceFromCloud(false); });
+
+    // ================= 5. Global Modal & Scanner WakeLock Controls =================
+    document.querySelectorAll('.modal-backdrop').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      const closeTarget = e.target.closest('[data-close-modal]');
+      if (closeTarget) {
+        $(closeTarget.dataset.closeModal)?.classList.remove('open');
+      }
+    });
+
+    async function requestScannerWakeLock() {
+      try {
+        if ('wakeLock' in navigator && !wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+        }
+      } catch (e) {}
+    }
+
+    function releaseScannerWakeLock() {
+      if (wakeLockSentinel) {
+        wakeLockSentinel.release().catch(() => {});
+        wakeLockSentinel = null;
+      }
+    }
+
+    async function openScannerLightbox(refOrSrc, caption = '電子門票 QR Code') {
+      $('scannerCaption').textContent = caption;
+      $('scannerTargetImg').src = getImageSrcSync(refOrSrc);
+      $('scannerLightbox').classList.add('open');
+      requestScannerWakeLock();
+      const fullSrc = await resolveImageAsync(refOrSrc);
+      if (fullSrc && fullSrc !== TRANSPARENT_PIXEL) $('scannerTargetImg').src = fullSrc;
+    }
+
+    function closeScannerLightbox() {
+      $('scannerLightbox').classList.remove('open');
+      releaseScannerWakeLock();
+    }
+
+    $('scannerLightbox').addEventListener('click', (e) => {
+      if (e.target.id !== 'scannerTargetImg') closeScannerLightbox();
+    });
+    $('closeScannerBtn').addEventListener('click', closeScannerLightbox);
+
+    async function openLightbox(refOrSrc, caption = '') {
+      $('lightboxCaption').textContent = caption;
+      $('imgLightboxTarget').src = getImageSrcSync(refOrSrc);
+      $('imgLightboxModal').classList.add('open');
+      const fullSrc = await resolveImageAsync(refOrSrc);
+      if (fullSrc && fullSrc !== TRANSPARENT_PIXEL) $('imgLightboxTarget').src = fullSrc;
+    }
+
+    // ================= 6. Navigation & Lazy View Rendering =================
+    function switchBottomTab(targetId) {
+      currentTabId = targetId;
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === targetId));
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === targetId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderActiveViewOnly();
+    }
+
+    document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchBottomTab(btn.dataset.target));
+    });
+
+    function renderActiveViewOnly() {
+      const trip = getActiveTrip();
+      $('activeTripTitle').textContent = trip.name;
+      updateTicketsNavBadge();
+
+      if (currentTabId === 'view-itinerary') {
+        renderDayNavStrip(false);
+        renderSingleDayItinerary();
+      } else if (currentTabId === 'view-shopping') {
+        renderPrepList();
+      } else if (currentTabId === 'view-tickets') {
+        renderTicketsPage();
+      } else if (currentTabId === 'view-weather') {
+        const activeDay = trip.days.find(d => d.id === selectedDayId) || trip.days[0];
+        renderWeatherPage(activeDay?.region || selectedWeatherRegion);
+      } else if (currentTabId === 'view-fx') {
+        updateFxFullPage();
+      }
+    }
+
+    const settingsBtn = $('settingsToggleBtn');
+    const settingsDrawer = $('settingsDrawer');
+    settingsBtn.addEventListener('click', () => {
+      const isOpen = settingsDrawer.classList.toggle('open');
+      settingsBtn.classList.toggle('open', isOpen);
+      settingsBtn.textContent = isOpen ? '✕ 收起' : '⚙️ 設定';
+      if (isOpen) {
+        renderTripTabs();
+        try {
+          const kb = (new Blob([JSON.stringify(workspace)]).size / 1024).toFixed(1);
+          $('storageSizeLabel').textContent = `主資料體積 ${kb} KB（圖片已分離加速）`;
+        } catch (e) {}
+      }
+    });
+
+    // ================= 7. Quick Info & Driver Flashcard =================
+    function renderQuickInfoModal() {
+      const trip = getActiveTrip();
+      const container = $('quickInfoBodyContainer');
+      $('toggleEditQuickInfoBtn').textContent = editingQuickInfo ? '✓ 完成編輯' : '✎ 編輯';
+
+      if (editingQuickInfo) {
+        container.innerHTML = trip.quickInfo.map((item, idx) => `
+          <div class="quick-info-block">
+            <input class="edit-input" style="font-weight:700;" id="qi-title-${idx}" value="${escapeHtml(item.title)}" />
+            <input class="edit-input" style="font-size:12px;" id="qi-copy-${idx}" value="${escapeHtml(item.copyVal)}" placeholder="複製內容" />
+            <textarea class="edit-textarea" id="qi-body-${idx}">${escapeHtml(item.body)}</textarea>
+          </div>
+        `).join('') + `
+          <button type="button" class="icon-btn accent-outline" data-qi-action="add">+ 新增一組速查資料</button>
+          <button type="button" class="btn-confirm" data-qi-action="save">💾 儲存並同步至雲端</button>
+        `;
+      } else {
+        container.innerHTML = trip.quickInfo.map((item, idx) => `
+          <div class="quick-info-block">
+            <div class="quick-info-header">
+              <span class="quick-info-title">${escapeHtml(item.title)}</span>
+              <button type="button" class="mini-btn" data-qi-action="copy" data-qi-idx="${idx}">📋 複製</button>
+            </div>
+            <div class="quick-info-body">${escapeHtml(item.body)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    $('quickInfoBodyContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-qi-action]');
+      if (!btn) return;
+      const trip = getActiveTrip();
+      const act = btn.dataset.qiAction;
+      if (act === 'copy') {
+        const item = trip.quickInfo[Number(btn.dataset.qiIdx)];
+        if (item) copyTextWithToast(item.copyVal || item.body, `已複製：${item.title}`);
+      } else if (act === 'add') {
+        trip.quickInfo.push({ id: 'qi-' + Date.now(), title: '📝 自訂備忘資料', copyVal: '', body: '' });
+        renderQuickInfoModal();
+      } else if (act === 'save') {
+        trip.quickInfo.forEach((item, idx) => {
+          item.title = $(`qi-title-${idx}`)?.value.trim() || '旅行資料';
+          item.copyVal = $(`qi-copy-${idx}`)?.value.trim() || '';
+          item.body = $(`qi-body-${idx}`)?.value.trim() || '';
+        });
+        editingQuickInfo = false;
+        saveWorkspace('META');
+        renderQuickInfoModal();
+        showToast('常用資料已更新並同步！');
+      }
+    });
+
+    $('openQuickInfoBtn').addEventListener('click', () => { editingQuickInfo = false; renderQuickInfoModal(); $('quickInfoModal').classList.add('open'); });
+    $('toggleEditQuickInfoBtn').addEventListener('click', () => {
+      if (editingQuickInfo) {
+        const saveBtn = $('quickInfoBodyContainer').querySelector('[data-qi-action="save"]');
+        if (saveBtn) saveBtn.click();
+      } else {
+        editingQuickInfo = true;
+        renderQuickInfoModal();
+      }
+    });
+
+    function openDriverFlashcard(title, mapQuery, region) {
+      const isKorea = (region === 'busan' || region === 'seoul');
+      $('driverGreetingText').textContent = isKorea ? '기사님, 여기로 가주세요 (司機先生，請載我去這裡)' : 'すみません、ここまでお願いします (不好意思，請載我去這裡)';
+      const mainDest = (mapQuery && mapQuery !== title) ? mapQuery : title;
+      $('driverBigDestText').textContent = mainDest;
+      $('driverSubAddrText').textContent = (mapQuery && mapQuery !== title) ? title : '';
+      $('driverCopyBtn').onclick = () => copyTextWithToast(mainDest);
+      $('driverFlashcardModal').classList.add('open');
+    }
+
+    // ================= 8. Tickets Wallet =================
+    $('openAddTicketModalBtn').addEventListener('click', () => {
+      $('standaloneTicketLabel').value = '';
+      $('standaloneTicketFile').value = '';
+      $('addTicketModal').classList.add('open');
+    });
+
+    $('confirmAddStandaloneTicketBtn').addEventListener('click', () => {
+      const fileInput = $('standaloneTicketFile');
+      const label = $('standaloneTicketLabel').value.trim() || '電子門票 / 憑證';
+      if (!fileInput?.files?.[0]) return showToast('⚠️ 請先選擇一張 QR Code 圖片');
+      handleImageFile(fileInput.files[0], (b64) => {
+        const imgRef = storeImageAsset(b64, true);
+        getActiveTrip().standaloneTickets.unshift({ id: 'tk-' + Date.now(), label, data: imgRef, used: false });
+        saveWorkspace('META');
+        $('addTicketModal').classList.remove('open');
+        renderTicketsPage();
+        showToast('🎟️ 門票 QR Code 已儲存！');
+      }, true);
+    });
+
+    function collectAllTickets() {
+      const trip = getActiveTrip();
+      const list = [];
+      trip.standaloneTickets.forEach((tk, idx) => {
+        list.push({ kind: 'STANDALONE', ticketId: tk.id, source: '🎟️ 獨立上傳門票', label: tk.label || `門票 #${idx + 1}`, data: tk.data, used: Boolean(tk.used) });
+      });
+      trip.days.forEach(d => d.items.forEach(s => (s.qrs || []).forEach((qr, idx) => {
+        list.push({ kind: 'SPOT', dayId: d.id, itemId: s.id, qrIdx: idx, source: `${d.badge} (${d.shortDate || d.date}) ｜ ${s.title}`, label: qr.label || `電子票券 #${idx + 1}`, data: qr.data, used: Boolean(qr.used) });
+      })));
+      trip.prep.forEach(p => (p.qrs || []).forEach((qr, idx) => {
+        list.push({ kind: 'PREP', itemId: p.id, qrIdx: idx, source: `購物/憑證 [${p.category}] ｜ ${p.title}`, label: qr.label || `憑證 QR #${idx + 1}`, data: qr.data, used: Boolean(qr.used) });
+      }));
+      return list;
+    }
+
+    function updateTicketsNavBadge() {
+      const all = collectAllTickets();
+      const unusedCount = all.filter(t => !t.used).length;
+      const navBadge = $('navTicketCount');
+      if (navBadge) navBadge.textContent = unusedCount > 0 ? `(${unusedCount})` : '';
+      const topBadge = $('ticketsTotalBadge');
+      if (topBadge) topBadge.textContent = `共 ${all.length} 張（${unusedCount} 張未使用）`;
+    }
+
+    document.querySelectorAll('#ticketStatusFilterPills .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ticketFilterMode = btn.dataset.tfilter;
+        document.querySelectorAll('#ticketStatusFilterPills .filter-chip').forEach(b => b.classList.toggle('active', b.dataset.tfilter === ticketFilterMode));
+        renderTicketsPage();
+      });
+    });
+
+    function renderTicketsPage() {
+      updateTicketsNavBadge();
+      const container = $('ticketsWalletContainer');
+      const allTickets = collectAllTickets();
+      const filtered = allTickets.filter(t => ticketFilterMode === 'UNUSED' ? !t.used : (ticketFilterMode === 'USED' ? t.used : true));
+
+      if (!filtered.length) {
+        container.innerHTML = `<div style="text-align:center; padding:32px 14px; color:var(--text-sub); font-size:13.5px; line-height:1.6;">${allTickets.length === 0 ? '目前尚未上傳任何門票 QR Code。<br>點擊右上角「+ 直接新增門票 QR」即可直接存入！' : '目前篩選條件下沒有符合的票券。'}</div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="ticket-grid">${filtered.map(t => {
+        const targetId = t.kind === 'STANDALONE' ? t.ticketId : t.itemId;
+        return `
+          <div class="ticket-card ${t.used ? 'used-dimmed' : ''}" data-tk-kind="${t.kind}" data-tk-day="${escapeHtml(t.dayId || '')}" data-tk-target="${escapeHtml(targetId)}" data-tk-idx="${t.qrIdx ?? 0}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+              <div>
+                <span class="ticket-source-tag">${escapeHtml(t.source)}</span>
+                <div style="font-size:15px; font-weight:800; margin-top:6px; color:var(--accent);">${escapeHtml(t.label)} ${t.used ? '（已使用）' : ''}</div>
+              </div>
+              ${t.kind === 'STANDALONE' ? `<button type="button" class="mini-btn del" data-tk-action="delete">刪除</button>` : ''}
+            </div>
+            <div class="ticket-qr-box" data-tk-action="scan" data-tk-ref="${escapeHtml(t.data)}" data-tk-label="${escapeHtml(t.label)}">
+              <img src="${getImageSrcSync(t.data)}" data-img-ref="${escapeHtml(t.data)}" alt="${escapeHtml(t.label)}" />
+              <div style="font-size:11px; color:#666; margin-top:6px;">🔍 點擊開啟純白高對比掃描</div>
+            </div>
+            <button type="button" class="ticket-used-btn ${t.used ? 'is-used' : ''}" data-tk-action="toggle-used">
+              ${t.used ? '☑️ 已使用（點擊恢復未使用）' : '⬜ 標記為已使用'}
+            </button>
+          </div>
+        `;
+      }).join('')}</div>`;
+      hydrateLazyImages(container);
+    }
+
+    $('ticketsWalletContainer').addEventListener('click', (e) => {
+      const actEl = e.target.closest('[data-tk-action]');
+      const card = e.target.closest('.ticket-card');
+      if (!actEl || !card) return;
+      const action = actEl.dataset.tkAction;
+      const kind = card.dataset.tkKind;
+      const dayId = card.dataset.tkDay;
+      const targetId = card.dataset.tkTarget;
+      const qrIdx = Number(card.dataset.tkIdx);
+      const trip = getActiveTrip();
+
+      if (action === 'scan') {
+        openScannerLightbox(actEl.dataset.tkRef, actEl.dataset.tkLabel);
+      } else if (action === 'toggle-used') {
+        if (kind === 'STANDALONE') {
+          const tk = trip.standaloneTickets.find(t => t.id === targetId);
+          if (tk) { tk.used = !tk.used; saveWorkspace('META'); }
+        } else if (kind === 'SPOT') {
+          const spot = trip.days.find(d => d.id === dayId)?.items.find(s => s.id === targetId);
+          if (spot?.qrs?.[qrIdx]) { spot.qrs[qrIdx].used = !spot.qrs[qrIdx].used; saveWorkspace(`DAY:${dayId}`); }
+        } else if (kind === 'PREP') {
+          const prep = trip.prep.find(p => p.id === targetId);
+          if (prep?.qrs?.[qrIdx]) { prep.qrs[qrIdx].used = !prep.qrs[qrIdx].used; saveWorkspace(`PREP_ITEM:${targetId}`); }
+        }
+        renderTicketsPage();
+      } else if (action === 'delete' && kind === 'STANDALONE') {
+        const idx = trip.standaloneTickets.findIndex(t => t.id === targetId);
+        if (idx > -1) {
+          const [removed] = trip.standaloneTickets.splice(idx, 1);
+          saveWorkspace('META');
+          renderTicketsPage();
+          showToast('已刪除門票 QR', () => {
+            trip.standaloneTickets.splice(idx, 0, removed);
+            saveWorkspace('META');
+            renderTicketsPage();
+          });
+        }
+      }
+    });
+
+    // ================= 9. FX Converter =================
+    function updateFxFullPage() {
+      const trip = getActiveTrip();
+      const rJpy = trip.rates.JPY || 0.052;
+      const rKrw = trip.rates.KRW || 0.0059;
+      const amount = parseFloat($('fxAmountInput').value) || 0;
+      const from = $('fxFromCurrency').value;
+
+      const hkdVal = from === 'JPY' ? amount * rJpy : (from === 'KRW' ? amount * rKrw : amount);
+      const jpyVal = rJpy > 0 ? hkdVal / rJpy : 0;
+      const krwVal = rKrw > 0 ? hkdVal / rKrw : 0;
+
+      $('fxResultsGrid').innerHTML = `
+        <div class="fx-res-box ${from === 'HKD' ? 'highlight' : ''}">
+          <div><div style="font-size:12px; color:var(--text-sub); font-weight:700;">🇭🇰 港幣 HKD</div><div style="font-size:11px; color:var(--text-sub);">基準結算貨幣</div></div>
+          <div style="font-size:20px; font-weight:800; color:var(--accent);">HK$ ${hkdVal.toFixed(2)}</div>
+        </div>
+        <div class="fx-res-box ${from === 'JPY' ? 'highlight' : ''}">
+          <div><div style="font-size:12px; color:var(--text-sub); font-weight:700;">🇯🇵 日圓 JPY</div><div style="font-size:11px; color:var(--text-sub);">1 JPY = ${rJpy} HKD</div></div>
+          <div style="font-size:20px; font-weight:800;">¥ ${Math.round(jpyVal).toLocaleString()}</div>
+        </div>
+        <div class="fx-res-box ${from === 'KRW' ? 'highlight' : ''}">
+          <div><div style="font-size:12px; color:var(--text-sub); font-weight:700;">🇰🇷 韓元 KRW</div><div style="font-size:11px; color:var(--text-sub);">1 KRW = ${rKrw} HKD</div></div>
+          <div style="font-size:20px; font-weight:800;">₩ ${Math.round(krwVal).toLocaleString()}</div>
+        </div>
+      `;
+
+      $('fxRateInfoCard').textContent = `目前設定匯率：1 JPY = ${rJpy} HKD（1,000 日圓 = ${(1000 * rJpy).toFixed(1)} 港幣）｜ 1 KRW = ${rKrw} HKD（10,000 韓元 = ${(10000 * rKrw).toFixed(1)} 港幣）。修改匯率後會自動同步更新「🛍️ 購物清單」的港幣總計。`;
+    }
+
+    $('fxAmountInput').addEventListener('input', updateFxFullPage);
+    $('fxFromCurrency').addEventListener('change', updateFxFullPage);
+    document.querySelectorAll('#fxQuickChips .fx-quick-btn').forEach(btn => {
+      btn.addEventListener('click', () => { $('fxAmountInput').value = btn.dataset.val; updateFxFullPage(); });
+    });
+
+    function updateModalRatePreviews() {
+      const j = parseFloat($('modalJpyRateInput').value) || 0;
+      const k = parseFloat($('modalKrwRateInput').value) || 0;
+      $('modalJpyPreview').textContent = `換算參考：100 日圓 = ${(100 * j).toFixed(2)} 港幣`;
+      $('modalKrwPreview').textContent = `換算參考：1,000 韓元 = ${(1000 * k).toFixed(2)} 港幣`;
+    }
+    $('modalJpyRateInput').addEventListener('input', updateModalRatePreviews);
+    $('modalKrwRateInput').addEventListener('input', updateModalRatePreviews);
+
+    $('openFxRateModalBtn').addEventListener('click', () => {
+      const trip = getActiveTrip();
+      $('modalJpyRateInput').value = trip.rates.JPY;
+      $('modalKrwRateInput').value = trip.rates.KRW;
+      updateModalRatePreviews();
+      $('fxRateModal').classList.add('open');
+    });
+
+    $('saveFxRateModalBtn').addEventListener('click', () => {
+      const trip = getActiveTrip();
+      const jVal = parseFloat($('modalJpyRateInput').value);
+      const kVal = parseFloat($('modalKrwRateInput').value);
+      if (isNaN(jVal) || jVal <= 0 || isNaN(kVal) || kVal <= 0) return showToast('⚠️ 請輸入大於 0 的有效匯率數字');
+      trip.rates.JPY = jVal;
+      trip.rates.KRW = kVal;
+      saveWorkspace('META');
+      updateFxFullPage();
+      $('fxRateModal').classList.remove('open');
+      showToast('匯率已更新並同步至購物清單！');
+    });
+
+    // ================= 10. Image Compression =================
+    function compressImageToDataUrl(file, isQrCode = false) {
+      return new Promise((resolve) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const MAX_W = isQrCode ? 850 : 480;
+            const QUALITY = isQrCode ? 0.86 : 0.65;
+            const scale = img.width > MAX_W ? MAX_W / img.width : 1;
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', QUALITY));
+          };
+          img.onerror = () => resolve(null);
+          img.src = e.target.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function handleImageFile(file, callback, isQrCode = false) {
+      compressImageToDataUrl(file, isQrCode).then(b64 => { if (b64) callback(b64); });
+    }
+
+    // ================= 11. Itinerary & Map (Safe Event Delegation + Anti-Zoom) =================
+    const dayNavStripEl = $('dayNavStrip');
+    const dayNavWrapperEl = $('dayNavWrapper');
+    const dayScrollHintEl = $('dayScrollHint');
+
+    function updateDayScrollHint() {
+      const maxScroll = dayNavStripEl.scrollWidth - dayNavStripEl.clientWidth;
+      const hide = maxScroll <= 8 || dayNavStripEl.scrollLeft >= maxScroll - 12;
+      dayScrollHintEl.classList.toggle('hidden', hide);
+      dayNavWrapperEl.classList.toggle('at-end', hide);
+    }
+    dayNavStripEl.addEventListener('scroll', updateDayScrollHint, { passive: true });
+    window.addEventListener('resize', updateDayScrollHint);
+
+    function focusMap(query, title, subText, regionOverride) {
+      const trip = getActiveTrip();
+      const activeDay = trip.days.find(d => d.id === selectedDayId) || trip.days[0];
+      const region = regionOverride || activeDay?.region || 'fukuoka';
+      const isKorea = (region === 'busan' || region === 'seoul');
+
+      const searchTerm = (query || title || '').trim();
+      currentMapQueryText = searchTerm;
+      const encoded = encodeURIComponent(searchTerm);
+
+      $('liveMapFrame').src = `https://maps.google.com/maps?q=${encoded}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      mapInitialized = true;
+      $('externalGoogleMapLink').href = `https://www.google.com/maps/search/?api=1&query=${encoded}`;
+
+      const nLink = $('externalNaverMapLink');
+      const uBtn = $('externalUberBtn');
+      if (isKorea) {
+        $('mapEngineBadge').textContent = 'Google Maps 預覽（釜山）';
+        nLink.style.display = 'block';
+        nLink.href = `https://map.naver.com/p/search/${encoded}`;
+        uBtn.style.display = 'block';
+      } else {
+        $('mapEngineBadge').textContent = 'Google Maps 預覽（福岡）';
+        nLink.style.display = 'none';
+        uBtn.style.display = 'none';
+      }
+
+      $('mapLocTitle').textContent = title || searchTerm;
+      $('mapLocSub').textContent = subText || searchTerm;
+    }
+
+    function launchUberWithDestination(destText) {
+      const cleanDest = (destText || '').trim();
+      copyTextWithToast(cleanDest, `🚕 已複製「${cleanDest}」，正在開啟 Uber...`);
+      window.open(`https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(cleanDest)}`, '_blank');
+    }
+    $('externalUberBtn').addEventListener('click', () => launchUberWithDestination(currentMapQueryText));
+
+    $('jumpTodayBtn').addEventListener('click', () => {
+      const trip = getActiveTrip();
+      selectedDayId = pickInitialDayForTrip(trip);
+      dayTagFilter = 'ALL';
+      editingSpotId = null;
+      editingDayHeader = false;
+      renderDayNavStrip(true);
+      renderSingleDayItinerary();
+      const activeDay = trip.days.find(d => d.id === selectedDayId) || trip.days[0];
+      if (activeDay) {
+        const nextSpot = activeDay.items.find(s => !s.done) || activeDay.items[0];
+        if (nextSpot) focusMap(nextSpot.mapQuery || nextSpot.title, nextSpot.title, `${activeDay.date} ｜ ${formatSpotTime(nextSpot)}`, activeDay.region);
+        showToast(`已定位至 ${activeDay.badge} (${activeDay.shortDate || activeDay.date})`);
+      }
+    });
+
+    function renderDayNavStrip(scrollToActive = false) {
+      const trip = getActiveTrip();
+      $('dayCountLabel').textContent = `共 ${trip.days.length} 天行程`;
+
+      dayNavStripEl.innerHTML = trip.days.map(day => {
+        const past = isDayPast(day);
+        const w = weatherCache[day.region || trip.defaultRegion || 'fukuoka'];
+        const wText = w ? `${w.icon} ${w.temp}°C` : '⛅ --°C';
+        const isActive = day.id === selectedDayId;
+        return `
+          <div class="day-pill-card ${past ? 'past-day' : ''} ${isActive ? 'active' : ''}" data-day="${day.id}">
+            <div class="day-pill-top">
+              <span>${escapeHtml(day.badge)} ${past ? '(已過)' : ''}</span>
+              <span class="pill-weather" data-region="${day.region || 'fukuoka'}">${wText}</span>
+            </div>
+            <div class="day-pill-date">${escapeHtml(day.shortDate || day.date)}</div>
+            <div class="day-pill-bottom">
+              <span class="day-pill-city-text" title="${escapeHtml(day.city)}">${escapeHtml(day.city)}</span>
+              <span>${day.items.length}項</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (scrollToActive) {
+        const activeEl = dayNavStripEl.querySelector('.day-pill-card.active');
+        if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+      requestAnimationFrame(updateDayScrollHint);
+
+      const uniqueRegions = [...new Set(trip.days.map(d => d.region || trip.defaultRegion || 'fukuoka'))];
+      Promise.all(uniqueRegions.map(r => fetchCityWeather(r))).then(() => {
+        dayNavStripEl.querySelectorAll('.pill-weather').forEach(el => {
+          const w = weatherCache[el.dataset.region];
+          if (w) el.textContent = `${w.icon} ${w.temp}°C`;
+        });
+      });
+    }
+
+    dayNavStripEl.addEventListener('click', (e) => {
+      const card = e.target.closest('.day-pill-card');
+      if (!card) return;
+      const trip = getActiveTrip();
+      selectedDayId = card.dataset.day;
+      dayTagFilter = 'ALL';
+      editingSpotId = null;
+      editingDayHeader = false;
+      renderDayNavStrip(false);
+      renderSingleDayItinerary();
+
+      const day = trip.days.find(d => d.id === selectedDayId);
+      if (day) {
+        const firstSpot = day.items.find(s => !s.done) || day.items[0];
+        if (firstSpot) focusMap(firstSpot.mapQuery || firstSpot.title, firstSpot.title, `${day.date} ｜ ${formatSpotTime(firstSpot)}`, day.region);
+        else focusMap(day.city, day.city, day.date, day.region);
+      }
+    });
+
+    function formatSpotTime(spot) {
+      if (spot.startTime && spot.endTime) return `${spot.startTime} – ${spot.endTime}`;
+      return spot.startTime || spot.endTime || spot.time || '時間待定';
+    }
+
+    function renderSingleDayItinerary() {
+      const trip = getActiveTrip();
+      const container = $('itineraryContainer');
+      let day = trip.days.find(d => d.id === selectedDayId);
+      if (!day) { day = trip.days[0]; selectedDayId = day?.id; }
+      if (!day) return;
+
+      const isKorea = (day.region === 'busan' || day.region === 'seoul');
+
+      const headerHtml = editingDayHeader ? `
+        <div class="day-header">
+          <div class="day-header-edit-box">
+            <span class="day-badge">${escapeHtml(day.badge)}</span>
+            <input class="edit-input" style="width:140px;" id="edit-day-date-input" value="${escapeHtml(day.date)}" />
+            <input class="edit-input" style="flex:1; min-width:140px;" id="edit-day-city-input" value="${escapeHtml(day.city)}" />
+            <select class="edit-select" style="width:105px;" id="edit-day-region-select">
+              <option value="fukuoka" ${day.region === 'fukuoka' ? 'selected' : ''}>🇯🇵 福岡</option>
+              <option value="busan" ${day.region === 'busan' ? 'selected' : ''}>🇰🇷 釜山</option>
+              <option value="tokyo" ${day.region === 'tokyo' ? 'selected' : ''}>🇯🇵 東京</option>
+              <option value="osaka" ${day.region === 'osaka' ? 'selected' : ''}>🇯🇵 大阪</option>
+              <option value="seoul" ${day.region === 'seoul' ? 'selected' : ''}>🇰🇷 首爾</option>
+            </select>
+            <button type="button" class="btn-cancel" data-it-action="cancel-header">取消</button>
+            <button type="button" class="btn-confirm" data-it-action="save-header">確定</button>
+          </div>
+        </div>
+      ` : `
+        <div class="day-header">
+          <div class="day-title-wrap">
+            <span class="day-badge">${escapeHtml(day.badge)}</span>
+            <span class="day-heading">${escapeHtml(day.date)}</span>
+            <span class="day-subcity">｜ ${escapeHtml(day.city)}</span>
+            <button type="button" class="mini-btn" data-it-action="edit-header">✎ 編輯標題</button>
+          </div>
+          <button type="button" class="add-btn" data-it-action="add-spot">+ 新增行程</button>
+        </div>
+      `;
+
+      const filteredCount = dayTagFilter === 'ALL'
+        ? day.items.length
+        : day.items.filter(s => s.tag === dayTagFilter).length;
+
+      // Consolidated Single Select Dropdown for Itinerary Tags
+      const tagFilterHtml = `
+        <div class="unified-filter-bar">
+          <span style="font-size:12.5px; font-weight:700; color:var(--text-sub); white-space:nowrap;">🏷️ 分類：</span>
+          <select class="unified-filter-select" data-it-change="filter-tag-select">
+            <option value="ALL" ${dayTagFilter === 'ALL' ? 'selected' : ''}>全部行程 (${day.items.length})</option>
+            ${ITINERARY_TAGS.map(t => {
+              const cnt = day.items.filter(s => s.tag === t).length;
+              return `<option value="${t}" ${dayTagFilter === t ? 'selected' : ''}>${t} (${cnt})</option>`;
+            }).join('')}
+          </select>
+          <span class="filter-count-pill">${filteredCount} 項</span>
+        </div>
+      `;
+
+      const linkedPendingItems = trip.prep.filter(p => p.linkedDayId === day.id && !p.done);
+      const linkedBannerHtml = linkedPendingItems.length ? `
+        <div class="linked-shop-banner" data-it-action="goto-shop">
+          <span>🛍️ <strong>本日待購提醒（${linkedPendingItems.length} 項未買）：</strong>${escapeHtml(linkedPendingItems.map(i => i.title).join('、'))}</span>
+          <span style="font-weight:700; color:var(--accent); white-space:nowrap;">前往查看 ➔</span>
+        </div>
+      ` : '';
+
+      const firstUndoneId = day.items.find(s => !s.done)?.id || null;
+      const moveDayOptions = trip.days.filter(d => d.id !== day.id).map(d => `<option value="${d.id}">${escapeHtml(d.badge)}</option>`).join('');
+
+      let cardsHtml = '';
+      day.items.forEach((spot, spotIdx) => {
+        if (editingSpotId !== spot.id && dayTagFilter !== 'ALL' && spot.tag !== dayTagFilter) return;
+        if (!Array.isArray(spot.qrs)) spot.qrs = [];
+        const isNextUp = (spot.id === firstUndoneId && editingSpotId !== spot.id);
+
+        if (editingSpotId === spot.id) {
+          const qrList = tempQrDrafts[spot.id] || [];
+          const currentImgDraft = tempSpotImgDraft[spot.id] !== undefined ? tempSpotImgDraft[spot.id] : (spot.img || '');
+
+          cardsHtml += `
+            <article class="spot-card" data-spot-id="${spot.id}">
+              <div class="edit-form">
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
+                    <span class="form-sublabel">開始時間</span>
+                    <input class="edit-input" id="spot-start-${spot.id}" value="${escapeHtml(spot.startTime || '')}" />
+                  </div>
+                  <div class="form-field-group">
+                    <span class="form-sublabel">結束時間</span>
+                    <input class="edit-input" id="spot-end-${spot.id}" value="${escapeHtml(spot.endTime || '')}" />
+                  </div>
+                </div>
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
+                    <span class="form-sublabel">分類 Tag</span>
+                    <select class="edit-select" id="spot-tag-${spot.id}">
+                      ${ITINERARY_TAGS.map(t => `<option value="${t}" ${spot.tag === t ? 'selected' : ''}>${t}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="form-field-group" style="justify-content:flex-end;">
+                    <label style="font-size:13.5px; font-weight:700; display:flex; align-items:center; gap:6px; min-height:40px; padding:0 6px; cursor:pointer;">
+                      <input type="checkbox" id="spot-res-${spot.id}" ${spot.reserved ? 'checked' : ''} style="accent-color:#F59E0B; width:18px; height:18px;" /> 🔔 已預約
+                    </label>
+                  </div>
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">行程項目標題</span>
+                  <input class="edit-input" id="spot-title-${spot.id}" value="${escapeHtml(spot.title)}" />
+                </div>
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
+                    <span class="form-sublabel">地圖地址 / 店名</span>
+                    <input class="edit-input" id="spot-map-${spot.id}" value="${escapeHtml(spot.mapQuery || '')}" />
+                  </div>
+                  <div class="form-field-group">
+                    <span class="form-sublabel">🚗 自駕 MapCode / 電話</span>
+                    <input class="edit-input" id="spot-mapcode-${spot.id}" value="${escapeHtml(spot.mapCode || '')}" />
+                  </div>
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">行程內容與詳細備註</span>
+                  <textarea class="edit-textarea large-note" id="spot-note-${spot.id}">${escapeHtml(spot.note)}</textarea>
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">📷 參考圖片</span>
+                  <div class="qr-edit-list">
+                    ${currentImgDraft ? `
+                      <div class="qr-edit-card">
+                        <div class="qr-edit-card-top">
+                          <img src="${getImageSrcSync(currentImgDraft)}" data-img-ref="${escapeHtml(currentImgDraft)}" />
+                          <div class="qr-edit-card-info"><strong>已上傳參考圖片</strong></div>
+                        </div>
+                        <div class="qr-edit-card-actions">
+                          <button type="button" class="mini-btn" data-it-action="trigger-spot-img">🔄 更換圖片</button>
+                          <button type="button" class="mini-btn del" data-it-action="remove-spot-img">🗑️ 刪除圖片</button>
+                        </div>
+                      </div>
+                    ` : ''}
+                    <input type="file" accept="image/*" id="spot-img-${spot.id}" data-it-file="spot-img" class="file-picker-input" />
+                  </div>
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">📱 電子票券 QR Code</span>
+                  <div class="qr-edit-list">
+                    ${qrList.length === 0 ? '<span style="font-size:12px; color:var(--text-sub);">尚未加入 QR Code，可於下方新增：</span>' : qrList.map((qr, qIdx) => `
+                      <div class="qr-edit-card" data-qr-idx="${qIdx}">
+                        <div class="qr-edit-card-top">
+                          <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" />
+                          <div class="qr-edit-card-info">
+                            <strong>QR 憑證 #${qIdx + 1}</strong><br/>
+                            <span style="color:var(--text-sub);">${escapeHtml(qr.label || '電子憑證')}</span>
+                          </div>
+                        </div>
+                        <div class="qr-edit-card-actions">
+                          <input type="file" accept="image/*" id="replace-spot-qr-${spot.id}-${qIdx}" data-it-file="replace-spot-qr" data-qr-idx="${qIdx}" style="display:none;" />
+                          <button type="button" class="mini-btn" data-it-action="trigger-replace-spot-qr" data-qr-idx="${qIdx}">🔄 更換 QR</button>
+                          <button type="button" class="mini-btn del" data-it-action="remove-spot-qr" data-qr-idx="${qIdx}">🗑️ 刪除 QR</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                    <div class="qr-add-panel">
+                      <input type="text" class="edit-input" id="new-qr-label-${spot.id}" placeholder="輸入票券名稱或備註（可選）" />
+                      <input type="file" accept="image/*" id="new-qr-file-${spot.id}" class="file-picker-input" />
+                      <button type="button" class="qr-add-full-btn" data-it-action="add-spot-qr">+ 加入電子票券 QR Code</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="edit-actions">
+                  <button type="button" class="btn-cancel" data-it-action="cancel-spot">取消</button>
+                  <button type="button" class="btn-confirm" data-it-action="confirm-spot">✓ 儲存行程</button>
+                </div>
+              </div>
+            </article>
+          `;
+        } else {
+          const destQuery = spot.mapQuery || spot.title;
+          cardsHtml += `
+            <article class="spot-card ${spot.done ? 'done' : ''} ${isNextUp ? 'next-up' : ''}" data-spot-id="${spot.id}" data-spot-idx="${spotIdx}">
+              <div class="spot-top">
+                <div class="spot-meta-left">
+                  ${isNextUp ? `<span class="next-up-pill">⏰ 下一站</span>` : ''}
+                  <span class="spot-time">${escapeHtml(formatSpotTime(spot))}</span>
+                  <span class="tag-badge tag-${escapeHtml(spot.tag)}">${escapeHtml(spot.tag)}</span>
+                  ${spot.reserved ? `<span class="reserved-badge">🔔 已預約</span>` : ''}
+                </div>
+                <label style="font-size:12px; color:var(--text-sub); display:flex; align-items:center; gap:4px; cursor:pointer;">
+                  <input type="checkbox" style="accent-color:var(--accent); width:16px; height:16px;" ${spot.done ? 'checked' : ''} data-it-change="toggle-done" /> 完成
+                </label>
+              </div>
+              <div class="spot-title">${escapeHtml(spot.title)}</div>
+              ${spot.mapQuery ? `<div class="spot-address-line">📌 ${escapeHtml(spot.mapQuery)}</div>` : ''}
+              ${spot.mapCode ? `<div class="spot-mapcode-pill" data-it-action="copy-mapcode">🚗 ${escapeHtml(spot.mapCode)} (點擊複製)</div>` : ''}
+              ${spot.note ? `<div class="spot-note">${escapeHtml(spot.note)}</div>` : ''}
+              ${spot.img ? `<div class="multi-img-grid single-large"><img src="${getImageSrcSync(spot.img)}" data-img-ref="${escapeHtml(spot.img)}" data-it-action="zoom-img" alt="參考圖" /></div>` : ''}
+              <div class="spot-footer">
+                <div class="action-btns-left">
+                  <button type="button" class="map-trigger-btn" data-it-action="focus-map">📍 地圖</button>
+                  <button type="button" class="driver-card-btn" data-it-action="driver-card">🗣️ 給司機看</button>
+                  ${isKorea ? `
+                    <a class="naver-ext-btn" href="https://map.naver.com/p/search/${encodeURIComponent(destQuery)}" target="_blank" rel="noopener">🇳 Naver</a>
+                    <button type="button" class="uber-ext-btn" data-it-action="launch-uber">🚕 Uber</button>
+                  ` : ''}
+                  ${spot.qrs.length ? `<button type="button" class="qr-trigger-btn" data-it-action="view-qrs">📱 QR (${spot.qrs.length})</button>` : ''}
+                </div>
+                <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
+                  <select class="move-day-select" data-it-change="move-day">
+                    <option value="">↪ 移至…</option>${moveDayOptions}
+                  </select>
+                  <button type="button" class="mini-btn" ${spotIdx === 0 ? 'disabled' : ''} data-it-action="move-up">↑</button>
+                  <button type="button" class="mini-btn" ${spotIdx === day.items.length - 1 ? 'disabled' : ''} data-it-action="move-down">↓</button>
+                  <button type="button" class="mini-btn" data-it-action="edit-spot">編輯</button>
+                  <button type="button" class="mini-btn del" data-it-action="delete-spot">刪除</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+      });
+
+      if (!cardsHtml) {
+        cardsHtml = `<div style="text-align:center; padding:22px 10px; color:var(--text-sub); font-size:13px;">此分類標籤下暫無行程項目。</div>`;
+      }
+
+      container.innerHTML = `<section class="panel" data-day-id="${day.id}">${headerHtml}${tagFilterHtml}${linkedBannerHtml}<div class="spot-list">${cardsHtml}</div></section>`;
+      hydrateLazyImages(container);
+    }
+
+    // Unified Event Delegation for Itinerary
+    $('itineraryContainer').addEventListener('click', async (e) => {
+      const actEl = e.target.closest('[data-it-action]');
+      if (!actEl) return;
+      const action = actEl.dataset.itAction;
+      const trip = getActiveTrip();
+      const day = trip.days.find(d => d.id === selectedDayId);
+      if (!day) return;
+
+      const card = actEl.closest('.spot-card');
+      const spotId = card?.dataset.spotId;
+      const spotIdx = Number(card?.dataset.spotIdx);
+      const spot = spotId ? day.items.find(s => s.id === spotId) : null;
+
+      if (action === 'edit-header') { editingDayHeader = true; renderSingleDayItinerary(); }
+      else if (action === 'cancel-header') { editingDayHeader = false; renderSingleDayItinerary(); }
+      else if (action === 'save-header') {
+        const newDate = $('edit-day-date-input').value.trim();
+        const newCity = $('edit-day-city-input').value.trim();
+        if (newDate) { day.date = newDate; day.shortDate = newDate; }
+        if (newCity) day.city = newCity;
+        day.region = $('edit-day-region-select').value;
+        editingDayHeader = false;
+        saveWorkspace(`DAY:${day.id}`);
+        renderDayNavStrip(false);
+        renderSingleDayItinerary();
+      } else if (action === 'goto-shop') {
+        switchBottomTab('view-shopping');
+      } else if (action === 'add-spot') {
+        dayTagFilter = 'ALL';
+        const newId = 'sp-' + Date.now();
+        day.items.push({ id: newId, startTime: '12:00pm', endTime: '15:00pm', tag: '景點', reserved: false, title: '', mapQuery: '', mapCode: '', note: '', done: false, img: '', qrs: [], isNew: true });
+        tempSpotImgDraft[newId] = '';
+        tempQrDrafts[newId] = [];
+        editingSpotId = newId;
+        renderSingleDayItinerary();
+      } else if (action === 'edit-spot' && spot) {
+        tempSpotImgDraft[spot.id] = spot.img || '';
+        tempQrDrafts[spot.id] = structuredClone(spot.qrs || []);
+        editingSpotId = spot.id;
+        renderSingleDayItinerary();
+      } else if (action === 'cancel-spot' && spot) {
+        const idx = day.items.findIndex(s => s.id === spot.id);
+        if (idx > -1 && day.items[idx].isNew && !day.items[idx].title) day.items.splice(idx, 1);
+        delete tempSpotImgDraft[spot.id];
+        delete tempQrDrafts[spot.id];
+        editingSpotId = null;
+        renderSingleDayItinerary();
+      } else if (action === 'trigger-spot-img' && spot) {
+        $(`spot-img-${spot.id}`)?.click();
+      } else if (action === 'remove-spot-img' && spot) {
+        tempSpotImgDraft[spot.id] = '';
+        renderSingleDayItinerary();
+      } else if (action === 'add-spot-qr' && spot) {
+        const fileInput = $(`new-qr-file-${spot.id}`);
+        if (!fileInput?.files?.[0]) return showToast('⚠️ 請先選擇一張 QR Code 圖片');
+        const label = $(`new-qr-label-${spot.id}`).value.trim();
+        const b64 = await compressImageToDataUrl(fileInput.files[0], true);
+        if (b64) {
+          const ref = storeImageAsset(b64, true);
+          (tempQrDrafts[spot.id] ||= []).push({ label, data: ref, used: false });
+          renderSingleDayItinerary();
+          showToast('✅ 已加入 QR Code');
+        }
+      } else if (action === 'trigger-replace-spot-qr' && spot) {
+        $(`replace-spot-qr-${spot.id}-${actEl.dataset.qrIdx}`)?.click();
+      } else if (action === 'remove-spot-qr' && spot) {
+        tempQrDrafts[spot.id]?.splice(Number(actEl.dataset.qrIdx), 1);
+        renderSingleDayItinerary();
+      } else if (action === 'confirm-spot' && spot) {
+        spot.startTime = $(`spot-start-${spot.id}`).value.trim();
+        spot.endTime = $(`spot-end-${spot.id}`).value.trim();
+        spot.tag = $(`spot-tag-${spot.id}`).value;
+        spot.reserved = $(`spot-res-${spot.id}`).checked;
+        spot.title = $(`spot-title-${spot.id}`).value.trim() || '未命名行程';
+        spot.mapQuery = $(`spot-map-${spot.id}`).value.trim() || spot.title;
+        spot.mapCode = $(`spot-mapcode-${spot.id}`).value.trim();
+        spot.note = $(`spot-note-${spot.id}`).value.trim();
+        spot.img = tempSpotImgDraft[spot.id] ?? (spot.img || '');
+        spot.qrs = structuredClone(tempQrDrafts[spot.id] || []);
+        delete spot.isNew;
+
+        const pendingQrInput = $(`new-qr-file-${spot.id}`);
+        const pendingQrLabel = $(`new-qr-label-${spot.id}`)?.value.trim() || '';
+        if (pendingQrInput?.files?.[0]) {
+          const qrB64 = await compressImageToDataUrl(pendingQrInput.files[0], true);
+          if (qrB64) spot.qrs.push({ label: pendingQrLabel, data: storeImageAsset(qrB64, true), used: false });
+        }
+
+        delete tempSpotImgDraft[spot.id];
+        delete tempQrDrafts[spot.id];
+        editingSpotId = null;
+        saveWorkspace(`DAY:${day.id}`);
+        renderDayNavStrip(false);
+        renderSingleDayItinerary();
+        focusMap(spot.mapQuery, spot.title, `${day.date} ｜ ${formatSpotTime(spot)}`, day.region);
+      } else if (action === 'copy-mapcode' && spot) {
+        copyTextWithToast(spot.mapCode);
+      } else if (action === 'zoom-img' && spot) {
+        openLightbox(spot.img, spot.title);
+      } else if (action === 'focus-map' && spot) {
+        focusMap(spot.mapQuery || spot.title, spot.title, `${day.date} ｜ ${formatSpotTime(spot)}`, day.region);
+        if (window.innerWidth <= 960) $('mapSectionCard').scrollIntoView({ behavior: 'smooth' });
+      } else if (action === 'driver-card' && spot) {
+        openDriverFlashcard(spot.title, spot.mapQuery || spot.title, day.region || 'fukuoka');
+      } else if (action === 'launch-uber' && spot) {
+        launchUberWithDestination(spot.mapQuery || spot.title);
+      } else if (action === 'view-qrs' && spot) {
+        $('qrViewerTitle').textContent = `📱 ${spot.title}`;
+        $('qrViewerList').innerHTML = spot.qrs.map((qr, i) => `
+          <div class="qr-display-item" style="${qr.used ? 'opacity:0.45; filter:grayscale(85%);' : ''}">
+            <div class="qr-display-label">QR Code ${i + 1}${qr.label ? ` － ${escapeHtml(qr.label)}` : ''} ${qr.used ? '(已使用)' : ''}</div>
+            <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" data-qr-scan="1" data-qr-label="${escapeHtml(qr.label || spot.title)}" style="cursor:pointer;" />
+          </div>
+        `).join('');
+        hydrateLazyImages($('qrViewerList'));
+        $('qrViewerModal').classList.add('open');
+      } else if (action === 'move-up' && spotIdx > 0) {
+        const [moved] = day.items.splice(spotIdx, 1);
+        day.items.splice(spotIdx - 1, 0, moved);
+        saveWorkspace(`DAY:${day.id}`);
+        renderSingleDayItinerary();
+      } else if (action === 'move-down' && spotIdx < day.items.length - 1) {
+        const [moved] = day.items.splice(spotIdx, 1);
+        day.items.splice(spotIdx + 1, 0, moved);
+        saveWorkspace(`DAY:${day.id}`);
+        renderSingleDayItinerary();
+      } else if (action === 'delete-spot' && spot) {
+        const delIdx = day.items.findIndex(s => s.id === spot.id);
+        if (delIdx > -1) {
+          const [removed] = day.items.splice(delIdx, 1);
+          saveWorkspace(`DAY:${day.id}`);
+          renderDayNavStrip(false);
+          renderSingleDayItinerary();
+          showToast(`已刪除「${removed.title}」`, () => {
+            day.items.splice(delIdx, 0, removed);
+            saveWorkspace(`DAY:${day.id}`);
+            renderDayNavStrip(false);
+            renderSingleDayItinerary();
+          });
+        }
+      }
+    });
+
+    $('itineraryContainer').addEventListener('change', async (e) => {
+      const trip = getActiveTrip();
+      const day = trip.days.find(d => d.id === selectedDayId);
+      if (!day) return;
+
+      if (e.target.dataset.itChange === 'filter-tag-select') {
+        dayTagFilter = e.target.value;
+        renderSingleDayItinerary();
+        return;
+      }
+
+      const card = e.target.closest('.spot-card');
+      const spotId = card?.dataset.spotId;
+      const spot = spotId ? day.items.find(s => s.id === spotId) : null;
+
+      if (e.target.dataset.itChange === 'toggle-done' && spot) {
+        spot.done = e.target.checked;
+        saveWorkspace(`DAY:${day.id}`);
+        renderSingleDayItinerary();
+      } else if (e.target.dataset.itChange === 'move-day' && spot) {
+        const targetDayId = e.target.value;
+        const toDay = trip.days.find(d => d.id === targetDayId);
+        if (toDay && toDay.id !== day.id) {
+          const idx = day.items.findIndex(s => s.id === spot.id);
+          if (idx > -1) {
+            const [moved] = day.items.splice(idx, 1);
+            toDay.items.push(moved);
+            saveWorkspace([`DAY:${day.id}`, `DAY:${toDay.id}`]);
+            renderDayNavStrip(false);
+            renderSingleDayItinerary();
+            showToast(`已移至 ${toDay.badge} (${toDay.shortDate || toDay.date})`);
+          }
+        }
+      } else if (e.target.dataset.itFile === 'spot-img' && spot && e.target.files?.[0]) {
+        const b64 = await compressImageToDataUrl(e.target.files[0], false);
+        if (b64) { tempSpotImgDraft[spot.id] = storeImageAsset(b64, true); renderSingleDayItinerary(); }
+      } else if (e.target.dataset.itFile === 'replace-spot-qr' && spot && e.target.files?.[0]) {
+        const qIdx = Number(e.target.dataset.qrIdx);
+        const b64 = await compressImageToDataUrl(e.target.files[0], true);
+        if (b64 && tempQrDrafts[spot.id]?.[qIdx]) {
+          tempQrDrafts[spot.id][qIdx].data = storeImageAsset(b64, true);
+          renderSingleDayItinerary();
+        }
+      }
+    });
+
+    $('qrViewerList').addEventListener('click', (e) => {
+      const img = e.target.closest('img[data-qr-scan]');
+      if (img) openScannerLightbox(img.dataset.imgRef || img.src, img.dataset.qrLabel);
+    });
+
+    // ================= 12. Shopping List (Safe Event Delegation + Spacious Payment & QR UI) =================
+    function initShopFilterDropdown() {
+      const tagGroup = $('shopFilterTagGroup');
+      if (!tagGroup) return;
+      tagGroup.innerHTML = SHOPPING_TAGS.map(tag => `<option value="TAG:${tag}">🏷️ 分類：${tag}</option>`).join('');
+      const sel = $('shopFilterSelect');
+      sel.value = shopFilterMode;
+      sel.onchange = () => { shopFilterMode = sel.value; renderPrepList(); };
+    }
+
+    $('copySettlementBtn').addEventListener('click', () => {
+      const trip = getActiveTrip();
+      let mePersonalPaidHkd = 0, partnerPersonalPaidHkd = 0, totalGrossHkd = 0, totalTaxRefundHkd = 0, totalPaidNetHkd = 0, totalPendingNetHkd = 0, proxyTotalHkd = 0, proxyUnpaidHkd = 0;
+
+      const lines = [`📊 【${trip.name}】購物、退稅與分帳明細`];
+      trip.prep.forEach((item, idx) => {
+        const cur = item.currency || 'HKD';
+        const gross = Number(item.price) || 0;
+        const tax = Number(item.taxRefund) || 0;
+        const net = Math.max(0, gross - tax);
+        const grossHkd = convertToHkd(gross, cur);
+        const taxHkd = convertToHkd(tax, cur);
+        const netHkd = convertToHkd(net, cur);
+        const isProxy = item.category === '代購';
+
+        if (item.done) {
+          totalGrossHkd += grossHkd;
+          totalTaxRefundHkd += taxHkd;
+          totalPaidNetHkd += netHkd;
+          if (isProxy) {
+            proxyTotalHkd += netHkd;
+            if (!item.proxyPaid) proxyUnpaidHkd += netHkd;
+          } else {
+            if (item.payer === '旅伴') partnerPersonalPaidHkd += netHkd;
+            else mePersonalPaidHkd += netHkd;
+          }
+        } else {
+          totalPendingNetHkd += netHkd;
+        }
+
+        const priceStr = gross > 0
+          ? (tax > 0 ? `${gross.toLocaleString()} - 退稅 ${tax.toLocaleString()} = 實付 ${net.toLocaleString()} ${cur} (≈HKD ${netHkd.toFixed(1)})` : (cur === 'HKD' ? `HKD ${net.toFixed(1)}` : `${net.toLocaleString()} ${cur} (≈HKD ${netHkd.toFixed(1)})`))
+          : '未填金額';
+        const proxyTag = isProxy ? `[代購:${item.proxyFor || '朋友'}${item.proxyPaid ? '/已收款' : '/未收款'}]` : '';
+        lines.push(`${idx + 1}. [${item.done ? '✅已購' : '🛒待買'}][${item.category}]${proxyTag} ${item.title} — ${priceStr}（${item.payer || '我'}/${item.payment || '信用卡'}）`);
+      });
+
+      lines.push('------------------------');
+      lines.push(`💳 總消費（扣稅前）：HKD ${totalGrossHkd.toFixed(2)}`);
+      lines.push(`🧾 已退稅總額：- HKD ${totalTaxRefundHkd.toFixed(2)}`);
+      lines.push(`✅ 扣稅後已付淨額：HKD ${totalPaidNetHkd.toFixed(2)}`);
+      lines.push(`🛒 待購買預算（淨額）：HKD ${totalPendingNetHkd.toFixed(2)}`);
+      if (proxyTotalHkd > 0) lines.push(`🤝 代購合計（不計入兩人平分）：HKD ${proxyTotalHkd.toFixed(2)}（尚欠未收款：HKD ${proxyUnpaidHkd.toFixed(2)}）`);
+      lines.push(`👤 我（非代購實付）：HKD ${mePersonalPaidHkd.toFixed(2)}`);
+      lines.push(`👫 旅伴（非代購實付）：HKD ${partnerPersonalPaidHkd.toFixed(2)}`);
+      const diff = mePersonalPaidHkd - (mePersonalPaidHkd + partnerPersonalPaidHkd) / 2;
+      if (Math.abs(diff) > 0.05) {
+        lines.push(diff > 0 ? `💰 兩人平分結算：旅伴需給 我 HKD ${diff.toFixed(2)}` : `💰 兩人平分結算：我需給 旅伴 HKD ${Math.abs(diff).toFixed(2)}`);
+      }
+      copyTextWithToast(lines.join('\n'), '📊 已複製完整結算明細（含退稅與代購分帳）！');
+    });
+
+    function isTaxFreeEligible(currency, price, category) {
+      if (['現金', '電話卡', '保險', '租車', '門票', '餐廳訂位', '入境登記'].includes(category)) return false;
+      const val = Number(price) || 0;
+      return (currency === 'JPY' && val >= 5000) || (currency === 'KRW' && val >= 15000);
+    }
+
+    function normalizeUrl(rawUrl) {
+      const t = (rawUrl || '').trim();
+      return !t ? '' : (/^https?:\/\//i.test(t) ? t : 'https://' + t);
+    }
+
+    function renderPrepList() {
+      const trip = getActiveTrip();
+      const container = $('prepList');
+
+      let grossPaidHkd = 0, taxPaidHkd = 0, netPaidHkd = 0, pendingNetHkd = 0, meNetHkd = 0, partnerNetHkd = 0, cardNetHkd = 0, cashNetHkd = 0, proxyTotalHkd = 0, proxyUnpaidHkd = 0;
+
+      trip.prep.forEach((item, idx) => {
+        normalizePrepItem(item, idx);
+        const cur = item.currency || 'HKD';
+        const gross = Number(item.price) || 0;
+        const tax = Number(item.taxRefund) || 0;
+        const net = Math.max(0, gross - tax);
+        const grossHkd = convertToHkd(gross, cur);
+        const taxHkd = convertToHkd(tax, cur);
+        const netHkd = convertToHkd(net, cur);
+
+        if (item.done) { grossPaidHkd += grossHkd; taxPaidHkd += taxHkd; netPaidHkd += netHkd; }
+        else pendingNetHkd += netHkd;
+
+        if (item.category === '代購') {
+          proxyTotalHkd += netHkd;
+          if (!item.proxyPaid) proxyUnpaidHkd += netHkd;
+        }
+        if (item.payer === '旅伴') partnerNetHkd += netHkd; else meNetHkd += netHkd;
+        if (item.payment === '現金') cashNetHkd += netHkd; else cardNetHkd += netHkd;
+      });
+
+      $('budgetGrossHkd').textContent = `HKD ${grossPaidHkd.toFixed(2)}`;
+      $('budgetTaxRefundHkd').textContent = `- HKD ${taxPaidHkd.toFixed(2)}`;
+      $('budgetPaidNetHkd').textContent = `HKD ${netPaidHkd.toFixed(2)}`;
+      $('budgetPendingHkd').textContent = `HKD ${pendingNetHkd.toFixed(2)}`;
+      $('budgetPayerSplit').textContent = `👤 我: HKD ${meNetHkd.toFixed(0)} ｜ 👫 旅伴: HKD ${partnerNetHkd.toFixed(0)}`;
+      $('budgetPayBreakdown').textContent = `💳 信用卡: HKD ${cardNetHkd.toFixed(0)} ｜ 💵 現金: HKD ${cashNetHkd.toFixed(0)}`;
+
+      const proxyNoteEl = $('budgetProxyNote');
+      if (proxyTotalHkd > 0) {
+        proxyNoteEl.style.display = 'block';
+        proxyNoteEl.textContent = `🤝 代購總額：HKD ${proxyTotalHkd.toFixed(2)}（尚欠未收款：HKD ${proxyUnpaidHkd.toFixed(2)}）`;
+      } else proxyNoteEl.style.display = 'none';
+
+      let visibleCount = 0;
+
+      container.innerHTML = trip.prep.map((item, idx) => {
+        if (editingPrepId !== item.id) {
+          if (shopFilterMode === 'UNDONE' && item.done) return '';
+          if (shopFilterMode === 'TAX_REFUND' && !(Number(item.taxRefund) > 0 || item.taxCompany)) return '';
+          if (shopFilterMode === 'PROXY_UNPAID' && !(item.category === '代購' && !item.proxyPaid)) return '';
+          if (shopFilterMode === 'ME' && item.payer === '旅伴') return '';
+          if (shopFilterMode === 'PARTNER' && item.payer !== '旅伴') return '';
+          if (shopFilterMode === 'CARD' && item.payment === '現金') return '';
+          if (shopFilterMode === 'CASH' && item.payment !== '現金') return '';
+          if (shopFilterMode.startsWith('TAG:') && item.category !== shopFilterMode.slice(4)) return '';
+        }
+
+        visibleCount++;
+        if (editingPrepId === item.id) {
+          const imgDrafts = tempPrepImgDrafts[item.id] || [];
+          const qrDrafts = tempPrepQrDrafts[item.id] || [];
+          const dayOptions = trip.days.map(d => `<option value="${d.id}" ${item.linkedDayId === d.id ? 'selected' : ''}>${escapeHtml(d.badge)} (${escapeHtml(d.city)})</option>`).join('');
+          const taxCoOptions = TAX_COMPANIES.map(tc => `<option value="${tc.id}" ${item.taxCompany === tc.id ? 'selected' : ''}>${escapeHtml(tc.name)}</option>`).join('');
+
+          return `
+            <div class="prep-item" data-prep-id="${item.id}">
+              <div class="edit-form">
+                <div class="form-field-group">
+                  <span class="form-sublabel">🏷️ 分類標籤</span>
+                  <select class="edit-select" id="prep-cat-${item.id}" data-prep-change="toggle-proxy">
+                    ${SHOPPING_TAGS.map(c => `<option value="${c}" ${item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
+                    <span class="form-sublabel">💳 付款方式</span>
+                    <select class="edit-select" id="prep-pay-${item.id}">
+                      <option value="信用卡" ${(item.payment || '信用卡') === '信用卡' ? 'selected' : ''}>💳 信用卡</option>
+                      <option value="現金" ${item.payment === '現金' ? 'selected' : ''}>💵 現金</option>
+                    </select>
+                  </div>
+                  <div class="form-field-group">
+                    <span class="form-sublabel">👤 付款人</span>
+                    <select class="edit-select" id="prep-payer-${item.id}">
+                      <option value="我" ${(item.payer || '我') === '我' ? 'selected' : ''}>👤 我</option>
+                      <option value="旅伴" ${item.payer === '旅伴' ? 'selected' : ''}>👫 旅伴</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="edit-row" id="prep-proxy-box-${item.id}" style="display:${item.category === '代購' ? 'flex' : 'none'}; background:var(--bg-panel); padding:10px; border-radius:9px; border:1px dashed #6B46C1;">
+                  <div class="form-field-group" style="flex:1; min-width:140px;">
+                    <span class="form-sublabel">🤝 代購對象（朋友姓名）</span>
+                    <input class="edit-input" id="prep-proxy-for-${item.id}" placeholder="例如：阿明 / 表妹" value="${escapeHtml(item.proxyFor || '')}" />
+                  </div>
+                  <label style="font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px; padding-top:14px; cursor:pointer; color:#6B46C1;">
+                    <input type="checkbox" id="prep-proxy-paid-${item.id}" ${item.proxyPaid ? 'checked' : ''} style="accent-color:#6B46C1; width:18px; height:18px;" /> 💰 對方已轉帳回款
+                  </label>
+                </div>
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
+                    <span class="form-sublabel">💱 貨幣</span>
+                    <select class="edit-select" id="prep-cur-${item.id}">
+                      ${['JPY','KRW','HKD'].map(cur => `<option value="${cur}" ${(item.currency || 'JPY') === cur ? 'selected' : ''}>${cur}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="form-field-group">
+                    <span class="form-sublabel">含稅原價（支援算式）</span>
+                    <input type="text" inputmode="decimal" class="edit-input" style="font-size:15px; font-weight:700;" id="prep-price-${item.id}" value="${item.price ?? ''}" />
+                  </div>
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">🧾 退稅金額（自動扣減）</span>
+                  <input type="text" inputmode="decimal" class="edit-input" style="font-size:15px; font-weight:700; color:#2B6CB0;" id="prep-tax-${item.id}" value="${item.taxRefund || ''}" />
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">🏛️ 退稅公司 / 退稅管道</span>
+                  <select class="edit-select" id="prep-tax-co-${item.id}">${taxCoOptions}</select>
+                </div>
+                <div class="edit-grid-2col">
+                  <div class="form-field-group">
+                    <span class="form-sublabel">購買日期</span>
+                    <input type="date" class="edit-input" id="prep-date-${item.id}" value="${escapeHtml(item.buyDate || '')}" />
+                  </div>
+                  <div class="form-field-group">
+                    <span class="form-sublabel">📅 關聯行程天數</span>
+                    <select class="edit-select" id="prep-linked-day-${item.id}"><option value="">不指定天數</option>${dayOptions}</select>
+                  </div>
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">商品 / 項目名稱</span>
+                  <input class="edit-input" id="prep-title-${item.id}" value="${escapeHtml(item.title)}" />
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">🔗 參考網站連結 URL</span>
+                  <input type="url" class="edit-input" id="prep-url-${item.id}" placeholder="https://..." value="${escapeHtml(item.url || '')}" />
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">備註細節</span>
+                  <textarea class="edit-textarea" id="prep-note-${item.id}">${escapeHtml(item.note)}</textarea>
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">📷 參考圖片</span>
+                  <div class="qr-edit-list">
+                    ${imgDrafts.map((src, iIdx) => `
+                      <div class="qr-edit-card">
+                        <div class="qr-edit-card-top">
+                          <img src="${getImageSrcSync(src)}" data-img-ref="${escapeHtml(src)}" />
+                          <div class="qr-edit-card-info"><strong>參考圖片 #${iIdx + 1}</strong></div>
+                        </div>
+                        <div class="qr-edit-card-actions">
+                          <input type="file" accept="image/*" id="replace-prep-img-${item.id}-${iIdx}" data-prep-file="replace-img" data-idx="${iIdx}" style="display:none;" />
+                          <button type="button" class="mini-btn" data-prep-action="trigger-replace-img" data-idx="${iIdx}">🔄 更換圖片</button>
+                          <button type="button" class="mini-btn del" data-prep-action="remove-img" data-idx="${iIdx}">🗑️ 刪除圖片</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                    <div class="qr-add-panel">
+                      <input type="file" accept="image/*" multiple id="prep-multi-img-${item.id}" class="file-picker-input" />
+                      <button type="button" class="qr-add-full-btn" data-prep-action="add-imgs">+ 加入參考圖片</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-field-group">
+                  <span class="form-sublabel">📱 電子票券 / 兌換 QR Code</span>
+                  <div class="qr-edit-list">
+                    ${qrDrafts.map((qr, qIdx) => `
+                      <div class="qr-edit-card">
+                        <div class="qr-edit-card-top">
+                          <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" />
+                          <div class="qr-edit-card-info">
+                            <strong>QR 憑證 #${qIdx + 1}</strong><br/>
+                            <span style="color:var(--text-sub);">${escapeHtml(qr.label || '電子憑證')}</span>
+                          </div>
+                        </div>
+                        <div class="qr-edit-card-actions">
+                          <input type="file" accept="image/*" id="replace-prep-qr-${item.id}-${qIdx}" data-prep-file="replace-qr" data-idx="${qIdx}" style="display:none;" />
+                          <button type="button" class="mini-btn" data-prep-action="trigger-replace-qr" data-idx="${qIdx}">🔄 更換 QR</button>
+                          <button type="button" class="mini-btn del" data-prep-action="remove-qr" data-idx="${qIdx}">🗑️ 刪除 QR</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                    <div class="qr-add-panel">
+                      <input type="text" class="edit-input" id="new-prep-qr-label-${item.id}" placeholder="輸入 QR 票券名稱或備註（可選）" />
+                      <input type="file" accept="image/*" id="new-prep-qr-file-${item.id}" class="file-picker-input" />
+                      <button type="button" class="qr-add-full-btn" data-prep-action="add-qr">+ 加入電子票券 QR Code</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="edit-actions">
+                  <button type="button" class="btn-cancel" data-prep-action="cancel">取消</button>
+                  <button type="button" class="btn-confirm" data-prep-action="confirm">✓ 儲存項目</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const cur = item.currency || 'HKD';
+        const grossPrice = Number(item.price) || 0;
+        const taxVal = Number(item.taxRefund) || 0;
+        const netPrice = Math.max(0, grossPrice - taxVal);
+        const netHkdVal = convertToHkd(netPrice, cur);
+        const validUrl = normalizeUrl(item.url);
+        const linkedDayObj = item.linkedDayId ? trip.days.find(d => d.id === item.linkedDayId) : null;
+        const taxCoObj = item.taxCompany ? TAX_COMPANIES.find(tc => tc.id === item.taxCompany) : null;
+
+        let priceHtml = '';
+        if (grossPrice > 0) {
+          priceHtml = taxVal > 0
+            ? `<div class="prep-price-box">
+                 <span style="font-size:12px; color:var(--text-sub); text-decoration:line-through;">${grossPrice.toLocaleString()} ${cur}</span>
+                 <span class="prep-tax-deduct">🧾 退稅 -${taxVal.toLocaleString()}</span>
+                 <span class="prep-orig-price">實付 ${netPrice.toLocaleString()} ${cur}</span>
+                 ${cur !== 'HKD' ? `<span class="prep-hkd-conv">≈ ${netHkdVal.toFixed(2)} HKD</span>` : ''}
+               </div>`
+            : (cur === 'HKD'
+                ? `<div class="prep-price-box"><span class="prep-orig-price">HKD ${grossPrice.toFixed(2)}</span></div>`
+                : `<div class="prep-price-box"><span class="prep-orig-price">${grossPrice.toLocaleString()} ${cur}</span><span class="prep-hkd-conv">≈ ${netHkdVal.toFixed(2)} HKD</span></div>`);
+        }
+
+        return `
+          <div class="prep-item ${item.done ? 'done' : ''}" data-prep-id="${item.id}" data-prep-idx="${idx}">
+            <div class="prep-row">
+              <input type="checkbox" class="prep-check" ${item.done ? 'checked' : ''} data-prep-change="toggle-done" />
+              <div class="prep-content">
+                <div class="prep-top-badges">
+                  <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
+                    <span class="prep-cat">${escapeHtml(item.category)}</span>
+                    ${item.category === '代購' ? `<span class="proxy-badge">🤝 ${escapeHtml(item.proxyFor || '代購')} (${item.proxyPaid ? '已收款' : '未收款'})</span>` : ''}
+                    <span class="pay-badge">${item.payment === '現金' ? '💵 現金' : '💳 信用卡'}</span>
+                    <span class="pay-badge">${item.payer === '旅伴' ? '👫 旅伴' : '👤 我'}</span>
+                    ${linkedDayObj ? `<span class="pay-badge">📌 ${escapeHtml(linkedDayObj.badge)}</span>` : ''}
+                    ${isTaxFreeEligible(cur, grossPrice, item.category) && taxVal <= 0 ? `<span class="tax-free-badge">🏷️ 達退稅門檻</span>` : ''}
+                  </div>
+                  ${item.buyDate ? `<span class="date-badge">📅 ${escapeHtml(item.buyDate)}</span>` : ''}
+                </div>
+                <div class="prep-title">${escapeHtml(item.title)}</div>
+                ${priceHtml}
+                ${taxCoObj && !taxCoObj.url ? `<div style="font-size:11.5px; color:#2F855A; font-weight:700; margin-top:4px;">${escapeHtml(taxCoObj.name)}</div>` : ''}
+                ${item.note ? `<div class="prep-note">${escapeHtml(item.note)}</div>` : ''}
+                ${(validUrl || taxCoObj?.url) ? `
+                  <div class="prep-links-row">
+                    ${validUrl ? `<a class="ext-url-btn" href="${escapeHtml(validUrl)}" target="_blank" rel="noopener">🔗 開啟商品網站</a>` : ''}
+                    ${taxCoObj?.url ? `<a class="tax-co-btn" href="${escapeHtml(taxCoObj.url)}" target="_blank" rel="noopener">🌐 前往 ${escapeHtml(taxCoObj.name)}</a>` : ''}
+                  </div>
+                ` : ''}
+                ${item.imgs.length ? `
+                  <div class="multi-img-grid ${item.imgs.length === 1 ? 'single-large' : ''}">
+                    ${item.imgs.map(src => `<img src="${getImageSrcSync(src)}" data-img-ref="${escapeHtml(src)}" data-prep-action="zoom-img" alt="參考圖" />`).join('')}
+                  </div>
+                ` : ''}
+                <div class="card-actions">
+                  <div>${item.qrs.length ? `<button type="button" class="qr-trigger-btn" data-prep-action="view-qrs">📱 QR Code (${item.qrs.length})</button>` : ''}</div>
+                  <div style="display:flex; gap:5px; align-items:center;">
+                    <button type="button" class="mini-btn" ${idx === 0 ? 'disabled' : ''} data-prep-action="move-up">↑</button>
+                    <button type="button" class="mini-btn" ${idx === trip.prep.length - 1 ? 'disabled' : ''} data-prep-action="move-down">↓</button>
+                    <button type="button" class="mini-btn" data-prep-action="edit">編輯</button>
+                    <button type="button" class="mini-btn del" data-prep-action="delete">刪除</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      $('shopFilterCountLabel').textContent = `${visibleCount} 項`;
+      hydrateLazyImages(container);
+    }
+
+    $('prepList').addEventListener('click', async (e) => {
+      const actEl = e.target.closest('[data-prep-action]');
+      const card = e.target.closest('.prep-item');
+      if (!actEl || !card) return;
+      const action = actEl.dataset.prepAction;
+      const id = card.dataset.prepId;
+      const idx = Number(card.dataset.prepIdx);
+      const trip = getActiveTrip();
+      const item = trip.prep.find(p => p.id === id);
+      if (!item) return;
+
+      if (action === 'edit') {
+        normalizePrepItem(item);
+        tempPrepImgDrafts[id] = structuredClone(item.imgs || []);
+        tempPrepQrDrafts[id] = structuredClone(item.qrs || []);
+        editingPrepId = id;
+        renderPrepList();
+      } else if (action === 'cancel') {
+        const pIdx = trip.prep.findIndex(p => p.id === id);
+        if (pIdx > -1 && trip.prep[pIdx].isNew && !trip.prep[pIdx].title) trip.prep.splice(pIdx, 1);
+        delete tempPrepImgDrafts[id];
+        delete tempPrepQrDrafts[id];
+        editingPrepId = null;
+        renderPrepList();
+      } else if (action === 'add-imgs') {
+        const input = $(`prep-multi-img-${id}`);
+        if (!input?.files?.length) return showToast('⚠️ 請先選擇至少一張圖片');
+        const b64Arr = await Promise.all(Array.from(input.files).map(f => compressImageToDataUrl(f, false)));
+        const refs = b64Arr.filter(Boolean).map(b => storeImageAsset(b, true));
+        (tempPrepImgDrafts[id] ||= []).push(...refs);
+        renderPrepList();
+        showToast('✅ 已加入參考圖片');
+      } else if (action === 'trigger-replace-img') {
+        $(`replace-prep-img-${id}-${actEl.dataset.idx}`)?.click();
+      } else if (action === 'remove-img') {
+        tempPrepImgDrafts[id]?.splice(Number(actEl.dataset.idx), 1);
+        renderPrepList();
+      } else if (action === 'add-qr') {
+        const fileInput = $(`new-prep-qr-file-${id}`);
+        if (!fileInput?.files?.[0]) return showToast('⚠️ 請先選擇一張 QR Code 圖片');
+        const label = $(`new-prep-qr-label-${id}`).value.trim();
+        const b64 = await compressImageToDataUrl(fileInput.files[0], true);
+        if (b64) {
+          (tempPrepQrDrafts[id] ||= []).push({ label, data: storeImageAsset(b64, true), used: false });
+          renderPrepList();
+          showToast('✅ 已加入 QR Code');
+        }
+      } else if (action === 'trigger-replace-qr') {
+        $(`replace-prep-qr-${id}-${actEl.dataset.idx}`)?.click();
+      } else if (action === 'remove-qr') {
+        tempPrepQrDrafts[id]?.splice(Number(actEl.dataset.idx), 1);
+        renderPrepList();
+      } else if (action === 'confirm') {
+        item.category = $(`prep-cat-${id}`).value;
+        item.payment = $(`prep-pay-${id}`).value;
+        item.payer = $(`prep-payer-${id}`).value;
+        item.proxyFor = $(`prep-proxy-for-${id}`)?.value.trim() || '';
+        item.proxyPaid = Boolean($(`prep-proxy-paid-${id}`)?.checked);
+        item.currency = $(`prep-cur-${id}`).value;
+        item.price = evaluateMathAmount($(`prep-price-${id}`).value);
+        item.taxRefund = evaluateMathAmount($(`prep-tax-${id}`).value);
+        item.taxCompany = $(`prep-tax-co-${id}`).value;
+        item.buyDate = $(`prep-date-${id}`).value;
+        item.linkedDayId = $(`prep-linked-day-${id}`).value;
+        item.title = $(`prep-title-${id}`).value.trim() || '未命名購物項目';
+        item.url = $(`prep-url-${id}`).value.trim();
+        item.note = $(`prep-note-${id}`).value.trim();
+        item.imgs = structuredClone(tempPrepImgDrafts[id] || []);
+        item.qrs = structuredClone(tempPrepQrDrafts[id] || []);
+        delete item.img;
+        delete item.isNew;
+
+        const pendingImgInput = $(`prep-multi-img-${id}`);
+        const pendingQrInput = $(`new-prep-qr-file-${id}`);
+        const pendingQrLabel = $(`new-prep-qr-label-${id}`)?.value.trim() || '';
+
+        const [extraImgs, extraQr] = await Promise.all([
+          pendingImgInput?.files?.length
+            ? Promise.all(Array.from(pendingImgInput.files).map(f => compressImageToDataUrl(f, false)))
+            : Promise.resolve([]),
+          pendingQrInput?.files?.[0]
+            ? compressImageToDataUrl(pendingQrInput.files[0], true)
+            : Promise.resolve(null)
+        ]);
+
+        extraImgs.filter(Boolean).forEach(b => item.imgs.push(storeImageAsset(b, true)));
+        if (extraQr) item.qrs.push({ label: pendingQrLabel, data: storeImageAsset(extraQr, true), used: false });
+
+        delete tempPrepImgDrafts[id];
+        delete tempPrepQrDrafts[id];
+        editingPrepId = null;
+        saveWorkspace(`PREP_ITEM:${item.id}`);
+        renderPrepList();
+      } else if (action === 'zoom-img') {
+        openLightbox(actEl.dataset.imgRef || actEl.src, item.title);
+      } else if (action === 'view-qrs') {
+        $('qrViewerTitle').textContent = `📱 ${item.title}`;
+        $('qrViewerList').innerHTML = item.qrs.map((qr, i) => `
+          <div class="qr-display-item" style="${qr.used ? 'opacity:0.45; filter:grayscale(85%);' : ''}">
+            <div class="qr-display-label">QR Code ${i + 1}${qr.label ? ` － ${escapeHtml(qr.label)}` : ''} ${qr.used ? '(已使用)' : ''}</div>
+            <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" data-qr-scan="1" data-qr-label="${escapeHtml(qr.label || item.title)}" style="cursor:pointer;" />
+          </div>
+        `).join('');
+        hydrateLazyImages($('qrViewerList'));
+        $('qrViewerModal').classList.add('open');
+      } else if (action === 'move-up' && idx > 0) {
+        const [moved] = trip.prep.splice(idx, 1);
+        trip.prep.splice(idx - 1, 0, moved);
+        trip.prep.forEach((p, i) => { p._order = i; });
+        saveWorkspace('PREP');
+        renderPrepList();
+      } else if (action === 'move-down' && idx < trip.prep.length - 1) {
+        const [moved] = trip.prep.splice(idx, 1);
+        trip.prep.splice(idx + 1, 0, moved);
+        trip.prep.forEach((p, i) => { p._order = i; });
+        saveWorkspace('PREP');
+        renderPrepList();
+      } else if (action === 'delete') {
+        const delIdx = trip.prep.findIndex(p => p.id === id);
+        if (delIdx > -1) {
+          const [removed] = trip.prep.splice(delIdx, 1);
+          saveWorkspace(`PREP_ITEM:${id}`);
+          renderPrepList();
+          showToast(`已刪除「${removed.title}」`, () => {
+            trip.prep.splice(delIdx, 0, removed);
+            saveWorkspace(`PREP_ITEM:${id}`);
+            renderPrepList();
+          });
+        }
+      }
+    });
+
+    $('prepList').addEventListener('change', async (e) => {
+      const card = e.target.closest('.prep-item');
+      const id = card?.dataset.prepId;
+      const item = id ? getActiveTrip().prep.find(p => p.id === id) : null;
+      if (!item) return;
+
+      if (e.target.dataset.prepChange === 'toggle-done') {
+        item.done = e.target.checked;
+        saveWorkspace(`PREP_ITEM:${item.id}`);
+        renderPrepList();
+      } else if (e.target.dataset.prepChange === 'toggle-proxy') {
+        const box = $(`prep-proxy-box-${id}`);
+        if (box) box.style.display = e.target.value === '代購' ? 'flex' : 'none';
+      } else if (e.target.dataset.prepFile === 'replace-img' && e.target.files?.[0]) {
+        const iIdx = Number(e.target.dataset.idx);
+        const b64 = await compressImageToDataUrl(e.target.files[0], false);
+        if (b64) { (tempPrepImgDrafts[id] ||= [])[iIdx] = storeImageAsset(b64, true); renderPrepList(); }
+      } else if (e.target.dataset.prepFile === 'replace-qr' && e.target.files?.[0]) {
+        const qIdx = Number(e.target.dataset.idx);
+        const b64 = await compressImageToDataUrl(e.target.files[0], true);
+        if (b64 && tempPrepQrDrafts[id]?.[qIdx]) {
+          tempPrepQrDrafts[id][qIdx].data = storeImageAsset(b64, true);
+          renderPrepList();
+        }
+      }
+    });
+
+    $('addPrepBtn').addEventListener('click', () => {
+      const newId = 'p-' + Date.now();
+      getActiveTrip().prep.unshift({ id: newId, category: '手信', currency: 'JPY', price: '', taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: getTodayIsoString(), linkedDayId: '', url: '', title: '', note: '', done: false, imgs: [], qrs: [], _order: 0, isNew: true });
+      tempPrepImgDrafts[newId] = [];
+      tempPrepQrDrafts[newId] = [];
+      editingPrepId = newId;
+      renderPrepList();
+    });
+
+    // ================= 13. Trip Tabs, Backup & Theme =================
+    function renderTripTabs() {
+      $('tripTabsList').innerHTML = workspace.trips.map(trip =>
+        `<button type="button" class="trip-tab ${trip.id === workspace.activeTripId ? 'active' : ''}" data-trip-id="${trip.id}">✈️ ${escapeHtml(trip.name)}</button>`
+      ).join('');
+    }
+    $('tripTabsList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.trip-tab');
+      if (!btn) return;
+      workspace.activeTripId = btn.dataset.tripId;
+      editingPrepId = editingSpotId = null;
+      editingDayHeader = false;
+      selectedDayId = pickInitialDayForTrip(getActiveTrip());
+      persistWorkspaceLocal();
+      renderTripTabs();
+      renderActiveViewOnly();
+    });
+
+    $('openNewTripModalBtn').onclick = () => { $('newTripNameInput').value = ''; $('newTripModal').classList.add('open'); };
+
+    $('createTripConfirmBtn').onclick = () => {
+      const name = $('newTripNameInput').value.trim() || '新旅遊行程';
+      const region = $('newTripRegionSelect').value;
+      const count = Math.max(1, Math.min(21, parseInt($('newTripDaysCount').value, 10) || 5));
+      const cityLabel = CITY_COORDS[region]?.short || '目的地';
+
+      const newDays = Array.from({ length: count }, (_, i) => ({
+        id: `d-${Date.now()}-${i}`, badge: `DAY ${i + 1}`, isoDate: '', date: `第 ${i + 1} 天`, shortDate: `Day ${i + 1}`, city: cityLabel, region,
+        items: [{ id: `sp-${Date.now()}-${i}`, startTime: '10:00am', endTime: '12:00pm', tag: '景點', reserved: false, title: `${cityLabel} 行程待規劃`, mapQuery: cityLabel, mapCode: '', note: '點擊「編輯」輸入詳細時間與地點。', done: false, img: '', qrs: [] }]
+      }));
+
+      const newTrip = {
+        id: 'trip-' + Date.now(), name, defaultRegion: region, rates: { JPY: 0.052, KRW: 0.0059 },
+        quickInfo: structuredClone(DEFAULT_QUICK_INFO), standaloneTickets: [], prep: [], days: newDays
+      };
+      workspace.trips.push(newTrip);
+      workspace.activeTripId = newTrip.id;
+      selectedDayId = newTrip.days[0].id;
+      saveWorkspace('ALL', true);
+      $('newTripModal').classList.remove('open');
+      renderTripTabs();
+      renderActiveViewOnly();
+    };
+
+    $('renameTripBtn').onclick = () => {
+      const trip = getActiveTrip();
+      const nextName = prompt('請輸入新的旅程分頁名稱：', trip.name);
+      if (nextName?.trim()) { trip.name = nextName.trim(); saveWorkspace('META'); renderTripTabs(); $('activeTripTitle').textContent = trip.name; }
+    };
+
+    $('deleteTripBtn').onclick = () => {
+      if (workspace.trips.length <= 1) return showToast('⚠️ 至少需要保留一個旅程分頁');
+      const trip = getActiveTrip();
+      if (confirm(`確定要刪除「${trip.name}」分頁嗎？`)) {
+        workspace.trips = workspace.trips.filter(t => t.id !== trip.id);
+        workspace.activeTripId = workspace.trips[0].id;
+        selectedDayId = pickInitialDayForTrip(workspace.trips[0]);
+        saveWorkspace('ALL', true);
+        renderTripTabs();
+        renderActiveViewOnly();
+      }
+    };
+
+    $('addDayBtn').onclick = () => {
+      const trip = getActiveTrip();
+      const nextNum = trip.days.length + 1;
+      const lastRegion = trip.days[trip.days.length - 1]?.region || trip.defaultRegion || 'fukuoka';
+      const newDay = { id: 'day-' + Date.now(), badge: `DAY ${nextNum}`, isoDate: '', date: `第 ${nextNum} 天`, shortDate: `Day ${nextNum}`, city: CITY_COORDS[lastRegion]?.short || '目的地', region: lastRegion, items: [] };
+      trip.days.push(newDay);
+      selectedDayId = newDay.id;
+      saveWorkspace(`DAY:${newDay.id}`);
+      switchBottomTab('view-itinerary');
+    };
+
+    $('exportBackupBtn').onclick = () => {
+      const exportPayload = { workspace, images: imageVault };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `travel-backup-${getTodayIsoString()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    $('importBackupBtn').onclick = () => $('importBackupFile').click();
+    $('importBackupFile').onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const importedWs = parsed?.workspace?.trips ? parsed.workspace : (parsed?.trips ? parsed : null);
+          if (importedWs?.trips?.length) {
+            if (parsed.images && typeof parsed.images === 'object') {
+              Object.assign(imageVault, parsed.images);
+              saveImageVaultLocal();
+            }
+            workspace = importedWs;
+            extractInlineBase64FromWorkspace(workspace, true);
+            selectedDayId = pickInitialDayForTrip(getActiveTrip());
+            saveWorkspace('ALL', true);
+            renderActiveViewOnly();
+            showToast('✅ 行程備份已成功匯入並同步至雲端！');
+          } else showToast('⚠️ 備份檔案格式不正確');
+        } catch (err) { showToast('⚠️ 讀取備份檔案失敗'); }
+      };
+      reader.readAsText(file);
+    };
+
+    const themeToggle = $('themeToggle');
+    if (localStorage.getItem('fb_trip_theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+      themeToggle.textContent = '☀️ 淺色模式';
+    }
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark-mode');
+      themeToggle.textContent = isDark ? '☀️ 淺色模式' : '🌙 深色模式';
+      localStorage.setItem('fb_trip_theme', isDark ? 'dark' : 'light');
+    });
+
+    $('resetDataBtn').addEventListener('click', () => {
+      if (confirm('確定要恢復為初始預設內容並同步至雲端嗎？')) {
+        workspace = { updatedAt: Date.now(), activeTripId: INITIAL_TRIPS[0].id, trips: structuredClone(INITIAL_TRIPS) };
+        selectedDayId = pickInitialDayForTrip(workspace.trips[0]);
+        editingPrepId = editingSpotId = null;
+        editingDayHeader = false;
+        saveWorkspace('ALL', true);
+        renderActiveViewOnly();
+      }
+    });
+
+    // ================= 14. Single-File Offline Service Worker =================
+    function registerOfflineServiceWorker() {
+      if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+      const swCode = `
+        const CACHE = 'travel-app-v16';
+        self.addEventListener('install', e => {
+          e.waitUntil(caches.open(CACHE).then(c => c.add(self.location.href)).catch(() => {}));
+          self.skipWaiting();
+        });
+        self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+        self.addEventListener('fetch', e => {
+          if (e.request.method !== 'GET') return;
+          const url = e.request.url;
+          if (url.includes('firebasedatabase.app') || url.includes('maps.google.com')) return;
+          if (url.includes('open-meteo.com')) {
+            e.respondWith(
+              fetch(e.request).then(res => {
+                const clone = res.clone();
+                caches.open(CACHE).then(c => c.put(e.request, clone));
+                return res;
+              }).catch(() => caches.match(e.request))
+            );
+            return;
+          }
+          e.respondWith(
+            caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+              if (res && res.status === 200 && res.type === 'basic') {
+                const clone = res.clone();
+                caches.open(CACHE).then(c => c.put(e.request, clone));
+              }
+              return res;
+            }))
+          );
+        });
+      `;
+      try {
+        const blobUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
+        navigator.serviceWorker.register(blobUrl).catch(() => {});
+      } catch (e) {}
+    }
+
+    // ================= 15. App Boot =================
+    (function initApp() {
+      const migrated = extractInlineBase64FromWorkspace(workspace, true);
+      if (migrated) persistWorkspaceLocal();
+
+      const trip = getActiveTrip();
+      selectedDayId = pickInitialDayForTrip(trip);
+      initShopFilterDropdown();
+      $('activeTripTitle').textContent = trip.name;
+      updateTicketsNavBadge();
+      renderDayNavStrip(true);
+      renderSingleDayItinerary();
+
+      const activeDay = trip.days.find(d => d.id === selectedDayId) || trip.days[0];
+      const targetSpot = activeDay?.items.find(s => !s.done) || activeDay?.items[0];
+      const initMapFn = () => {
+        if (!mapInitialized && targetSpot) {
+          focusMap(targetSpot.mapQuery || targetSpot.title, targetSpot.title, `${activeDay.date} ｜ ${formatSpotTime(targetSpot)}`, activeDay.region);
+        }
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(initMapFn, { timeout: 900 });
+      else setTimeout(initMapFn, 250);
+
+      registerOfflineServiceWorker();
+      pullWorkspaceFromCloud(false);
+    })();
+  </script>
+</body>
+</html>
