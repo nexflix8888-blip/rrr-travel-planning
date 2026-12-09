@@ -42,7 +42,6 @@
       transition: background 0.2s, color 0.2s;
     }
 
-    /* Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 90;
       background: var(--bg-panel);
@@ -71,7 +70,6 @@
     .icon-btn.accent-outline { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
     .icon-btn.settings-toggle.open { background: var(--accent); color: #FFF; border-color: var(--accent); }
 
-    /* Settings Drawer */
     .settings-drawer {
       display: none; background: var(--bg-panel); border-bottom: 1px solid var(--border-color);
       padding: 12px 14px; box-shadow: var(--shadow-md);
@@ -86,7 +84,6 @@
     .trip-tab.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
     .settings-grid { display: flex; flex-wrap: wrap; gap: 6px; }
 
-    /* Main Container & Tabs */
     .main-container { max-width: 1180px; margin: 0 auto; padding: 12px; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
@@ -95,7 +92,6 @@
       border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow-sm);
     }
 
-    /* Day Nav Strip */
     .day-nav-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
     .day-scroll-hint { font-size: 11px; color: var(--accent); font-weight: 700; }
     .day-scroll-hint.hidden { display: none; }
@@ -114,7 +110,6 @@
     .day-pill-bottom { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-sub); gap: 4px; }
     .day-pill-city-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 82px; }
 
-    /* Itinerary Workspace */
     .itinerary-workspace { display: grid; grid-template-columns: 1fr 370px; gap: 14px; align-items: start; }
     @media (max-width: 960px) { .itinerary-workspace { grid-template-columns: 1fr; } }
 
@@ -131,7 +126,6 @@
       font-size: 12.5px; cursor: pointer;
     }
 
-    /* Spot Cards */
     .spot-list { display: flex; flex-direction: column; gap: 10px; }
     .spot-card {
       background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
@@ -180,7 +174,6 @@
       border: 1px solid var(--border-color); background: var(--bg-panel); color: var(--text-sub);
     }
 
-    /* Map Sticky Card */
     .map-sticky-card { position: sticky; top: 68px; }
     .map-engine-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
     .map-frame-box { width: 100%; height: 240px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); margin: 10px 0; background: var(--bg-card); }
@@ -195,7 +188,6 @@
     .ext-map-btn.naver { background: #03C75A; color: #FFF; }
     .ext-map-btn.uber { background: #111111; color: #FFF; }
 
-    /* Buttons & Forms */
     .add-btn {
       background: var(--accent); color: #FFF; border: none; border-radius: 9px;
       padding: 7px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer;
@@ -223,7 +215,6 @@
     .edit-textarea.large-note { min-height: 84px; }
     .edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 
-    /* QR Editor inside Form */
     .qr-edit-list { display: flex; flex-direction: column; gap: 8px; background: var(--bg-card); padding: 10px; border-radius: 10px; border: 1px dashed var(--border-color); }
     .qr-edit-card { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--bg-panel); padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border-color); }
     .qr-edit-card-top { display: flex; align-items: center; gap: 8px; }
@@ -233,7 +224,6 @@
     .file-picker-input { font-size: 12px; }
     .qr-add-full-btn { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 7px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
 
-    /* Shopping & Budget */
     .budget-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
     .budget-grid-2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
     @media (max-width: 720px) { .budget-grid-2 { grid-template-columns: repeat(2, 1fr); } }
@@ -270,7 +260,6 @@
     .card-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .ext-url-btn { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; }
 
-    /* Ticket Wallet */
     .filter-chip {
       background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color);
       border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
@@ -285,7 +274,6 @@
     .ticket-used-btn { width: 100%; padding: 7px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-panel); color: var(--text-main); font-size: 12px; font-weight: 800; cursor: pointer; }
     .ticket-used-btn.is-used { background: #E8F5E9; color: #2E7D32; border-color: #A5D6A7; }
 
-    /* Weather & FX */
     .weather-hero-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; }
     .weather-hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .weather-hero-temp { font-size: 34px; font-weight: 900; color: var(--accent); }
@@ -306,7 +294,6 @@
     .fx-res-box { display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 11px 14px; }
     .fx-res-box.highlight { border-color: var(--accent); background: var(--accent-soft); }
 
-    /* Bottom Navigation */
     .bottom-tab-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 95;
       background: var(--bg-panel); border-top: 1px solid var(--border-color);
@@ -322,7 +309,6 @@
     .nav-ico { font-size: 18px; }
     .nav-lbl { font-size: 10.5px; font-weight: 700; }
 
-    /* Modals & Lightbox */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.55);
       display: none; align-items: center; justify-content: center; padding: 14px;
@@ -653,10 +639,8 @@
         <p style="font-size:12.5px; color:var(--text-sub); line-height:1.5;">Firebase 測試模式預設 30 天後過期。請登入 Firebase Console → <strong>Realtime Database</strong> → <strong>規則 (Rules)</strong>，貼上以下規則並發佈：</p>
         <pre style="background:var(--bg-card); padding:10px; border-radius:8px; font-size:12px; overflow-x:auto; border:1px solid var(--border-color);">{
   "rules": {
-    "trips_shared_workspace_v2": {
-      ".read": true,
-      ".write": true
-    }
+    ".read": true,
+    ".write": true
   }
 }</pre>
         <div class="edit-actions"><button type="button" class="btn-confirm" id="copyFirebaseRuleBtn">📋 複製規則代碼</button></div>
@@ -678,9 +662,9 @@
     const NAVER_N_ICON_HTML = `<span class="naver-n-badge"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M8.1 6.4L3.7 0H0v12h3.9V5.6L8.3 12H12V0H8.1v6.4z" fill="#FFFFFF"/></svg></span>`;
 
     const INITIAL_QUICK_INFO = [
-      { id: "qi1", title: "✈️ 去程航班（12月25日 聖誕節）", body: "【香港 HKG ➔ 福岡 FUK】\n航空公司：國泰航空 / 香港快運（請填寫航班編號如 UO600）\n起飛時間：12月25日 上午（請核對登機證）\n入境準備：已填妥 Visit Japan Web 並截圖海關 QR Code" },
-      { id: "qi2", title: "✈️ 跨國與回程航班（12月29日 & 1月2日）", body: "【福岡 FUK ➔ 釜山 PUS】12月29日（請填寫航班編號，建議提前 2.5 小時抵達福岡機場國際線）\n【釜山 PUS ➔ 香港 HKG】1月2日（請填寫回程航班編號，記得於金海機場辦理退稅與領取免稅品）\n韓國入境：確認 K-ETA / Q-CODE 狀態" },
-      { id: "qi3", title: "🚗 糸島自駕租車資料（12月28日）", body: "租車公司：NISSAN Rent a Car 博多站南店（日産レンタカー 博多駅南店）\n地址：福岡市博多区博多駅南1-2-12\n預約車型：Honda N-Box（輕型自動波）\n必備證件：香港正式駕駛執照、國際駕駛許可證 (IDP)、護照、實體信用卡\n保險建議：務必加購 NOC 免責補償險" },
+      { id: "qi1", title: "✈️ 去程航班（12月25日 聖誕節）", body: "【香港 HKG ➔ 福岡 FUK】\n航空公司：國泰航空 / 香港快運\n起飛時間：12月25日 上午\n入境準備：已填妥 Visit Japan Web 並截圖海關 QR Code" },
+      { id: "qi2", title: "✈️ 跨國與回程航班（12月29日 & 1月2日）", body: "【福岡 FUK ➔ 釜山 PUS】12月29日（建議提前 2.5 小時抵達福岡機場國際線）\n【釜山 PUS ➔ 香港 HKG】1月2日（記得於金海機場辦理退稅與領取免稅品）" },
+      { id: "qi3", title: "🚗 糸島自駕租車資料（12月28日）", body: "租車公司：NISSAN Rent a Car 博多站南店\n地址：福岡市博多区博多駅南1-2-12\n預約車型：Honda N-Box（輕型自動波）\n必備證件：香港正式駕駛執照、國際駕駛許可證 (IDP)、護照、實體信用卡" },
       { id: "qi4", title: "🏨 住宿飯店與地址（出示給司機用）", body: "【12/25 - 12/29 福岡住宿】\n靜鐵 Prezio 飯店 博多站前 (Shizutetsu Hotel Prezio Hakata Ekimae)\n日文地址：福岡県福岡市博多区博多駅前4-17-6\n\n【12/29 - 01/02 釜山住宿】\n阿瓦尼中央酒店 (Avani Central Busan)\n韓文地址：부산광역시 남구 전포대로 133" },
       { id: "qi5", title: "🆘 緊急聯絡與旅遊保險", body: "日本報警：110 ｜ 火警/救護車：119\n韓國報警：112 ｜ 火警/救護車：119 ｜ 韓國旅遊諮詢翻譯熱線：1330\n香港入境處 24 小時求助熱線：+852 1868" }
     ];
@@ -693,68 +677,53 @@
       manualTickets: [],
       days: [
         { dateLabel: "12月25日 (週五)", city: "福岡・博多", country: "jp", spots: [
-          { id: "d1s1", time: "12:30", tag: "航班", reserved: true, title: "抵達福岡機場 (FUK) ➔ 博多站", address: "福岡県福岡市博多区下臼井778-1", mapcode: "13 263 456*82", note: "搭免費接駁巴士至國內線航廈，轉乘地鐵空港線（僅 2 站 / 5 分鐘）直達博多站。", mapQuery: "Fukuoka Airport", qrs: [], done: false },
-          { id: "d1s2", time: "14:00", tag: "酒店", reserved: true, title: "靜鐵 Prezio 飯店 博多站前 寄放行李", address: "福岡県福岡市博多区博多駅前4-17-6", mapcode: "13 319 426*41", note: "15:00 後辦理入住，先寄放行李並於大廳領取免費備品與咖啡。", mapQuery: "Shizutetsu Hotel Prezio Hakata Ekimae", qrs: [], done: false },
-          { id: "d1s3", time: "15:30", tag: "商店", reserved: false, title: "博多站商圈逛街 (AMU PLAZA / 阪急百貨)", address: "福岡県福岡市博多区博多駅中央街1-1", mapcode: "", note: "逛 BEAMS、mont-bell、Snow Peak 及 B1 伴手禮街，滿 ¥5,500 含稅可辦退稅。", mapQuery: "AMU PLAZA Hakata", qrs: [], done: false },
-          { id: "d1s4", time: "19:00", tag: "晚餐", reserved: false, title: "博多牛腸鍋 (もつ鍋) 或 博多一双拉麵", address: "福岡県福岡市博多区博多駅東3-1-6", mapcode: "", note: "推薦「もつ鍋 おおやま」或「博多一双 博多站東本店」招牌泡沫豚骨拉麵。", mapQuery: "Hakata Issou Hakata Station East", qrs: [], done: false }
-        ]},
-        { dateLabel: "12月26日 (週六)", city: "門司港・小倉", country: "jp", spots: [
-          { id: "d2s1", time: "09:30", tag: "交通", reserved: false, title: "博多站 ➔ JR 鹿兒島本線前往門司港", address: "福岡県北九州市門司区西海岸1-5-31", mapcode: "", note: "搭乘 JR 特急 Sonic 至小倉站轉普通車至門司港（車程約 1 小時 15 分）。", mapQuery: "Mojiko Station", qrs: [], done: false },
-          { id: "d2s2", time: "11:30", tag: "午餐", reserved: false, title: "門司港懷舊區 & 燒咖哩午餐", address: "福岡県北九州市門司区港町9-11", mapcode: "16 838 228*11", note: "必吃名物「燒咖哩 (焼きカレー)」，飯後散步藍翼門司吊橋。", mapQuery: "Mojiko Retro", qrs: [], done: false },
-          { id: "d2s3", time: "15:00", tag: "景點", reserved: false, title: "小倉城 & 旦過市場", address: "福岡県北九州市小倉北区城内2-1", mapcode: "16 742 545*74", note: "搭 JR 回小倉站，漫步小倉城庭園與魚町銀天街。", mapQuery: "Kokura Castle", qrs: [], done: false },
-          { id: "d2s4", time: "19:30", tag: "晚餐", reserved: false, title: "返回博多晚餐（燒鳥或水炊雞肉鍋）", address: "福岡県福岡市博多区博多駅前", mapcode: "", note: "晚上回博多站周邊享用炭火燒鳥或博多華味鳥水炊鍋。", mapQuery: "Hakata Station", qrs: [], done: false }
-        ]},
-        { dateLabel: "12月27日 (週日)", city: "藥院・天神・大名・赤坂", country: "jp", spots: [
-          { id: "d3s1", time: "10:30", tag: "早餐", reserved: false, title: "藥院精品咖啡與早午餐散步", address: "福岡県福岡市中央区薬院2-1-8", mapcode: "", note: "推薦 Abeki 芝士蛋糕咖啡或 No Coffee，感受藥院文青街區氛圍。", mapQuery: "NO COFFEE Fukuoka", qrs: [], done: false },
-          { id: "d3s2", time: "13:00", tag: "商店", reserved: false, title: "大名潮牌街 & 天神地下街血拼", address: "福岡県福岡市中央区大名1-12", mapcode: "", note: "集中逛 Supreme、Stussy、Human Made、ARC'TERYX 福岡店與 PARCO。", mapQuery: "Daimyo Fukuoka", qrs: [], done: false },
-          { id: "d3s3", time: "16:30", tag: "景點", reserved: false, title: "赤坂・大濠公園黃昏散步", address: "福岡県福岡市中央区大濠公園1-2", mapcode: "13 317 215*55", note: "傍晚到福岡城跡與大濠公園湖畔散步喝咖啡。", mapQuery: "Ohori Park", qrs: [], done: false },
-          { id: "d3s4", time: "19:30", tag: "晚餐", reserved: false, title: "天神 / 中洲屋台體驗或燒肉晚餐", address: "福岡県福岡市中央区天神1-4", mapcode: "", note: "體驗天神或中洲川端屋台關東煮、明太子玉子燒。", mapQuery: "Tenjin Yatai Fukuoka", qrs: [], done: false }
-        ]},
-        { dateLabel: "12月28日 (週一)", city: "糸島自駕・LaLaport", country: "jp", spots: [
-          { id: "d4s1", time: "09:00", tag: "交通", reserved: true, title: "NISSAN Rent a Car 博多站南店取車", address: "福岡県福岡市博多区博多駅南1-2-12", mapcode: "13 319 248*22", note: "租借 Honda N-Box 自駕前往糸島（車程約 45 分鐘），取車時確認導航 Mapcode。", mapQuery: "Nissan Rent a Car Hakata Station South", qrs: [], done: false },
-          { id: "d4s2", time: "10:30", tag: "景點", reserved: false, title: "櫻井二見浦 夫婦岩 & 白色鳥居", address: "福岡県糸島市志摩桜井3777", mapcode: "224 726 392*44", note: "糸島最經典海岸地標，沿海公路景色極美。", mapQuery: "Sakurai Futamigaura", qrs: [], done: false },
-          { id: "d4s3", time: "12:30", tag: "午餐", reserved: false, title: "Palm Beach The Gardens 海景午餐", address: "福岡県福岡市西区西浦285-B", mapcode: "224 695 662*55", note: "在海景餐廳享用午餐，順道拍天使之翼彩繪牆。", mapQuery: "Palm Beach The Gardens Itoshima", qrs: [], done: false },
-          { id: "d4s4", time: "15:30", tag: "商店", reserved: false, title: "三井購物園區 LaLaport 福岡（看 1:1 鋼彈）", address: "福岡県福岡市博多区那珂6-23-1", mapcode: "13 230 256*77", note: "必拍實物大 RX-93ff ν鋼彈立像，逛 Gundam Park 與各大日系品牌。", mapQuery: "LaLaport Fukuoka", qrs: [], done: false },
-          { id: "d4s5", time: "19:30", tag: "晚餐", reserved: true, title: "鳥雞研究團 Omakase 燒鳥套餐", address: "福岡県福岡市博多区", mapcode: "", note: "已預約晚間 Omakase 套餐！記得先將租車歸還至博多站南店再前往用餐。", mapQuery: "Toritori Kenkyudan Fukuoka", qrs: [], done: false }
-        ]},
-        { dateLabel: "12月29日 (週二)", city: "福岡 ➔ 釜山・西面", country: "kr", spots: [
-          { id: "d5s1", time: "10:30", tag: "航班", reserved: true, title: "福岡機場 (FUK) 飛往 釜山金海機場 (PUS)", address: "부산광역시 강서구 공항진입로 108", mapcode: "", note: "抵達金海機場後購買/儲值 T-money 卡，搭輕軌至沙上站轉地鐵 2 號線往西面。", mapQuery: "Gimhae International Airport", qrs: [], done: false },
-          { id: "d5s2", time: "15:00", tag: "酒店", reserved: true, title: "阿瓦尼中央酒店 (Avani Central Busan) 入住", address: "부산광역시 남구 전포대로 133", mapcode: "", note: "國際金融中心·釜山銀行站 3 號出口旁，步行可達田浦咖啡街與西面商圈。", mapQuery: "Avani Central Busan", qrs: [], done: false },
-          { id: "d5s3", time: "17:00", tag: "商店", reserved: false, title: "西面地下街 & 樂天百貨釜山本店", address: "부산광역시 부산진구 가야대로 772", mapcode: "", note: "換韓元（西面市場旁換錢所）、逛 Olive Young 旗艦店與潮牌店。", mapQuery: "Seomyeon Lotte Department Store Busan", qrs: [], done: false },
-          { id: "d5s4", time: "20:00", tag: "晚餐", reserved: false, title: "西面豬肉湯飯街 或 味贊王鹽烤肉", address: "부산광역시 부산진구 중앙대로691번가길 32", mapcode: "", note: "必吃味贊王鹽烤肉厚切五花肉，或松亭三代豬肉湯飯。", mapQuery: "Matchandeul Wang Sogeumgui Seomyeon", qrs: [], done: false }
-        ]},
-        { dateLabel: "12月30日 (週三)", city: "海雲台膠囊列車・廣安里", country: "kr", spots: [
-          { id: "d6s1", time: "10:30", tag: "景點", reserved: true, title: "海雲台藍線公園 海岸膠囊列車（尾浦 ➔ 青沙浦）", address: "부산광역시 해운대구 달맞이길62번길 13", mapcode: "", note: "從尾浦站搭乘膠囊小火車前往青沙浦，下車拍釜山小鎌倉平交道海景。", mapQuery: "Haeundae Blueline Park Mipo Station", qrs: [], done: false },
-          { id: "d6s2", time: "13:00", tag: "午餐", reserved: false, title: "青沙浦烤貝殼海鮮餐 或 海雲台市場小吃", address: "부산광역시 해운대구 청사포로 128", mapcode: "", note: "在青沙浦海邊享用炭烤扇貝與海鮮拉麵，下午逛海雲台傳統市場。", mapQuery: "Cheongsapo Busan", qrs: [], done: false },
-          { id: "d6s3", time: "16:30", tag: "商店", reserved: false, title: "新世界百貨 Centum City（世界最大百貨）", address: "부산광역시 해운대구 센텀남대로 35", mapcode: "", note: "匯集韓國設計師品牌（emis、Matin Kim、Mardi Mercredi）與免稅店。", mapQuery: "Shinsegae Centum City", qrs: [], done: false },
-          { id: "d6s4", time: "19:30", tag: "晚餐", reserved: false, title: "廣安里海水浴場夜景 & 海景餐廳", address: "부산광역시 수영구 광안해변로 219", mapcode: "", note: "欣賞廣安大橋跨年燈飾夜景。", mapQuery: "Gwangalli Beach Busan", qrs: [], done: false }
-        ]},
-        { dateLabel: "12月31日 (週四 除夕)", city: "田浦咖啡街・跨年倒數", country: "kr", spots: [
-          { id: "d7s1", time: "11:30", tag: "早餐", reserved: false, title: "田浦咖啡街 (Jeonpo Cafe Street) 探店", address: "부산광역시 부산진구 전포대로209번길", mapcode: "", note: "酒店步行即達！眾多工業風烘焙咖啡廳、可頌專賣店與選物小店。", mapQuery: "Jeonpo Cafe Street Busan", qrs: [], done: false },
-          { id: "d7s2", time: "15:00", tag: "商店", reserved: false, title: "田浦工具街文創小店 & 大賢地下街補貨", address: "부산광역시 부산진구 서전로37번길", mapcode: "", note: "挑選韓國小眾香氛、設計師服飾與拍貼機紀念。", mapQuery: "Jeonpo-dong Busan", qrs: [], done: false },
-          { id: "d7s3", time: "20:00", tag: "晚餐", reserved: false, title: "除夕跨年大餐 & 廣安里/龍頭山跨年倒數", address: "부산광역시 수영구 광안해변로", mapcode: "", note: "夜間海邊氣溫低，務必穿羽絨與暖暖包。", mapQuery: "Gwangalli Beach Busan", qrs: [], done: false }
-        ]},
-        { dateLabel: "1月1日 (週五 元旦)", city: "南浦洞・影島・松島纜車", country: "kr", spots: [
-          { id: "d8s1", time: "10:30", tag: "景點", reserved: false, title: "松島海上纜車 (Songdo Marine Cable Car)", address: "부산광역시 서구 송도해변로 171", mapcode: "", note: "搭乘水晶車廂橫越海面前往岩南公園。", mapQuery: "Songdo Marine Cable Car Busan", qrs: [], done: false },
-          { id: "d8s2", time: "13:30", tag: "景點", reserved: false, title: "影島 白淺灘文化村 (Huinnyeoul Culture Village)", address: "부산광역시 영도구 흰여울길", mapcode: "", note: "釜山聖托里尼懸崖海景步道，必拍海岸隧道與海景咖啡廳。", mapQuery: "Huinnyeoul Culture Village", qrs: [], done: false },
-          { id: "d8s3", time: "16:30", tag: "商店", reserved: false, title: "南浦洞光復路時尚街 & BIFF 廣場", address: "부산광역시 중구 광복로", mapcode: "", note: "必吃 BIFF 廣場元祖黑糖堅果餅。", mapQuery: "BIFF Square Busan", qrs: [], done: false },
-          { id: "d8s4", time: "19:30", tag: "晚餐", reserved: false, title: "札嘎其海鮮市場 或 富平罐頭夜市晚餐", address: "부산광역시 중구 자갈치해안로 52", mapcode: "", note: "品嚐現撈海鮮或富平罐頭夜市韓式小吃。", mapQuery: "Jagalchi Market Busan", qrs: [], done: false }
-        ]},
-        { dateLabel: "1月2日 (週六)", city: "釜山 ➔ 香港", country: "kr", spots: [
-          { id: "d9s1", time: "10:30", tag: "商店", reserved: false, title: "西面最後衝刺採買（Emart / Olive Young / 伴手禮）", address: "부산광역시 부산진구 전포대로 133", mapcode: "", note: "將需退稅商品集中放置於同一行李箱方便海關查驗。", mapQuery: "Avani Central Busan", qrs: [], done: false },
-          { id: "d9s2", time: "13:00", tag: "交通", reserved: false, title: "酒店退房 ➔ 搭乘 Uber 或輕軌前往金海國際機場 (PUS)", address: "부산광역시 강서구 공항진입로 108", mapcode: "", note: "搭 Uber 至金海機場約 25–30 分鐘；先於海關櫃檯掃描退稅單再托運，平安返港！", mapQuery: "Gimhae International Airport", qrs: [], done: false }
+          { id: "d1s1", time: "12:30", tag: "航班", reserved: true, title: "抵達福岡機場 (FUK) ➔ 博多站", address: "福岡県福岡市博多区下臼井778-1", mapcode: "13 263 456*82", note: "搭免費接駁巴士至國內線航廈，轉乘地鐵空港線直達博多站。", mapQuery: "Fukuoka Airport", qrs: [], done: false },
+          { id: "d1s2", time: "14:00", tag: "酒店", reserved: true, title: "靜鐵 Prezio 飯店 博多站前 寄放行李", address: "福岡県福岡市博多区博多駅前4-17-6", mapcode: "13 319 426*41", note: "15:00 後辦理入住，先寄放行李。", mapQuery: "Shizutetsu Hotel Prezio Hakata Ekimae", qrs: [], done: false }
         ]}
       ],
-      prepItems: [
-        { id: "p1", cat: "行程門票", title: "海雲台藍線公園 膠囊列車車票（尾浦 ➔ 青沙浦）", amount: 35000, currency: "KRW", payMethod: "信用卡", payer: "me", isTaxFree: false, taxAmount: 0, isProxy: false, proxyOwner: "", proxyStatus: "unpaid", buyDate: "12月30日 (週三)", linkUrl: "https://www.bluelinepark.com/", note: "2人座車廂 KRW 35,000，已提前線上預約。", done: true },
-        { id: "p2", cat: "交通自駕", title: "NISSAN Rent a Car 糸島租車（Honda N-Box）", amount: 9500, currency: "JPY", payMethod: "信用卡", payer: "me", isTaxFree: false, taxAmount: 0, isProxy: false, proxyOwner: "", proxyStatus: "unpaid", buyDate: "12月28日 (週一)", linkUrl: "", note: "博多站南店取還車（含免責補償險預估）。", done: false },
-        { id: "p3", cat: "服飾鞋履", title: "日本潮牌 / 戶外服飾採購（BEAMS / mont-bell）", amount: 33000, currency: "JPY", payMethod: "信用卡", payer: "me", isTaxFree: true, taxAmount: 3000, isProxy: false, proxyOwner: "", proxyStatus: "unpaid", buyDate: "12月27日 (週日)", linkUrl: "", note: "含稅 ¥33,000，現場直接辦理 10% 免稅省 ¥3,000。", done: false },
-        { id: "p4", cat: "藥妝護膚", title: "釜山 Olive Young 護膚品與面膜補貨", amount: 120000, currency: "KRW", payMethod: "信用卡", payer: "partner", isTaxFree: true, taxAmount: 8000, isProxy: false, proxyOwner: "", proxyStatus: "unpaid", buyDate: "12月29日 (週二)", linkUrl: "", note: "單筆滿 15,000 韓元出示護照享現場即時退稅。", done: false },
-        { id: "p5", cat: "手信零食", title: "福岡明太子仙貝 (Menbei) & 博多通饅頭", amount: 6500, currency: "JPY", payMethod: "現金", payer: "me", isTaxFree: true, taxAmount: 500, isProxy: false, proxyOwner: "", proxyStatus: "unpaid", buyDate: "12月25日 (週五)", linkUrl: "", note: "博多站銘品藏購入，消耗品免稅封袋在日本境內不可拆封。", done: false }
-      ]
+      prepItems: []
     };
 
-    let appState = { activeTripId: "trip_fuk_pus_2026", trips: [JSON.parse(JSON.stringify(INITIAL_FUKUOKA_BUSAN_TRIP))] };
+    let appState = { activeTripId: "trip_fuk_pus_2026", trips: [JSON.parse(JSON.stringify(INITIAL_FUKUOKA_BUSAN_TRIP))], images: {} };
+
+    function resolveImageData(q) {
+      if (!q) return "";
+      if (q.dataUrl) return q.dataUrl;
+      if (q.imageId && appState.images && appState.images[q.imageId]) return appState.images[q.imageId];
+      if (q.imgId && appState.images && appState.images[q.imgId]) return appState.images[q.imgId];
+      return "";
+    }
+
+    function normalizeIncomingState(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const src = (raw.appState && Array.isArray(raw.appState.trips)) ? raw.appState : raw;
+      if (!Array.isArray(src.trips) || src.trips.length === 0) return null;
+      const imgPool = src.images || {};
+      src.images = imgPool;
+      src.trips.forEach(t => {
+        if (!Array.isArray(t.days)) t.days = [];
+        if (!Array.isArray(t.prepItems)) t.prepItems = [];
+        if (!Array.isArray(t.manualTickets)) t.manualTickets = [];
+        if (!Array.isArray(t.quickInfo)) t.quickInfo = JSON.parse(JSON.stringify(INITIAL_QUICK_INFO));
+        t.days.forEach(d => {
+          if (!Array.isArray(d.spots)) d.spots = [];
+          d.spots.forEach(s => {
+            if (!Array.isArray(s.qrs)) s.qrs = [];
+            s.qrs.forEach(q => {
+              if (!q.dataUrl && (q.imageId || q.imgId)) {
+                q.dataUrl = imgPool[q.imageId || q.imgId] || "";
+              }
+            });
+          });
+        });
+        t.manualTickets.forEach(mt => {
+          if (!mt.dataUrl && (mt.imageId || mt.imgId)) {
+            mt.dataUrl = imgPool[mt.imageId || mt.imgId] || "";
+          }
+        });
+      });
+      return src;
+    }
 
     function getActiveTrip() {
       let t = appState.trips.find(x => x.id === appState.activeTripId);
@@ -826,17 +795,17 @@
         const res = await fetch(FIREBASE_DB_URL);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        const incoming = (data && data.appState) ? data.appState : data;
-        if (incoming && Array.isArray(incoming.trips) && incoming.trips.length > 0) {
+        const normalized = normalizeIncomingState(data);
+        if (normalized) {
           isSyncingFromCloud = true;
-          appState = incoming;
-          localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
+          appState = normalized;
+          try { localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
           renderAll();
           isSyncingFromCloud = false;
           setSyncBadge("ok", "☁️ 雙人已同步");
           if (manual) showToast("✅ 已從雲端載入最新行程");
         } else if (manual) {
-          await pushStateToFirebase(true);
+          showToast("⚠️ 雲端目前沒有可讀取的行程資料");
         }
       } catch (err) {
         setSyncBadge("error", "⚠️ 雲端連線異常");
@@ -847,7 +816,10 @@
     function loadInitialState() {
       try {
         const raw = localStorage.getItem(APP_STORAGE_KEY);
-        if (raw) { const p = JSON.parse(raw); if (p && Array.isArray(p.trips) && p.trips.length > 0) appState = p; }
+        if (raw) {
+          const normalized = normalizeIncomingState(JSON.parse(raw));
+          if (normalized) appState = normalized;
+        }
       } catch (e) {}
     }
 
@@ -987,7 +959,7 @@
       let cardsHtml = (qrsList || []).map((q, idx) => `
         <div class="qr-edit-card">
           <div class="qr-edit-card-top">
-            <img src="${q.dataUrl}" alt="附圖" />
+            <img src="${resolveImageData(q)}" alt="附圖" />
             <div class="qr-edit-card-info"><div style="font-weight:800;">${escapeHtml(q.label || `附圖 ${idx + 1}`)}</div><div style="color:var(--text-sub); font-size:11px;">已自動同步至「門票錢包」</div></div>
           </div>
           <div class="qr-edit-card-actions">
@@ -1107,7 +1079,7 @@
         }
 
         const isNextUp = spot.id === nextUpSpotId, qrs = spot.qrs || [];
-        const imgsHtml = qrs.length > 0 ? `<div class="multi-img-grid ${qrs.length === 1 ? "single-large" : ""}">${qrs.map((q, qIdx) => `<img src="${q.dataUrl}" alt="${escapeHtml(q.label)}" onclick="openScannerLightbox('${escapeHtml(q.label)}', '${spot.id}', ${qIdx})" />`).join("")}</div>` : "";
+        const imgsHtml = qrs.length > 0 ? `<div class="multi-img-grid ${qrs.length === 1 ? "single-large" : ""}">${qrs.map((q, qIdx) => `<img src="${resolveImageData(q)}" alt="${escapeHtml(q.label)}" onclick="openScannerLightbox('${escapeHtml(q.label)}', '${spot.id}', ${qIdx})" />`).join("")}</div>` : "";
         const moveDayOptions = trip.days.map((d, dIdx) => `<option value="${dIdx}" ${dIdx === dayIdx ? "selected" : ""}>移至 D${dIdx + 1}</option>`).join("");
 
         return `
@@ -1369,8 +1341,8 @@
 
     function collectAllTickets() {
       const trip = getActiveTrip(), all = [];
-      trip.days.forEach((d, dIdx) => d.spots.forEach(s => (s.qrs || []).forEach((q, qIdx) => all.push({ sourceType: "spot", dayIdx: dIdx, spotId: s.id, qrIdx: qIdx, sourceLabel: `DAY ${dIdx + 1}・${s.title}`, label: q.label || `憑證 ${qIdx + 1}`, dataUrl: q.dataUrl, used: !!q.used }))));
-      (trip.manualTickets || []).forEach((t, tIdx) => all.push({ sourceType: "manual", manualIdx: tIdx, sourceLabel: "手動上傳憑證", label: t.label || `門票 ${tIdx + 1}`, dataUrl: t.dataUrl, used: !!t.used }));
+      trip.days.forEach((d, dIdx) => d.spots.forEach(s => (s.qrs || []).forEach((q, qIdx) => all.push({ sourceType: "spot", dayIdx: dIdx, spotId: s.id, qrIdx: qIdx, sourceLabel: `DAY ${dIdx + 1}・${s.title}`, label: q.label || `憑證 ${qIdx + 1}`, dataUrl: resolveImageData(q), used: !!q.used }))));
+      (trip.manualTickets || []).forEach((t, tIdx) => all.push({ sourceType: "manual", manualIdx: tIdx, sourceLabel: "手動上傳憑證", label: t.label || `門票 ${tIdx + 1}`, dataUrl: resolveImageData(t), used: !!t.used }));
       return all;
     }
     function renderTicketWallet() {
@@ -1388,13 +1360,13 @@
     }
     window.openDirectLightbox = (idx) => { const t = (window._currentWalletList || [])[idx]; if (!t) return; document.getElementById("scannerTitle").textContent = t.label; document.getElementById("scannerNote").textContent = t.sourceLabel; document.getElementById("scannerImg").src = t.dataUrl; document.getElementById("scannerLightbox").classList.add("open"); };
     window.openScannerLightbox = (label, spotId, qrIdx) => {
-      for (const d of getActiveTrip().days) { const s = d.spots.find(x => x.id === spotId); if (s && s.qrs && s.qrs[qrIdx]) { document.getElementById("scannerTitle").textContent = s.qrs[qrIdx].label || label; document.getElementById("scannerNote").textContent = s.title; document.getElementById("scannerImg").src = s.qrs[qrIdx].dataUrl; document.getElementById("scannerLightbox").classList.add("open"); return; } }
+      for (const d of getActiveTrip().days) { const s = d.spots.find(x => x.id === spotId); if (s && s.qrs && s.qrs[qrIdx]) { document.getElementById("scannerTitle").textContent = s.qrs[qrIdx].label || label; document.getElementById("scannerNote").textContent = s.title; document.getElementById("scannerImg").src = resolveImageData(s.qrs[qrIdx]); document.getElementById("scannerLightbox").classList.add("open"); return; } }
     };
     document.getElementById("closeScannerBtn").onclick = () => document.getElementById("scannerLightbox").classList.remove("open");
     window.openSpotQrModal = (dayIdx, spotId) => {
       const spot = getActiveTrip().days[dayIdx].spots.find(s => s.id === spotId); if (!spot) return;
       document.getElementById("qrModalTitle").textContent = `🎟️ ${spot.title}`;
-      document.getElementById("qrModalBody").innerHTML = (spot.qrs || []).map((q, idx) => `<div class="qr-display-item"><div class="qr-display-label">${escapeHtml(q.label || `憑證 ${idx + 1}`)}</div><img src="${q.dataUrl}" alt="QR" onclick="openScannerLightbox('${escapeHtml(q.label)}', '${spot.id}', ${idx})" style="cursor:zoom-in;" /></div>`).join("");
+      document.getElementById("qrModalBody").innerHTML = (spot.qrs || []).map((q, idx) => `<div class="qr-display-item"><div class="qr-display-label">${escapeHtml(q.label || `憑證 ${idx + 1}`)}</div><img src="${resolveImageData(q)}" alt="QR" onclick="openScannerLightbox('${escapeHtml(q.label)}', '${spot.id}', ${idx})" style="cursor:zoom-in;" /></div>`).join("");
       document.getElementById("qrModal").classList.add("open");
     };
     document.getElementById("closeQrModalBtn").onclick = () => document.getElementById("qrModal").classList.remove("open");
@@ -1485,7 +1457,7 @@
     document.getElementById("forcePushCloudBtn").onclick = () => pushStateToFirebase(true);
     document.getElementById("openFirebaseRuleBtn").onclick = () => document.getElementById("firebaseRuleModal").classList.add("open");
     document.getElementById("closeFirebaseRuleBtn").onclick = () => document.getElementById("firebaseRuleModal").classList.remove("open");
-    document.getElementById("copyFirebaseRuleBtn").onclick = () => copyText(`{\n  "rules": {\n    "trips_shared_workspace_v2": {\n      ".read": true,\n      ".write": true\n    }\n  }\n}`, "✅ 已複製 Firebase 安全規則");
+    document.getElementById("copyFirebaseRuleBtn").onclick = () => copyText(`{\n  "rules": {\n    ".read": true,\n    ".write": true\n  }\n}`, "✅ 已複製 Firebase 安全規則");
     document.getElementById("openNewTripModalBtn").onclick = () => document.getElementById("newTripModal").classList.add("open");
     document.getElementById("closeNewTripModalBtn").onclick = () => document.getElementById("newTripModal").classList.remove("open");
     document.getElementById("confirmNewTripBtn").onclick = () => {
@@ -1506,10 +1478,10 @@
     document.getElementById("importBackupBtn").onclick = () => document.getElementById("importBackupFile").click();
     document.getElementById("importBackupFile").onchange = (e) => {
       const f = e.target.files[0]; if (!f) return; const r = new FileReader();
-      r.onload = (ev) => { try { const p = JSON.parse(ev.target.result); if (p && Array.isArray(p.trips)) { appState = p; activeDayIndex = 0; saveAppData(); renderAll(); showToast("✅ 已成功匯入備份檔"); } else showToast("⚠️ 備份檔案格式不符"); } catch (err) { showToast("⚠️ 無法解析 JSON 檔案"); } };
+      r.onload = (ev) => { try { const normalized = normalizeIncomingState(JSON.parse(ev.target.result)); if (normalized) { appState = normalized; activeDayIndex = 0; saveAppData(); renderAll(); showToast("✅ 已成功匯入備份檔"); } else showToast("⚠️ 備份檔案格式不符"); } catch (err) { showToast("⚠️ 無法解析 JSON 檔案"); } };
       r.readAsText(f);
     };
-    document.getElementById("resetDataBtn").onclick = () => { if (!confirm("確定要將「福岡・釜山 9日冬季之旅」重設為預設範本嗎？")) return; saveUndoSnapshot(); appState = { activeTripId: "trip_fuk_pus_2026", trips: [JSON.parse(JSON.stringify(INITIAL_FUKUOKA_BUSAN_TRIP))] }; activeDayIndex = 0; saveAppData(); renderAll(); showToast("↺ 已重設為初始完整行程", true); };
+    document.getElementById("resetDataBtn").onclick = () => { if (!confirm("確定要將行程重設為預設範本嗎？（此操作會同步覆蓋雲端）")) return; saveUndoSnapshot(); appState = { activeTripId: "trip_fuk_pus_2026", trips: [JSON.parse(JSON.stringify(INITIAL_FUKUOKA_BUSAN_TRIP))], images: {} }; activeDayIndex = 0; saveAppData(); renderAll(); showToast("↺ 已重設為初始完整行程", true); };
 
     const themeToggle = document.getElementById("themeToggle");
     function applyTheme(dark) { document.body.classList.toggle("dark-mode", dark); themeToggle.textContent = dark ? "☀️ 淺色模式" : "🌙 深色模式"; localStorage.setItem(THEME_STORAGE_KEY, dark ? "dark" : "light"); }
