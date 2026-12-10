@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://*.firebaseio.com https://*.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VP62hWP+kPNNKWjR71QwLQQr+Ex289M/nfbl5qtdS8E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F9F8F6" />
@@ -25,7 +25,7 @@
       --tag-flight-bg: #EBF4FF; --tag-flight-fg: #2B6CB0;
       --tag-hotel-bg: #F3E8FF;  --tag-hotel-fg: #6B46C1;
       --tag-spot-bg: #E6FFFA;   --tag-spot-fg: #2C7A7B;
-      --tag-food-bg: #FFFBEB;   --tag-food-fg: #B7791F;
+      --tag-food-bg: #FFF7D6;   --tag-food-fg: #7A4D00;
       --tag-shop-bg: #FFF5F7;   --tag-shop-fg: #B83280;
       --tag-trans-bg: #EDF2F7;  --tag-trans-fg: #4A5568;
     }
@@ -59,14 +59,14 @@
     html {
       width: 100%;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-text-size-adjust: 100%;
     }
 
     body {
       width: 100%;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans TC", "PingFang TC", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
@@ -97,6 +97,10 @@
     body.dark-mode .compact-topbar {
       background: rgba(24, 24, 23, 0.94);
     }
+    body.dark-mode .sync-badge.syncing { color:#F6E05E; }
+    body.dark-mode .sync-badge.error { color:#FC8181; }
+    body.dark-mode .external-map-link.naver, body.dark-mode .naver-ext-btn { color:#8FE3B2; border-color:rgba(143,227,178,.55); background:rgba(0,122,56,.2); }
+    body.dark-mode .mini-btn.del:hover { color:#FC8181; border-color:#FC8181; }
 
     .topbar-inner {
       max-width: 1200px;
@@ -161,8 +165,8 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    .sync-badge.syncing { color: #B7791F; }
-    .sync-badge.error { color: #E53E3E; }
+    .sync-badge.syncing { color: #7A4D00; }
+    .sync-badge.error { color: #B42318; }
 
     .settings-trigger-btn {
       font-size: 12px;
@@ -361,7 +365,7 @@
       right: 0;
       bottom: 6px;
       width: 30px;
-      background: linear-gradient(to right, rgba(249, 248, 246, 0), var(--bg-page));
+      background: linear-gradient(to right, color-mix(in srgb, var(--bg-page) 0%, transparent), var(--bg-page));
       pointer-events: none;
       transition: opacity 0.2s;
     }
@@ -398,7 +402,7 @@
       border-color: var(--accent);
       color: #FFFFFF;
       opacity: 1;
-      box-shadow: 0 4px 12px rgba(224, 122, 95, 0.28);
+      box-shadow: 0 4px 12px rgba(184, 77, 50, 0.28);
     }
 
     .day-pill-top {
@@ -541,7 +545,7 @@
 
     .linked-shop-banner {
       background: var(--accent-soft);
-      border: 1px solid rgba(224, 122, 95, 0.35);
+      border: 1px solid rgba(184, 77, 50, 0.45);
       border-radius: 9px;
       padding: 8px 11px;
       margin-bottom: 10px;
@@ -680,7 +684,7 @@
     }
     .naver-ext-btn {
       font-size: 12px;
-      color: #03C75A;
+      color: #007A38;
       background: rgba(3, 199, 90, 0.12);
       border: 1px solid rgba(3, 199, 90, 0.35);
       padding: 4px 9px;
@@ -699,7 +703,7 @@
       width: 15px;
       height: 15px;
       border-radius: 3px;
-      background: #03C75A;
+      background: #007A38;
       color: #FFFFFF;
       font-size: 10px;
       font-weight: 900;
@@ -748,7 +752,7 @@
       font-weight: 600;
     }
     .mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .mini-btn.del:hover { color: #E53E3E; border-color: #E53E3E; }
+    .mini-btn.del:hover { color: #B42318; border-color: #B42318; }
 
     .move-day-select {
       font-size: 11px;
@@ -806,7 +810,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .external-map-link.naver { background: rgba(3, 199, 90, 0.12); color: #029E47; border-color: rgba(3, 199, 90, 0.4); }
+    .external-map-link.naver { background: rgba(0, 122, 56, 0.12); color: #006B31; border-color: rgba(0, 122, 56, 0.5); }
     .external-map-link.uber { background: #1A1A1A; color: #FFFFFF; border-color: #1A1A1A; }
 
     /* ================= 購物清單與退稅計算 ================= */
@@ -1509,6 +1513,8 @@
       white-space: nowrap;
     }
 
+    .sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
       .compact-topbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -1522,7 +1528,7 @@
 </head>
 <body>
 
-  <div class="toast-banner" id="toastBanner">
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" aria-atomic="true">
     <span id="toastText">已複製到剪貼簿</span>
     <button type="button" class="toast-undo-btn" id="toastUndoBtn" style="display:none;">↩ 復原</button>
   </div>
@@ -1594,15 +1600,14 @@
             <span class="map-engine-badge" id="mapEngineBadge">Google Maps 預覽</span>
           </div>
           <div class="map-info-bar">
-            <div class="map-loc-name" id="mapLocTitle">靜鐵 Prezio 飯店 博多站前</div>
+            <div class="map-loc-name" id="mapLocTitle">目前行程地點</div>
             <div style="color: var(--text-sub); font-size: 11.5px;" id="mapLocSub">點擊行程「📍 地圖」即時查看位置</div>
           </div>
           <div class="map-frame-wrap">
-            <iframe id="liveMapFrame" loading="lazy" title="行程地點 Google Maps 預覽" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
+            <iframe id="liveMapFrame" loading="eager" title="行程地點 Google Maps 預覽" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
           </div>
-          <button type="button" class="icon-btn" id="loadMapPreviewBtn" style="width:100%; margin-bottom:8px;">🗺️ 載入地圖預覽</button>
           <div class="map-external-links">
-            <a class="external-map-link" id="externalGoogleMapLink" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%9C%E9%90%B5Prezio%E9%A3%AF%E5%BA%97%E5%8D%9A%E5%A4%9A%E7%AB%99%E5%89%8D" target="_blank" rel="noopener">
+            <a class="external-map-link" id="externalGoogleMapLink" href="https://www.google.com/maps" target="_blank" rel="noopener">
               ↗ 在 Google Maps App 開啟導航
             </a>
             <a class="external-map-link naver" id="externalNaverMapLink" style="display:none;" href="https://map.naver.com/" target="_blank" rel="noopener">
@@ -1666,7 +1671,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <div>
             <h2 style="font-size:17px; font-weight:800;">🎟️ 電子門票與憑證 QR Code</h2>
-            <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">點擊 QR Code 開啟純白最大對比視窗（自動保持螢幕常亮）</p>
+            <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">點擊 QR Code 開啟純白最大對比視窗（支援時會保持螢幕常亮）</p>
           </div>
           <button type="button" class="add-btn" id="openAddTicketModalBtn">+新增門票</button>
         </div>
@@ -1689,8 +1694,8 @@
     <section class="tab-view" id="view-weather">
       <div class="weather-page-grid">
         <div class="weather-city-selector" id="weatherCityButtons">
-          <button type="button" class="filter-chip active" data-region="fukuoka">🇯🇵 福岡 (JMA)</button>
-          <button type="button" class="filter-chip" data-region="busan">🇰🇷 釜山 (KMA)</button>
+          <button type="button" class="filter-chip active" data-region="fukuoka">🇯🇵 福岡（Open-Meteo / JMA）</button>
+          <button type="button" class="filter-chip" data-region="busan">🇰🇷 釜山（Open-Meteo / best match）</button>
         </div>
 
         <div class="weather-hero-card">
@@ -1785,18 +1790,18 @@
   </nav>
 
   <!-- 合併共用燈箱：支援一般圖片預覽與純白最大對比 QR 掃碼模式 -->
-  <div class="media-lightbox" id="mediaLightbox">
-    <div style="font-size:16px; font-weight:800; color:#E07A5F;" id="mediaLightboxCaption">預覽圖片</div>
+  <div class="media-lightbox" id="mediaLightbox" role="dialog" aria-modal="true" aria-labelledby="mediaLightboxCaption" tabindex="-1">
+    <div style="font-size:16px; font-weight:800; color:#9A3412;" id="mediaLightboxCaption">預覽圖片</div>
     <img id="mediaLightboxImg" src="" alt="放大預覽" />
-    <div id="mediaLightboxHint" style="font-size:12px; color:#666; display:none;">💡 已自動啟用螢幕常亮防休眠，點擊任意空白處關閉</div>
+    <div id="mediaLightboxHint" style="font-size:12px; color:#666; display:none;">💡 正在嘗試保持螢幕常亮；點擊任意空白處關閉</div>
     <button type="button" class="btn-confirm" id="closeMediaLightboxBtn" style="padding:10px 24px; font-size:14px;">✕ 關閉視窗</button>
   </div>
 
   <!-- 獨立新增門票彈窗 -->
-  <div class="modal-backdrop" id="addTicketModal">
+  <div class="modal-backdrop" id="addTicketModal" role="dialog" aria-modal="true" aria-labelledby="addTicketModalTitle" tabindex="-1">
     <div class="modal-card">
       <div class="modal-sticky-header">
-        <h3>🎟️ 新增門票 / 憑證 QR Code</h3>
+        <h3 id="addTicketModalTitle">🎟️ 新增門票 / 憑證 QR Code</h3>
         <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="addTicketModal">✕</button>
       </div>
       <div class="form-field-group">
@@ -1815,8 +1820,8 @@
   </div>
 
   <!-- 給司機看超大字卡彈窗 -->
-  <div class="modal-backdrop" id="driverFlashcardModal">
-    <div class="driver-flashcard">
+  <div class="modal-backdrop" id="driverFlashcardModal" role="dialog" aria-modal="true" aria-labelledby="driverFlashcardTitle" tabindex="-1">
+    <div class="driver-flashcard"><h3 id="driverFlashcardTitle" class="sr-only">司機目的地字卡</h3>
       <div class="driver-greeting" id="driverGreetingText"></div>
       <div class="driver-big-dest" id="driverBigDestText"></div>
       <div class="driver-sub-addr" id="driverSubAddrText"></div>
@@ -1828,10 +1833,10 @@
   </div>
 
   <!-- 設定匯率彈窗 -->
-  <div class="modal-backdrop" id="fxRateModal">
+  <div class="modal-backdrop" id="fxRateModal" role="dialog" aria-modal="true" aria-labelledby="fxRateModalTitle" tabindex="-1">
     <div class="modal-card">
       <div class="modal-sticky-header">
-        <h3>⚙️ 設定自訂匯率（對港幣 HKD）</h3>
+        <h3 id="fxRateModalTitle">⚙️ 設定自訂匯率（對港幣 HKD）</h3>
         <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="fxRateModal">✕</button>
       </div>
       <p style="font-size:12px; color:var(--text-sub); line-height:1.5;">
@@ -1855,10 +1860,10 @@
   </div>
 
   <!-- 新增旅程分頁彈窗 -->
-  <div class="modal-backdrop" id="newTripModal">
+  <div class="modal-backdrop" id="newTripModal" role="dialog" aria-modal="true" aria-labelledby="newTripModalTitle" tabindex="-1">
     <div class="modal-card">
       <div class="modal-sticky-header">
-        <h3>建立新的旅遊行程分頁</h3>
+        <h3 id="newTripModalTitle">建立新的旅遊行程分頁</h3>
         <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="newTripModal">✕</button>
       </div>
       <div class="form-field-group">
@@ -1869,12 +1874,12 @@
         <div class="form-field-group">
           <label class="form-sublabel" for="newTripRegionSelect">主要地區</label>
           <select class="edit-select" id="newTripRegionSelect">
-            <option value="fukuoka">日本・福岡 (JMA)</option>
-            <option value="tokyo">日本・東京 (JMA)</option>
-            <option value="osaka">日本・大阪 (JMA)</option>
-            <option value="busan">韓國・釜山 (KMA)</option>
-            <option value="seoul">韓國・首爾 (KMA)</option>
-            <option value="hongkong">香港 (HKO)</option>
+            <option value="fukuoka">日本・福岡（Open-Meteo / JMA）</option>
+            <option value="tokyo">日本・東京（Open-Meteo / JMA）</option>
+            <option value="osaka">日本・大阪（Open-Meteo / JMA）</option>
+            <option value="busan">韓國・釜山（Open-Meteo / best match）</option>
+            <option value="seoul">韓國・首爾（Open-Meteo / best match）</option>
+            <option value="hongkong">香港（Open-Meteo / best match）</option>
           </select>
         </div>
         <div class="form-field-group">
@@ -1890,10 +1895,10 @@
   </div>
 
   <!-- 常用資料彈窗 -->
-  <div class="modal-backdrop" id="quickInfoModal">
+  <div class="modal-backdrop" id="quickInfoModal" role="dialog" aria-modal="true" aria-labelledby="quickInfoModalTitle" tabindex="-1">
     <div class="modal-card">
       <div class="modal-sticky-header">
-        <h3>📋 過關・住宿・租車速查</h3>
+        <h3 id="quickInfoModalTitle">📋 過關・住宿・租車速查</h3>
         <div style="display:flex; gap:6px; flex-shrink:0;">
           <button type="button" class="mini-btn" id="toggleEditQuickInfoBtn">✎ 編輯</button>
           <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="quickInfoModal">✕</button>
@@ -1904,7 +1909,7 @@
   </div>
 
   <!-- QR 檢視彈窗 -->
-  <div class="modal-backdrop" id="qrViewerModal">
+  <div class="modal-backdrop" id="qrViewerModal" role="dialog" aria-modal="true" aria-labelledby="qrViewerTitle" tabindex="-1">
     <div class="modal-card">
       <div class="modal-sticky-header">
         <h3 id="qrViewerTitle">📱 電子票券 QR Code</h3>
@@ -1915,10 +1920,10 @@
   </div>
 
   <!-- Firebase 規則彈窗 -->
-  <div class="modal-backdrop" id="firebaseRuleModal">
+  <div class="modal-backdrop" id="firebaseRuleModal" role="dialog" aria-modal="true" aria-labelledby="firebaseRuleModalTitle" tabindex="-1">
     <div class="modal-card">
       <div class="modal-sticky-header">
-        <h3>🔐 延長 Firebase 雲端資料庫有效期限</h3>
+        <h3 id="firebaseRuleModalTitle">🔐 延長 Firebase 雲端資料庫有效期限</h3>
         <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="firebaseRuleModal">✕</button>
       </div>
       <p style="font-size:12.5px; color:var(--text-sub); line-height:1.55;">
@@ -1947,6 +1952,11 @@
   </div>
 
   <script>
+    if (window.top !== window.self) {
+      document.documentElement.innerHTML = '<head><meta charset="UTF-8"><title>無法嵌入</title></head><body style="font-family:sans-serif;padding:24px"><h1>為保障行程資料，本頁不可在其他網站的框架內開啟。</h1></body>';
+      throw new Error('Framed rendering blocked');
+    }
+
     const FIREBASE_BASE_URL = 'https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app';
     const STORAGE_KEY_WORKSPACE = 'travel_workspace_trips_v14';
     const STORAGE_KEY_IMAGES_LEGACY = 'travel_img_vault_v15';
@@ -1954,6 +1964,14 @@
     const STORAGE_KEY_ACTIVE_TRIP = 'travel_active_trip_v1';
     const STORAGE_KEY_IMAGE_QUEUE = 'travel_image_upload_queue_v1';
     const STORAGE_KEY_ORPHAN_MARKS = 'travel_orphan_marks_v1';
+    const STORAGE_KEY_LAST_CLOUD_PULL = 'travel_last_cloud_pull_v1';
+    const STORAGE_KEY_CLOUD_IMAGE_MIGRATION = 'travel_cloud_image_migration_v1';
+    const TAB_SYNC_ID = (() => {
+      let id = sessionStorage.getItem('travel_sync_tab_id');
+      if (!id) { id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); sessionStorage.setItem('travel_sync_tab_id', id); }
+      return id;
+    })();
+    const SYNC_STORAGE_KEY = `${STORAGE_KEY_SYNC}:${TAB_SYNC_ID}`;
     const IDB_NAME = 'TravelAppVaultDB';
     const IDB_STORE = 'images';
     const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -2003,7 +2021,7 @@
           { id: 'p-1796817676812', category: '現金', currency: 'KRW', price: 170000, taxRefund: 0, taxCompany: '', payment: '現金', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-13', linkedDayId: '', url: '', title: '韓元現金', note: '韓元現金 17萬Won', done: false, imgs: [], qrs: [], _order: 0 },
           { id: 'p1', category: '電話卡', currency: 'HKD', price: 270, taxRefund: 0, taxCompany: '', payment: '現金', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-19', linkedDayId: '', url: '', title: '日本5天 + 韓國5天 5G電話卡', note: '日本5天 5G無限上網 $75 x2\n韓國5天 5G無限上網 $60 x2', done: false, imgs: [], qrs: [], _order: 1 },
           { id: 'p-1796817634148', category: '現金', currency: 'JPY', price: 100000, taxRefund: 0, taxCompany: '', payment: '現金', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-09', linkedDayId: '', url: '', title: '日元現金', note: '日元現金 10萬Yen', done: true, imgs: [], qrs: [], _order: 2 },
-          { id: 'p-1796817369737', category: '門票', currency: 'JPY', price: 0, taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-11-13', linkedDayId: 'day8', url: '', title: '松島海上纜車門票', note: '已預訂 1月1日 水晶車廂, 由松島灣站➔岩南公園', done: true, imgs: [], qrs: [], _order: 3 },
+          { id: 'p-1796817369737', category: '門票', currency: 'KRW', price: 0, taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-11-13', linkedDayId: 'day8', url: '', title: '松島海上纜車門票', note: '已預訂 1月1日 水晶車廂, 由松島灣站➔岩南公園', done: true, imgs: [], qrs: [], _order: 3 },
           { id: 'p3', category: '門票', currency: 'HKD', price: 288, taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-10', linkedDayId: 'day6', url: '', title: '天空膠囊列車門票', note: '已預訂 12/30 雙人車廂, 由尾浦站➔青沙浦站', done: true, imgs: [], qrs: [], _order: 4 },
           { id: 'p2', category: '保險', currency: 'HKD', price: 382.2, taxRefund: 0, taxCompany: '', payment: '現金', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-01', linkedDayId: '', url: '', title: 'Blue Cross 旅遊保險', note: 'Blue Cross 旅遊保險 12月25 - 1月2日', done: true, imgs: [], qrs: [], _order: 5 },
           { id: 'p4', category: '租車', currency: 'HKD', price: 350, taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: '2026-12-02', linkedDayId: 'day4', url: '', title: '租車 Honda N-Box', note: 'NISSAN Rent a Car 博多站南店取車，帶齊香港正式駕照、國際駕照 (IDP) 及護照。', done: true, imgs: [], qrs: [], _order: 6 }
@@ -2012,88 +2030,88 @@
           {
             id: 'day1', badge: 'DAY 1', isoDate: '2026-12-25', date: '12月25日 (五)', shortDate: '12/25 (五)', city: '香港 ➔ 福岡', region: 'fukuoka',
             items: [
-              { id: 'd1-1', startTime: '11:05am', endTime: '15:10pm', tag: '航班', reserved: true, title: '搭乘 UO668 航班（香港 HKG ➔ 福岡 FUK）', mapQuery: 'Fukuoka Airport', mapCode: '', note: '11:05am 由香港出發，15:10pm 抵達福岡機場國際線航廈。', done: false, img: '', qrs: [] },
-              { id: 'd1-2', startTime: '16:00pm', endTime: '16:45pm', tag: '酒店', reserved: true, title: '入住 靜鐵 Prezio 飯店 博多站前', mapQuery: '靜鐵Prezio飯店博多站前', mapCode: 'TEL: 092-474-7777', note: '連住 4 晚（12/25–12/28），放下行李稍作休息。', done: false, img: '', qrs: [] },
-              { id: 'd1-3', startTime: '17:30pm', endTime: '20:15pm', tag: '商店', reserved: false, title: '博多運河城 (Canal City Hakata) & 聖誕燈飾', mapQuery: 'Canal City Hakata', mapCode: '', note: '聖誕節當晚感受博多站前燈飾氣氛，逛運河城運動與潮流店舖。', done: false, img: '', qrs: [] },
-              { id: 'd1-4', startTime: '21:00pm', endTime: '22:30pm', tag: '晚餐', reserved: true, title: '博多水炊き 鳥田 藥院店', mapQuery: '博多水炊き とり田 薬院店', mapCode: '', note: '聖誕夜暖胃雞肉水炊鍋，品嚐濃郁雞白湯與柚子胡椒。', done: false, img: '', qrs: [] }
+              { id: 'd1-1', startTime: '11:05', endTime: '15:10', tag: '航班', reserved: true, title: '搭乘 UO668 航班（香港 HKG ➔ 福岡 FUK）', mapQuery: 'Fukuoka Airport', mapCode: '', note: '11:05am 由香港出發，15:10pm 抵達福岡機場國際線航廈。', done: false, img: '', qrs: [] },
+              { id: 'd1-2', startTime: '16:00', endTime: '16:45', tag: '酒店', reserved: true, title: '入住 靜鐵 Prezio 飯店 博多站前', mapQuery: '靜鐵Prezio飯店博多站前', mapCode: 'TEL: 092-474-7777', note: '連住 4 晚（12/25–12/28），放下行李稍作休息。', done: false, img: '', qrs: [] },
+              { id: 'd1-3', startTime: '17:30', endTime: '20:15', tag: '商店', reserved: false, title: '博多運河城 (Canal City Hakata) & 聖誕燈飾', mapQuery: 'Canal City Hakata', mapCode: '', note: '聖誕節當晚感受博多站前燈飾氣氛，逛運河城運動與潮流店舖。', done: false, img: '', qrs: [] },
+              { id: 'd1-4', startTime: '21:00', endTime: '22:30', tag: '晚餐', reserved: true, title: '博多水炊き 鳥田 藥院店', mapQuery: '博多水炊き とり田 薬院店', mapCode: '', note: '聖誕夜暖胃雞肉水炊鍋，品嚐濃郁雞白湯與柚子胡椒。', done: false, img: '', qrs: [] }
             ]
           },
           {
             id: 'day2', badge: 'DAY 2', isoDate: '2026-12-26', date: '12月26日 (六)', shortDate: '12/26 (六)', city: '門司港・小倉', region: 'fukuoka',
             items: [
-              { id: 'd2-1', startTime: '09:30am', endTime: '10:20am', tag: '交通', reserved: false, title: '博多站搭乘 JR 前往門司港站', mapQuery: 'JR Hakata Station', mapCode: '', note: '搭新幹線至小倉站轉乘 JR 鹿兒島本線至門司港站。', done: false, img: '', qrs: [] },
-              { id: 'd2-2', startTime: '10:30am', endTime: '12:15pm', tag: '景點', reserved: false, title: '門司港懷舊區 (Mojiko Retro) & 藍翼門司吊橋', mapQuery: '門司港懷舊區', mapCode: '', note: '漫步大正浪漫紅磚建築群、舊門司三井俱樂部與海港碼頭。', done: false, img: '', qrs: [] },
-              { id: 'd2-3', startTime: '12:30pm', endTime: '13:45pm', tag: '午餐', reserved: false, title: 'BEAR FRUITS 門司港名物燒咖哩', mapQuery: 'BEAR FRUITS Mojiko', mapCode: '', note: '門司港必吃起司焗烤燒咖哩，搭配特製辣油風味更佳。', done: false, img: '', qrs: [] },
-              { id: 'd2-4', startTime: '14:30pm', endTime: '17:30pm', tag: '景點', reserved: false, title: '小倉城 & 魚町銀天街', mapQuery: '小倉城', mapCode: '', note: '搭 JR 返回小倉站，參觀小倉城天守閣並於商店街散步逛街。', done: false, img: '', qrs: [] },
-              { id: 'd2-5', startTime: '18:30pm', endTime: '20:00pm', tag: '晚餐', reserved: false, title: '京壽司 (Kyo Sushi) 小倉店', mapQuery: '小倉 京壽司', mapCode: '', note: '品嚐北九州新鮮迴轉壽司後搭 JR 返回博多飯店休息。', done: false, img: '', qrs: [] }
+              { id: 'd2-1', startTime: '09:30', endTime: '10:20', tag: '交通', reserved: false, title: '博多站搭乘 JR 前往門司港站', mapQuery: 'JR Hakata Station', mapCode: '', note: '搭新幹線至小倉站轉乘 JR 鹿兒島本線至門司港站。', done: false, img: '', qrs: [] },
+              { id: 'd2-2', startTime: '10:30', endTime: '12:15', tag: '景點', reserved: false, title: '門司港懷舊區 (Mojiko Retro) & 藍翼門司吊橋', mapQuery: '門司港懷舊區', mapCode: '', note: '漫步大正浪漫紅磚建築群、舊門司三井俱樂部與海港碼頭。', done: false, img: '', qrs: [] },
+              { id: 'd2-3', startTime: '12:30', endTime: '13:45', tag: '午餐', reserved: false, title: 'BEAR FRUITS 門司港名物燒咖哩', mapQuery: 'BEAR FRUITS Mojiko', mapCode: '', note: '門司港必吃起司焗烤燒咖哩，搭配特製辣油風味更佳。', done: false, img: '', qrs: [] },
+              { id: 'd2-4', startTime: '14:30', endTime: '17:30', tag: '景點', reserved: false, title: '小倉城 & 魚町銀天街', mapQuery: '小倉城', mapCode: '', note: '搭 JR 返回小倉站，參觀小倉城天守閣並於商店街散步逛街。', done: false, img: '', qrs: [] },
+              { id: 'd2-5', startTime: '18:30', endTime: '20:00', tag: '晚餐', reserved: false, title: '京壽司 (Kyo Sushi) 小倉店', mapQuery: '小倉 京壽司', mapCode: '', note: '品嚐北九州新鮮迴轉壽司後搭 JR 返回博多飯店休息。', done: false, img: '', qrs: [] }
             ]
           },
           {
             id: 'day3', badge: 'DAY 3', isoDate: '2026-12-27', date: '12月27日 (日)', shortDate: '12/27 (日)', city: '藥院・天神・大名', region: 'fukuoka',
             items: [
-              { id: 'd3-1', startTime: '10:30am', endTime: '12:00pm', tag: '早餐', reserved: false, title: '藥院 (Yakuin) 精品咖啡廳早餐與選物散步', mapQuery: '福岡 藥院', mapCode: '', note: '喝杯手沖黑咖啡配吐司，探索藥院周邊生活雜貨與獨立小店。', done: false, img: '', qrs: [] },
-              { id: 'd3-2', startTime: '12:30pm', endTime: '13:45pm', tag: '午餐', reserved: false, title: '釜喜利烏龍麵 (Kamakiri Udon) 或 吉村烏龍麵', mapQuery: '釜喜利うどん 福岡', mapCode: '', note: '福岡特色軟彈烏龍麵配現炸牛蒡天婦羅。', done: false, img: '', qrs: [] },
-              { id: 'd3-3', startTime: '14:00pm', endTime: '17:00pm', tag: '商店', reserved: false, title: '天神 (Tenjin) & 大名 (Daimyo) 潮流球鞋購物區', mapQuery: '福岡 大名', mapCode: '', note: '主攻大名街頭品牌與球鞋名所（Billy\'s、atmos、ABC-MART Grand Stage）。', done: false, img: '', qrs: [] },
-              { id: 'd3-4', startTime: '17:00pm', endTime: '19:00pm', tag: '景點', reserved: false, title: '赤坂 (Akasaka) 街區散步', mapQuery: '福岡 赤坂', mapCode: '', note: '從大名步行延伸至赤坂一帶咖啡店與潮流選物店。', done: false, img: '', qrs: [] },
-              { id: 'd3-5', startTime: '19:30pm', endTime: '21:15pm', tag: '晚餐', reserved: true, title: '燒肉 Benjamin (Yakiniku Benjamin)', mapQuery: 'Yakiniku Benjamin Fukuoka', mapCode: '', note: '準時 19:30 入座享用高品質和牛燒肉晚餐。', done: false, img: '', qrs: [] }
+              { id: 'd3-1', startTime: '10:30', endTime: '12:00', tag: '早餐', reserved: false, title: '藥院 (Yakuin) 精品咖啡廳早餐與選物散步', mapQuery: '福岡 藥院', mapCode: '', note: '喝杯手沖黑咖啡配吐司，探索藥院周邊生活雜貨與獨立小店。', done: false, img: '', qrs: [] },
+              { id: 'd3-2', startTime: '12:30', endTime: '13:45', tag: '午餐', reserved: false, title: '釜喜利烏龍麵 (Kamakiri Udon) 或 吉村烏龍麵', mapQuery: '釜喜利うどん 福岡', mapCode: '', note: '福岡特色軟彈烏龍麵配現炸牛蒡天婦羅。', done: false, img: '', qrs: [] },
+              { id: 'd3-3', startTime: '14:00', endTime: '17:00', tag: '商店', reserved: false, title: '天神 (Tenjin) & 大名 (Daimyo) 潮流球鞋購物區', mapQuery: '福岡 大名', mapCode: '', note: '主攻大名街頭品牌與球鞋名所（Billy\'s、atmos、ABC-MART Grand Stage）。', done: false, img: '', qrs: [] },
+              { id: 'd3-4', startTime: '17:00', endTime: '19:00', tag: '景點', reserved: false, title: '赤坂 (Akasaka) 街區散步', mapQuery: '福岡 赤坂', mapCode: '', note: '從大名步行延伸至赤坂一帶咖啡店與潮流選物店。', done: false, img: '', qrs: [] },
+              { id: 'd3-5', startTime: '19:30', endTime: '21:15', tag: '晚餐', reserved: true, title: '燒肉 Benjamin (Yakiniku Benjamin)', mapQuery: 'Yakiniku Benjamin Fukuoka', mapCode: '', note: '準時 19:30 入座享用高品質和牛燒肉晚餐。', done: false, img: '', qrs: [] }
             ]
           },
           {
             id: 'day4', badge: 'DAY 4', isoDate: '2026-12-28', date: '12月28日 (一)', shortDate: '12/28 (一)', city: '糸島自駕・LaLaport', region: 'fukuoka',
             items: [
-              { id: 'd4-1', startTime: '09:00am', endTime: '09:30am', tag: '交通', reserved: true, title: 'NISSAN Rent a Car 博多站南店取車 (Honda N-Box)', mapQuery: 'NISSAN Rent a Car 博多站南', mapCode: 'TEL: 092-441-4123', note: '檢查車身與設定導航後自駕出發前往糸島（車程約 45 分鐘）。', done: false, img: '', qrs: [] },
-              { id: 'd4-2', startTime: '10:15am', endTime: '11:30am', tag: '景點', reserved: false, title: '櫻井二見浦 夫婦岩 (Sakurai Futamigaura)', mapQuery: '櫻井二見浦', mapCode: 'MapCode: 224 720 065*33', note: '海邊白色鳥居與夫婦岩地標，冬季海風強勁注意保暖。', done: false, img: '', qrs: [] },
-              { id: 'd4-3', startTime: '12:00pm', endTime: '13:15pm', tag: '午餐', reserved: false, title: '糸島海鮮堂 (Itoshima Kaisen-do)', mapQuery: '糸島海鮮堂', mapCode: 'TEL: 092-809-2311', note: '面海景觀享用新鮮海膽鮭魚卵海鮮丼。', done: false, img: '', qrs: [] },
-              { id: 'd4-4', startTime: '13:30pm', endTime: '14:45pm', tag: '景點', reserved: false, title: 'Palm Beach The Gardens (糸島)', mapQuery: 'Palm Beach The Gardens Itoshima', mapCode: 'MapCode: 224 631 285*44', note: '打卡天使之翼壁畫與海岸散步喝咖啡。', done: false, img: '', qrs: [] },
-              { id: 'd4-5', startTime: '15:30pm', endTime: '18:30pm', tag: '商店', reserved: false, title: '三井購物園區 LaLaport 福岡 (1:1 實物大牛高達)', mapQuery: '三井購物園區 LaLaport 福岡', mapCode: 'TEL: 092-707-9820', note: '商場大型停車場好停，逛街採購並與門口巨型鋼彈合照；傍晚加滿油還車。', done: false, img: '', qrs: [] },
-              { id: 'd4-6', startTime: '20:00pm', endTime: '22:00pm', tag: '晚餐', reserved: true, title: '鳥雞研究團 (Toritori Kenkyudan) Omakase 套餐', mapQuery: '鳥雞研究團 福岡', mapCode: '', note: '主廚發辦雞肉料理 Omakase 套餐，為福岡行程畫下完美句點。', done: false, img: '', qrs: [] }
+              { id: 'd4-1', startTime: '09:00', endTime: '09:30', tag: '交通', reserved: true, title: 'NISSAN Rent a Car 博多站南店取車 (Honda N-Box)', mapQuery: 'NISSAN Rent a Car 博多站南', mapCode: 'TEL: 092-441-4123', note: '檢查車身與設定導航後自駕出發前往糸島（車程約 45 分鐘）。', done: false, img: '', qrs: [] },
+              { id: 'd4-2', startTime: '10:15', endTime: '11:30', tag: '景點', reserved: false, title: '櫻井二見浦 夫婦岩 (Sakurai Futamigaura)', mapQuery: '櫻井二見浦', mapCode: 'MapCode: 224 720 065*33', note: '海邊白色鳥居與夫婦岩地標，冬季海風強勁注意保暖。', done: false, img: '', qrs: [] },
+              { id: 'd4-3', startTime: '12:00', endTime: '13:15', tag: '午餐', reserved: false, title: '糸島海鮮堂 (Itoshima Kaisen-do)', mapQuery: '糸島海鮮堂', mapCode: 'TEL: 092-809-2311', note: '面海景觀享用新鮮海膽鮭魚卵海鮮丼。', done: false, img: '', qrs: [] },
+              { id: 'd4-4', startTime: '13:30', endTime: '14:45', tag: '景點', reserved: false, title: 'Palm Beach The Gardens (糸島)', mapQuery: 'Palm Beach The Gardens Itoshima', mapCode: 'MapCode: 224 631 285*44', note: '打卡天使之翼壁畫與海岸散步喝咖啡。', done: false, img: '', qrs: [] },
+              { id: 'd4-5', startTime: '15:30', endTime: '18:30', tag: '商店', reserved: false, title: '三井購物園區 LaLaport 福岡 (1:1 實物大牛高達)', mapQuery: '三井購物園區 LaLaport 福岡', mapCode: 'TEL: 092-707-9820', note: '商場大型停車場好停，逛街採購並與門口巨型鋼彈合照；傍晚加滿油還車。', done: false, img: '', qrs: [] },
+              { id: 'd4-6', startTime: '20:00', endTime: '22:00', tag: '晚餐', reserved: true, title: '鳥雞研究團 (Toritori Kenkyudan) Omakase 套餐', mapQuery: '鳥雞研究團 福岡', mapCode: '', note: '主廚發辦雞肉料理 Omakase 套餐，為福岡行程畫下完美句點。', done: false, img: '', qrs: [] }
             ]
           },
           {
             id: 'day5', badge: 'DAY 5', isoDate: '2026-12-29', date: '12月29日 (二)', shortDate: '12/29 (二)', city: '福岡 ➔ 釜山', region: 'busan',
             items: [
-              { id: 'd5-1', startTime: '08:30am', endTime: '09:15am', tag: '交通', reserved: false, title: '靜鐵 Prezio 飯店退房 ➔ 福岡機場國際線', mapQuery: 'Fukuoka Airport International Terminal', mapCode: '', note: '提前 2.5 小時抵達機場辦理登機與出境手續。', done: false, img: '', qrs: [] },
-              { id: 'd5-2', startTime: '11:00am', endTime: '12:00pm', tag: '航班', reserved: true, title: '搭乘 TW232 航班（福岡 FUK ➔ 釜山 PUS）', mapQuery: 'Gimhae International Airport Busan', mapCode: '', note: '11:00am 由福岡出發，12:00pm 抵達釜山金海國際機場。', done: false, img: '', qrs: [] },
-              { id: 'd5-3', startTime: '13:30pm', endTime: '14:15pm', tag: '酒店', reserved: true, title: '入住 釜山阿瓦尼中央酒店 (Avani Central Busan)', mapQuery: 'Avani Central Busan', mapCode: '', note: '從金海機場搭 Uber / 計程車直達酒店（連住 4 晚：12/29–1/2）。', done: false, img: '', qrs: [] },
-              { id: 'd5-4', startTime: '14:30pm', endTime: '15:45pm', tag: '午餐', reserved: false, title: '機張手工刀切麵 (Gijang Kalguksu) 西面店', mapQuery: 'Gijang Kalguksu Seomyeon Busan', mapCode: '', note: '釜山抵達第一餐，熱騰騰手工刀切麵配紫菜飯捲。', done: false, img: '', qrs: [] },
-              { id: 'd5-5', startTime: '16:00pm', endTime: '19:00pm', tag: '商店', reserved: false, title: '田浦咖啡街 (Jeonpo Cafe Street) & 西面潮流商圈', mapQuery: 'Jeonpo Cafe Street Busan', mapCode: '', note: '逛田浦洞韓系設計師服飾與特色咖啡廳，採買保暖手套與耳罩。', done: false, img: '', qrs: [] },
-              { id: 'd5-6', startTime: '19:30pm', endTime: '21:15pm', tag: '晚餐', reserved: false, title: '味贊王鹽烤肉 (Matchandeul) 西面店', mapQuery: 'Matchandeul Wang Sogeum Gui Seomyeon Busan', mapCode: '', note: '專人代烤厚切五花肉與梅花肉，搭配石鍋飯與大醬湯。', done: false, img: '', qrs: [] }
+              { id: 'd5-1', startTime: '08:30', endTime: '09:15', tag: '交通', reserved: false, title: '靜鐵 Prezio 飯店退房 ➔ 福岡機場國際線', mapQuery: 'Fukuoka Airport International Terminal', mapCode: '', note: '提前 2.5 小時抵達機場辦理登機與出境手續。', done: false, img: '', qrs: [] },
+              { id: 'd5-2', startTime: '11:00', endTime: '12:00', tag: '航班', reserved: true, title: '搭乘 TW232 航班（福岡 FUK ➔ 釜山 PUS）', mapQuery: 'Gimhae International Airport Busan', mapCode: '', note: '11:00am 由福岡出發，12:00pm 抵達釜山金海國際機場。', done: false, img: '', qrs: [] },
+              { id: 'd5-3', startTime: '13:30', endTime: '14:15', tag: '酒店', reserved: true, title: '入住 釜山阿瓦尼中央酒店 (Avani Central Busan)', mapQuery: 'Avani Central Busan', mapCode: '', note: '從金海機場搭 Uber / 計程車直達酒店（連住 4 晚：12/29–1/2）。', done: false, img: '', qrs: [] },
+              { id: 'd5-4', startTime: '14:30', endTime: '15:45', tag: '午餐', reserved: false, title: '機張手工刀切麵 (Gijang Kalguksu) 西面店', mapQuery: 'Gijang Kalguksu Seomyeon Busan', mapCode: '', note: '釜山抵達第一餐，熱騰騰手工刀切麵配紫菜飯捲。', done: false, img: '', qrs: [] },
+              { id: 'd5-5', startTime: '16:00', endTime: '19:00', tag: '商店', reserved: false, title: '田浦咖啡街 (Jeonpo Cafe Street) & 西面潮流商圈', mapQuery: 'Jeonpo Cafe Street Busan', mapCode: '', note: '逛田浦洞韓系設計師服飾與特色咖啡廳，採買保暖手套與耳罩。', done: false, img: '', qrs: [] },
+              { id: 'd5-6', startTime: '19:30', endTime: '21:15', tag: '晚餐', reserved: false, title: '味贊王鹽烤肉 (Matchandeul) 西面店', mapQuery: 'Matchandeul Wang Sogeum Gui Seomyeon Busan', mapCode: '', note: '專人代烤厚切五花肉與梅花肉，搭配石鍋飯與大醬湯。', done: false, img: '', qrs: [] }
             ]
           },
           {
             id: 'day6', badge: 'DAY 6', isoDate: '2026-12-30', date: '12月30日 (三)', shortDate: '12/30 (三)', city: '海雲台・青沙浦・廣安里', region: 'busan',
             items: [
-              { id: 'd6-1', startTime: '10:00am', endTime: '11:15am', tag: '早餐', reserved: false, title: '海雲台 巨大韓牛湯 (Geodae Gomtang)', mapQuery: 'Geodae Gomtang Haeundae Busan', mapCode: '', note: '濃郁純白牛骨湯早午餐，暖身又高蛋白。', done: false, img: '', qrs: [] },
-              { id: 'd6-2', startTime: '11:30am', endTime: '12:30pm', tag: '景點', reserved: true, title: '海雲台藍線公園 天空膠囊列車 (尾浦 ➔ 青沙浦)', mapQuery: 'Haeundae Blueline Park Mipo Station Busan', mapCode: '', note: '已預訂車廂，現場請切換至底部「🎟️ 門票」分頁或點擊下方按鈕出示 QR Code。', done: false, img: '', qrs: [] },
-              { id: 'd6-3', startTime: '13:00pm', endTime: '16:00pm', tag: '景點', reserved: false, title: '青沙浦 (Cheongsapo) 紅白燈塔 & 海岸平交道', mapQuery: 'Cheongsapo Busan', mapCode: '', note: '下車後打卡青沙浦平交道、天空步道與海景咖啡廳小憩。', done: false, img: '', qrs: [] },
-              { id: 'd6-4', startTime: '17:00pm', endTime: '18:45pm', tag: '景點', reserved: false, title: '廣安里海水浴場 (Gwangalli Beach) & 廣安大橋夜景', mapQuery: 'Gwangalli Beach Busan', mapCode: '', note: '搭計程車前往廣安里，欣賞日落後點燈的廣安大橋跨海夜景。', done: false, img: '', qrs: [] },
-              { id: 'd6-5', startTime: '19:00pm', endTime: '20:45pm', tag: '晚餐', reserved: false, title: 'Nasari Sikdang (나사리식당) 廣安里海景餐廳', mapQuery: 'Nasari Sikdang Gwangalli Busan', mapCode: '', note: '面對廣安大橋享用海鮮刀切麵與海鮮煎餅晚餐。', done: false, img: '', qrs: [] }
+              { id: 'd6-1', startTime: '10:00', endTime: '11:15', tag: '早餐', reserved: false, title: '海雲台 巨大韓牛湯 (Geodae Gomtang)', mapQuery: 'Geodae Gomtang Haeundae Busan', mapCode: '', note: '濃郁純白牛骨湯早午餐，暖身又高蛋白。', done: false, img: '', qrs: [] },
+              { id: 'd6-2', startTime: '11:30', endTime: '12:30', tag: '景點', reserved: true, title: '海雲台藍線公園 天空膠囊列車 (尾浦 ➔ 青沙浦)', mapQuery: 'Haeundae Blueline Park Mipo Station Busan', mapCode: '', note: '已預訂車廂，現場請切換至底部「🎟️ 門票」分頁或點擊下方按鈕出示 QR Code。', done: false, img: '', qrs: [] },
+              { id: 'd6-3', startTime: '13:00', endTime: '16:00', tag: '景點', reserved: false, title: '青沙浦 (Cheongsapo) 紅白燈塔 & 海岸平交道', mapQuery: 'Cheongsapo Busan', mapCode: '', note: '下車後打卡青沙浦平交道、天空步道與海景咖啡廳小憩。', done: false, img: '', qrs: [] },
+              { id: 'd6-4', startTime: '17:00', endTime: '18:45', tag: '景點', reserved: false, title: '廣安里海水浴場 (Gwangalli Beach) & 廣安大橋夜景', mapQuery: 'Gwangalli Beach Busan', mapCode: '', note: '搭計程車前往廣安里，欣賞日落後點燈的廣安大橋跨海夜景。', done: false, img: '', qrs: [] },
+              { id: 'd6-5', startTime: '19:00', endTime: '20:45', tag: '晚餐', reserved: false, title: 'Nasari Sikdang (나사리식당) 廣安里海景餐廳', mapQuery: 'Nasari Sikdang Gwangalli Busan', mapCode: '', note: '面對廣安大橋享用海鮮刀切麵與海鮮煎餅晚餐。', done: false, img: '', qrs: [] }
             ]
           },
           {
             id: 'day7', badge: 'DAY 7', isoDate: '2026-12-31', date: '12月31日 (四)', shortDate: '12/31 (四)', city: '新世界 Centum City・跨年', region: 'busan',
             items: [
-              { id: 'd7-1', startTime: '11:30am', endTime: '17:30pm', tag: '商店', reserved: false, title: '新世界百貨 Centum City 店 & Spa Land 汗蒸幕', mapQuery: 'Shinsegae Centum City Busan', mapCode: '', note: '世界最大百貨公司，室內吹暖氣逛韓國潮牌、國際精品，下午可體驗 Spa Land 汗蒸幕。', done: false, img: '', qrs: [] },
-              { id: 'd7-2', startTime: '13:30pm', endTime: '14:45pm', tag: '午餐', reserved: false, title: '新世界百貨美食街 / 精品韓食餐廳', mapQuery: 'Shinsegae Centum City Busan', mapCode: '', note: '百貨內選擇極多，免受寒風吹襲輕鬆享用午餐。', done: false, img: '', qrs: [] },
-              { id: 'd7-3', startTime: '20:00pm', endTime: '22:30pm', tag: '晚餐', reserved: false, title: '2026 除夕跨年夜大餐（西面 / 廣安里）', mapQuery: 'Seomyeon Busan', mapCode: '', note: '跨年夜人潮眾多，建議提早用餐並使用 Uber 叫車返回阿瓦尼中央酒店。', done: false, img: '', qrs: [] }
+              { id: 'd7-1', startTime: '11:30', endTime: '17:30', tag: '商店', reserved: false, title: '新世界百貨 Centum City 店 & Spa Land 汗蒸幕', mapQuery: 'Shinsegae Centum City Busan', mapCode: '', note: '世界最大百貨公司，室內吹暖氣逛韓國潮牌、國際精品，下午可體驗 Spa Land 汗蒸幕。', done: false, img: '', qrs: [] },
+              { id: 'd7-2', startTime: '13:30', endTime: '14:45', tag: '午餐', reserved: false, title: '新世界百貨美食街 / 精品韓食餐廳', mapQuery: 'Shinsegae Centum City Busan', mapCode: '', note: '百貨內選擇極多，免受寒風吹襲輕鬆享用午餐。', done: false, img: '', qrs: [] },
+              { id: 'd7-3', startTime: '20:00', endTime: '22:30', tag: '晚餐', reserved: false, title: '2026 除夕跨年夜大餐（西面 / 廣安里）', mapQuery: 'Seomyeon Busan', mapCode: '', note: '跨年夜人潮眾多，建議提早用餐並使用 Uber 叫車返回阿瓦尼中央酒店。', done: false, img: '', qrs: [] }
             ]
           },
           {
             id: 'day8', badge: 'DAY 8', isoDate: '2027-01-01', date: '1月1日 (五)', shortDate: '1/1 (五)', city: '南浦洞・影島・松島纜車', region: 'busan',
             items: [
-              { id: 'd8-1', startTime: '10:30am', endTime: '12:15pm', tag: '商店', reserved: false, title: '南浦洞 (Nampo-dong) 光復路時尚街 & BIFF 廣場', mapQuery: 'BIFF Square Busan', mapCode: '', note: '元旦走訪釜山舊城區，品嚐現煎黑糖堅果餅與逛運動品牌街。', done: false, img: '', qrs: [] },
-              { id: 'd8-2', startTime: '12:30pm', endTime: '13:45pm', tag: '午餐', reserved: false, title: '李在模披薩 (Lee Jae Mo Pizza) 南浦總店', mapQuery: 'Lee Jae Mo Pizza Busan', mapCode: '', note: '釜山超人氣濃郁起司披薩名店，建議先抽號碼牌。', done: false, img: '', qrs: [] },
-              { id: 'd8-3', startTime: '14:00pm', endTime: '16:00pm', tag: '景點', reserved: false, title: '影島 (Yeongdo) 白淺灘文化村 & Momos Coffee', mapQuery: 'Huinnyeoul Culture Village Busan', mapCode: '', note: '搭計程車過影島大橋，沿海岸懸崖步道散步並到世界冠軍咖啡 Momos 喝咖啡。', done: false, img: '', qrs: [] },
-              { id: 'd8-4', startTime: '16:30pm', endTime: '18:15pm', tag: '景點', reserved: false, title: '松島海上纜車 (Songdo Marine Cable Car)', mapQuery: 'Songdo Marine Cable Car Busan', mapCode: '', note: '搭乘透明水晶車廂橫跨海面，欣賞岩南公園與海上日落美景。', done: false, img: '', qrs: [] },
-              { id: 'd8-5', startTime: '19:30pm', endTime: '21:15pm', tag: '晚餐', reserved: false, title: '札嘎其市場海鮮 / 西面韓式晚餐', mapQuery: 'Jagalchi Market Busan', mapCode: '', note: '晚餐後返回酒店整理 9 天戰利品與行李。', done: false, img: '', qrs: [] }
+              { id: 'd8-1', startTime: '10:30', endTime: '12:15', tag: '商店', reserved: false, title: '南浦洞 (Nampo-dong) 光復路時尚街 & BIFF 廣場', mapQuery: 'BIFF Square Busan', mapCode: '', note: '元旦走訪釜山舊城區，品嚐現煎黑糖堅果餅與逛運動品牌街。', done: false, img: '', qrs: [] },
+              { id: 'd8-2', startTime: '12:30', endTime: '13:45', tag: '午餐', reserved: false, title: '李在模披薩 (Lee Jae Mo Pizza) 南浦總店', mapQuery: 'Lee Jae Mo Pizza Busan', mapCode: '', note: '釜山超人氣濃郁起司披薩名店，建議先抽號碼牌。', done: false, img: '', qrs: [] },
+              { id: 'd8-3', startTime: '14:00', endTime: '16:00', tag: '景點', reserved: false, title: '影島 (Yeongdo) 白淺灘文化村 & Momos Coffee', mapQuery: 'Huinnyeoul Culture Village Busan', mapCode: '', note: '搭計程車過影島大橋，沿海岸懸崖步道散步並到世界冠軍咖啡 Momos 喝咖啡。', done: false, img: '', qrs: [] },
+              { id: 'd8-4', startTime: '16:30', endTime: '18:15', tag: '景點', reserved: false, title: '松島海上纜車 (Songdo Marine Cable Car)', mapQuery: 'Songdo Marine Cable Car Busan', mapCode: '', note: '搭乘透明水晶車廂橫跨海面，欣賞岩南公園與海上日落美景。', done: false, img: '', qrs: [] },
+              { id: 'd8-5', startTime: '19:30', endTime: '21:15', tag: '晚餐', reserved: false, title: '札嘎其市場海鮮 / 西面韓式晚餐', mapQuery: 'Jagalchi Market Busan', mapCode: '', note: '晚餐後返回酒店整理 9 天戰利品與行李。', done: false, img: '', qrs: [] }
             ]
           },
           {
             id: 'day9', badge: 'DAY 9', isoDate: '2027-01-02', date: '1月2日 (六)', shortDate: '1/2 (六)', city: '釜山 ➔ 香港', region: 'busan',
             items: [
-              { id: 'd9-1', startTime: '09:30am', endTime: '11:00am', tag: '早餐', reserved: false, title: '西面咖啡廳早餐 & 阿瓦尼中央酒店退房', mapQuery: 'Avani Central Busan', mapCode: '', note: '享用簡單早餐後辦理 Check-out，確認護照與退稅單據。', done: false, img: '', qrs: [] },
-              { id: 'd9-2', startTime: '11:15am', endTime: '12:00pm', tag: '交通', reserved: false, title: '搭乘 Uber / 計程車前往釜山金海國際機場', mapQuery: 'Gimhae International Airport Busan', mapCode: '', note: '車程約 25–35 分鐘，抵達機場辦理行李託運與退稅手續。', done: false, img: '', qrs: [] },
-              { id: 'd9-3', startTime: '13:55pm', endTime: '16:40pm', tag: '航班', reserved: true, title: '搭乘 UO675 航班（釜山 PUS ➔ 香港 HKG）', mapQuery: 'Hong Kong International Airport', mapCode: '', note: '13:55pm 由釜山金海機場起飛，順利返抵香港國際機場！', done: false, img: '', qrs: [] }
+              { id: 'd9-1', startTime: '09:30', endTime: '11:00', tag: '早餐', reserved: false, title: '西面咖啡廳早餐 & 阿瓦尼中央酒店退房', mapQuery: 'Avani Central Busan', mapCode: '', note: '享用簡單早餐後辦理 Check-out，確認護照與退稅單據。', done: false, img: '', qrs: [] },
+              { id: 'd9-2', startTime: '11:15', endTime: '12:00', tag: '交通', reserved: false, title: '搭乘 Uber / 計程車前往釜山金海國際機場', mapQuery: 'Gimhae International Airport Busan', mapCode: '', note: '車程約 25–35 分鐘，抵達機場辦理行李託運與退稅手續。', done: false, img: '', qrs: [] },
+              { id: 'd9-3', startTime: '13:55', endTime: '16:40', tag: '航班', reserved: true, title: '搭乘 UO675 航班（釜山 PUS ➔ 香港 HKG）', mapQuery: 'Hong Kong International Airport', mapCode: '', note: '13:55pm 由釜山金海機場起飛，順利返抵香港國際機場！', done: false, img: '', qrs: [] }
             ]
           }
         ]
@@ -2108,14 +2126,19 @@
     function openImageVaultDB() {
       if (idbPromise) return idbPromise;
       idbPromise = new Promise((resolve) => {
-        if (!('indexedDB' in window)) return resolve(null);
+        if (!('indexedDB' in window)) { idbPromise = null; resolve(null); return; }
         const req = indexedDB.open(IDB_NAME, 1);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
           if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
         };
-        req.onsuccess = (e) => resolve(e.target.result);
-        req.onerror = () => resolve(null);
+        req.onsuccess = (e) => {
+          const db = e.target.result;
+          db.onclose = () => { idbPromise = null; };
+          db.onversionchange = () => { try { db.close(); } catch (err) {} idbPromise = null; };
+          resolve(db);
+        };
+        req.onerror = req.onblocked = () => { idbPromise = null; resolve(null); };
       });
       return idbPromise;
     }
@@ -2127,7 +2150,19 @@
     const imageLru = new Map();
     const MAX_MEMORY_IMAGES = 24;
     let lazyImageObserver = null;
-    let pendingImageUploads = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_IMAGE_QUEUE) || '[]').filter(x => IMAGE_ID_RE.test(x)));
+    let imageUploadPromise = null;
+    let missingQueuedImageWarned = false;
+
+    function safeParseArrayStorage(key) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(value) ? value : [];
+      } catch (e) {
+        localStorage.removeItem(key);
+        return [];
+      }
+    }
+    let pendingImageUploads = new Set(safeParseArrayStorage(STORAGE_KEY_IMAGE_QUEUE).filter(x => IMAGE_ID_RE.test(x)));
 
     function isSafeImageRef(ref) {
       return typeof ref === 'string' && (IMAGE_ID_RE.test(ref) || SAFE_DATA_IMAGE_RE.test(ref));
@@ -2138,28 +2173,14 @@
       imageVault[imgId] = dataUrl;
       imageLru.delete(imgId);
       imageLru.set(imgId, true);
-      while (imageLru.size > MAX_MEMORY_IMAGES) {
+      let guard = 0;
+      while (imageLru.size > MAX_MEMORY_IMAGES && guard++ <= imageLru.size) {
         const oldest = imageLru.keys().next().value;
         imageLru.delete(oldest);
+        if (pendingImageUploads.has(oldest)) { imageLru.set(oldest, true); continue; }
         delete imageVault[oldest];
       }
       return true;
-    }
-
-    async function hydrateVaultFromIDB() {
-      // Only migrate the legacy localStorage vault. Normal boot no longer loads every image into RAM.
-      try {
-        const legacyRaw = localStorage.getItem(STORAGE_KEY_IMAGES_LEGACY);
-        if (!legacyRaw) return;
-        const legacyObj = JSON.parse(legacyRaw);
-        for (const [k, v] of Object.entries(legacyObj || {})) {
-          if (!IMAGE_ID_RE.test(k) || !SAFE_DATA_IMAGE_RE.test(v)) continue;
-          await putImageToIDB(k, v);
-          pendingImageUploads.add(k);
-        }
-        localStorage.removeItem(STORAGE_KEY_IMAGES_LEGACY);
-        persistImageUploadQueue();
-      } catch (e) { console.warn('Legacy image migration skipped', e); }
     }
 
     async function getImageFromIDB(imgId) {
@@ -2167,40 +2188,104 @@
       const db = await openImageVaultDB();
       if (!db) return null;
       return new Promise((resolve) => {
+        let settled = false;
+        const finish = value => { if (!settled) { settled = true; resolve(value); } };
         try {
           const tx = db.transaction(IDB_STORE, 'readonly');
           const req = tx.objectStore(IDB_STORE).get(imgId);
-          req.onsuccess = () => resolve(SAFE_DATA_IMAGE_RE.test(req.result || '') ? req.result : null);
-          req.onerror = () => resolve(null);
-        } catch (e) { resolve(null); }
+          req.onsuccess = () => finish(SAFE_DATA_IMAGE_RE.test(req.result || '') ? req.result : null);
+          req.onerror = () => finish(null);
+          tx.onabort = tx.onerror = () => finish(null);
+        } catch (e) { idbPromise = null; finish(null); }
       });
     }
 
     async function putImageToIDB(imgId, dataUrl) {
-      if (!IMAGE_ID_RE.test(imgId) || !SAFE_DATA_IMAGE_RE.test(dataUrl)) return;
+      if (!IMAGE_ID_RE.test(imgId) || !SAFE_DATA_IMAGE_RE.test(dataUrl)) return false;
       const db = await openImageVaultDB();
-      if (!db) return;
+      if (!db) return false;
       return new Promise((resolve) => {
+        let settled = false;
+        const finish = value => { if (!settled) { settled = true; resolve(value); } };
         try {
           const tx = db.transaction(IDB_STORE, 'readwrite');
           tx.objectStore(IDB_STORE).put(dataUrl, imgId);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        } catch (e) { resolve(); }
+          tx.oncomplete = () => finish(true);
+          tx.onerror = tx.onabort = () => finish(false);
+        } catch (e) { idbPromise = null; finish(false); }
       });
     }
 
     async function deleteImageFromIDB(imgId) {
+      if (!IMAGE_ID_RE.test(imgId)) return false;
       const db = await openImageVaultDB();
-      if (!db) return;
+      if (!db) return false;
       return new Promise((resolve) => {
+        let settled = false;
+        const finish = value => { if (!settled) { settled = true; resolve(value); } };
         try {
           const tx = db.transaction(IDB_STORE, 'readwrite');
           tx.objectStore(IDB_STORE).delete(imgId);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        } catch (e) { resolve(); }
+          tx.oncomplete = () => finish(true);
+          tx.onerror = tx.onabort = () => finish(false);
+        } catch (e) { idbPromise = null; finish(false); }
       });
+    }
+
+    async function listImageIdsFromIDB() {
+      const db = await openImageVaultDB();
+      if (!db) return [];
+      return new Promise(resolve => {
+        const ids = [];
+        let settled = false;
+        const finish = value => { if (!settled) { settled = true; resolve(value); } };
+        try {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).openKeyCursor();
+          req.onsuccess = () => { const cursor = req.result; if (!cursor) return; if (IMAGE_ID_RE.test(String(cursor.key))) ids.push(String(cursor.key)); cursor.continue(); };
+          req.onerror = () => finish(ids);
+          tx.oncomplete = () => finish(ids);
+          tx.onerror = tx.onabort = () => finish(ids);
+        } catch (e) { idbPromise = null; finish(ids); }
+      });
+    }
+
+    async function hydrateVaultFromIDB() {
+      try {
+        const legacyRaw = localStorage.getItem(STORAGE_KEY_IMAGES_LEGACY);
+        if (!legacyRaw) return true;
+        const legacyObj = JSON.parse(legacyRaw);
+        let allStored = true;
+        for (const [k, v] of Object.entries(legacyObj || {})) {
+          if (!IMAGE_ID_RE.test(k) || !SAFE_DATA_IMAGE_RE.test(v)) { allStored = false; continue; }
+          const ok = await putImageToIDB(k, v);
+          if (!ok) { allStored = false; continue; }
+          rememberImage(k, v);
+          pendingImageUploads.add(k);
+        }
+        persistImageUploadQueue();
+        if (allStored) localStorage.removeItem(STORAGE_KEY_IMAGES_LEGACY);
+        else showToast('⚠️ 部分舊圖片未能搬到本機圖片庫，已保留原始資料');
+        return allStored;
+      } catch (e) { console.warn('Legacy image migration skipped', e); return false; }
+    }
+
+    async function migrateLegacyCloudImages() {
+      if (localStorage.getItem(STORAGE_KEY_CLOUD_IMAGE_MIGRATION) === 'done') return true;
+      try {
+        const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/images.json`, { method: 'GET' }, 1, 15000);
+        const legacy = await res.json();
+        if (legacy && typeof legacy === 'object') {
+          for (const [imgId, dataUrl] of Object.entries(legacy)) {
+            if (!IMAGE_ID_RE.test(imgId) || !SAFE_DATA_IMAGE_RE.test(dataUrl || '')) continue;
+            rememberImage(imgId, dataUrl);
+            await putImageToIDB(imgId, dataUrl);
+            await fetchWithRetry(`${FIREBASE_BASE_URL}/images/${imgId}.json`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(dataUrl) }, 2, 20000);
+          }
+        }
+        localStorage.setItem(STORAGE_KEY_CLOUD_IMAGE_MIGRATION, 'done');
+        return true;
+      } catch (e) { return false; }
     }
 
     function collectReferencedImageIds() {
@@ -2228,25 +2313,45 @@
       try { localStorage.setItem(STORAGE_KEY_IMAGE_QUEUE, JSON.stringify(Array.from(pendingImageUploads))); } catch (e) {}
     }
 
-    async function flushImageUploadQueue() {
-      for (const imgId of Array.from(pendingImageUploads)) {
-        let dataUrl = imageVault[imgId] || await getImageFromIDB(imgId);
-        if (!SAFE_DATA_IMAGE_RE.test(dataUrl || '')) { pendingImageUploads.delete(imgId); continue; }
-        try {
-          await fetchWithRetry(`${FIREBASE_BASE_URL}/images/${imgId}.json`, {
-            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dataUrl)
-          }, 3, 20000);
-          pendingImageUploads.delete(imgId);
-        } catch (e) { break; }
-      }
-      persistImageUploadQueue();
+    function flushImageUploadQueue() {
+      if (imageUploadPromise) return imageUploadPromise;
+      imageUploadPromise = (async () => {
+        for (const imgId of Array.from(pendingImageUploads)) {
+          const dataUrl = imageVault[imgId] || await getImageFromIDB(imgId);
+          if (!SAFE_DATA_IMAGE_RE.test(dataUrl || '')) {
+            if (!missingQueuedImageWarned) { missingQueuedImageWarned = true; showToast('⚠️ 有圖片仍在等待本機儲存恢復，暫不移出上傳佇列'); }
+            continue;
+          }
+          try {
+            await fetchWithRetry(`${FIREBASE_BASE_URL}/images/${imgId}.json`, {
+              method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dataUrl)
+            }, 3, 20000);
+            pendingImageUploads.delete(imgId);
+          } catch (e) {
+            if (e?.status >= 400 && e.status < 500 && ![408, 429].includes(e.status)) {
+              pendingImageUploads.delete(imgId);
+              showToast(`⚠️ 圖片 ${imgId.slice(-6)} 無法上傳，已停止重試`);
+            }
+          }
+        }
+        persistImageUploadQueue();
+      })().finally(() => { imageUploadPromise = null; });
+      return imageUploadPromise;
     }
 
-    function storeImageAsset(dataUrl, pushToCloud = true) {
+    function stableImageId(dataUrl) {
+      let hash = 2166136261;
+      for (let i = 0; i < dataUrl.length; i++) { hash ^= dataUrl.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+      return `img_${String(hash >>> 0)}_${dataUrl.length.toString(36)}`;
+    }
+
+    function storeImageAsset(dataUrl, pushToCloud = true, stableId = false) {
       if (!SAFE_DATA_IMAGE_RE.test(dataUrl || '')) return '';
-      const imgId = 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+      const imgId = stableId ? stableImageId(dataUrl) : 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
       rememberImage(imgId, dataUrl);
-      putImageToIDB(imgId, dataUrl);
+      putImageToIDB(imgId, dataUrl).then(ok => {
+        if (!ok) showToast('⚠️ 本機圖片儲存失敗；圖片會保留在上傳佇列，請保持頁面開啟並盡快連線');
+      });
       if (pushToCloud) {
         pendingImageUploads.add(imgId);
         persistImageUploadQueue();
@@ -2314,28 +2419,28 @@
       let migrated = false;
       (ws.trips || []).forEach(trip => {
         (trip.standaloneTickets || []).forEach(tk => {
-          if (tk.data && tk.data.startsWith('data:')) { tk.data = storeImageAsset(tk.data, pushExtracted); migrated = true; }
+          if (tk.data && tk.data.startsWith('data:')) { tk.data = storeImageAsset(tk.data, pushExtracted, true); migrated = true; }
         });
         (trip.days || []).forEach(d => (d.items || []).forEach(s => {
-          if (s.img && s.img.startsWith('data:')) { s.img = storeImageAsset(s.img, pushExtracted); migrated = true; }
+          if (s.img && s.img.startsWith('data:')) { s.img = storeImageAsset(s.img, pushExtracted, true); migrated = true; }
           (s.qrs || []).forEach(qr => {
-            if (qr.data && qr.data.startsWith('data:')) { qr.data = storeImageAsset(qr.data, pushExtracted); migrated = true; }
+            if (qr.data && qr.data.startsWith('data:')) { qr.data = storeImageAsset(qr.data, pushExtracted, true); migrated = true; }
           });
         }));
         (trip.prep || []).forEach(p => {
           if (p.img && p.img.startsWith('data:')) {
-            p.imgs = [storeImageAsset(p.img, pushExtracted), ...(p.imgs || [])];
+            p.imgs = [storeImageAsset(p.img, pushExtracted, true), ...(p.imgs || [])];
             delete p.img;
             migrated = true;
           }
           if (Array.isArray(p.imgs)) {
             p.imgs = p.imgs.map(src => {
-              if (src && src.startsWith('data:')) { migrated = true; return storeImageAsset(src, pushExtracted); }
+              if (src && src.startsWith('data:')) { migrated = true; return storeImageAsset(src, pushExtracted, true); }
               return src;
             });
           }
           (p.qrs || []).forEach(qr => {
-            if (qr.data && qr.data.startsWith('data:')) { qr.data = storeImageAsset(qr.data, pushExtracted); migrated = true; }
+            if (qr.data && qr.data.startsWith('data:')) { qr.data = storeImageAsset(qr.data, pushExtracted, true); migrated = true; }
           });
         });
       });
@@ -2343,6 +2448,7 @@
     }
 
     // ================= 2. App State & Safe Parsers =================
+    const hadLocalWorkspaceAtBoot = Boolean(localStorage.getItem(STORAGE_KEY_WORKSPACE));
     let workspace = (() => {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY_WORKSPACE)); }
       catch (e) { return null; }
@@ -2362,7 +2468,7 @@
     let ticketFilterMode = 'ALL';
     let currentTabId = 'view-itinerary';
     let selectedWeatherRegion = 'fukuoka';
-    let currentMapQueryText = '靜鐵Prezio飯店博多站前';
+    let currentMapQueryText = '';
     let wakeLockSentinel = null;
     let undoSnapshot = null;
     let localEditSeq = 0;
@@ -2372,6 +2478,8 @@
     let syncRetryTimer = null;
     let pullInFlight = null;
     let syncChain = Promise.resolve();
+    let initialPullDone = hadLocalWorkspaceAtBoot;
+    let lastCloudPullAt = Number(localStorage.getItem(STORAGE_KEY_LAST_CLOUD_PULL)) || 0;
 
     const tempSpotImgDraft = {};
     const tempQrDrafts = {};
@@ -2385,10 +2493,12 @@
     const pendingSyncSlices = new Set();
     const deletedTripIdsQueue = new Set();
     try {
-      const syncState = JSON.parse(localStorage.getItem(STORAGE_KEY_SYNC) || '{}');
-      (syncState.slices || []).forEach(v => pendingSyncSlices.add(v));
-      (syncState.deletedTrips || []).forEach(v => deletedTripIdsQueue.add(v));
-      localEditSeq = Number(syncState.localEditSeq) || 0;
+      const tabState = JSON.parse(localStorage.getItem(SYNC_STORAGE_KEY) || '{}');
+      const legacyState = JSON.parse(localStorage.getItem(STORAGE_KEY_SYNC) || '{}');
+      [...(legacyState.slices || []), ...(tabState.slices || [])].forEach(v => pendingSyncSlices.add(v));
+      [...(legacyState.deletedTrips || []), ...(tabState.deletedTrips || [])].forEach(v => deletedTripIdsQueue.add(v));
+      localEditSeq = Math.max(Number(legacyState.localEditSeq) || 0, Number(tabState.localEditSeq) || 0);
+      if (localStorage.getItem(STORAGE_KEY_SYNC)) localStorage.removeItem(STORAGE_KEY_SYNC);
     } catch (e) {}
 
     const $ = (id) => document.getElementById(id);
@@ -2407,7 +2517,7 @@
       return { id: safeId(value.id, 'qr'), label: String(value.label || '').slice(0, 200), data: isSafeImageRef(value.data) ? value.data : '', used: Boolean(value.used) };
     }
     function persistSyncState() {
-      try { localStorage.setItem(STORAGE_KEY_SYNC, JSON.stringify({ slices: Array.from(pendingSyncSlices), deletedTrips: Array.from(deletedTripIdsQueue), localEditSeq })); } catch (e) {}
+      try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify({ slices: Array.from(pendingSyncSlices), deletedTrips: Array.from(deletedTripIdsQueue), localEditSeq })); } catch (e) {}
     }
     function hasActiveDraft() { return Boolean(editingPrepId || editingSpotId || editingDayHeader || editingQuickInfo); }
 
@@ -2417,7 +2527,14 @@
       const sync=(oldNode,newNode,keepRootAttrs=false)=>{
         if(!oldNode||oldNode.nodeType!==newNode.nodeType||(oldNode.nodeType===1&&oldNode.tagName!==newNode.tagName)){oldNode?.replaceWith(newNode.cloneNode(true));return;}
         if(oldNode.nodeType===3){if(oldNode.nodeValue!==newNode.nodeValue)oldNode.nodeValue=newNode.nodeValue;return;}
-        if(!keepRootAttrs){[...oldNode.attributes].forEach(a=>{if(!newNode.hasAttribute(a.name))oldNode.removeAttribute(a.name);});[...newNode.attributes].forEach(a=>{if(oldNode.getAttribute(a.name)!==a.value)oldNode.setAttribute(a.name,a.value);});}
+        if(!keepRootAttrs){
+          const keepResolvedImageSrc = oldNode.tagName === 'IMG' && oldNode.dataset.imgRef && oldNode.dataset.imgRef === newNode.dataset.imgRef && oldNode.src && !oldNode.src.endsWith(TRANSPARENT_PIXEL);
+          [...oldNode.attributes].forEach(a=>{if(!newNode.hasAttribute(a.name))oldNode.removeAttribute(a.name);});
+          [...newNode.attributes].forEach(a=>{if(keepResolvedImageSrc && a.name === 'src') return; if(oldNode.getAttribute(a.name)!==a.value)oldNode.setAttribute(a.name,a.value);});
+          if (oldNode instanceof HTMLInputElement) { oldNode.checked = newNode.checked; if (oldNode.type !== 'file' && document.activeElement !== oldNode) oldNode.value = newNode.value; }
+          else if (oldNode instanceof HTMLOptionElement) oldNode.selected = newNode.selected;
+          else if (oldNode instanceof HTMLSelectElement && document.activeElement !== oldNode) oldNode.value = newNode.value;
+        }
         const oldChildren=[...oldNode.childNodes], keyed=new Map(oldChildren.map(n=>[keyOf(n),n]).filter(([k])=>k));
         [...newNode.childNodes].forEach((next,i)=>{let current=(keyOf(next)&&keyed.get(keyOf(next)))||oldNode.childNodes[i];if(!current){oldNode.appendChild(next.cloneNode(true));return;}if(current!==oldNode.childNodes[i])oldNode.insertBefore(current,oldNode.childNodes[i]||null);sync(current,next);});
         while(oldNode.childNodes.length>newNode.childNodes.length)oldNode.lastChild.remove();
@@ -2548,6 +2665,7 @@
       item.proxyFor = item.proxyFor ?? '';
       item.proxyPaid = Boolean(item.proxyPaid);
       item._order = typeof item._order === 'number' ? item._order : idx;
+      if (item.title === '松島海上纜車門票' && item.linkedDayId === 'day8' && item.currency === 'JPY') item.currency = 'KRW';
       return item;
     }
 
@@ -2559,7 +2677,8 @@
         trip.id = safeId(trip.id, `trip${tripIdx}`);
         trip.name = String(trip.name || '未命名旅程').slice(0, 200);
         trip.defaultRegion = safeRegion(trip.defaultRegion);
-        trip.rates = trip.rates && typeof trip.rates === 'object' ? trip.rates : { JPY: 0.052, KRW: 0.0059 };
+        const safeRate = (value, fallback) => { const n = Number(value); return Number.isFinite(n) && n > 0 && n < 1000 ? n : fallback; };
+        trip.rates = { JPY: safeRate(trip.rates?.JPY, 0.052), KRW: safeRate(trip.rates?.KRW, 0.0059) };
         if (!Array.isArray(trip.quickInfo)) trip.quickInfo = deepClone(DEFAULT_QUICK_INFO);
         trip.quickInfo = trip.quickInfo.filter(x => x && typeof x === 'object').map((x, i) => ({ id: safeId(x.id, `qi${i}`), title: String(x.title || ''), copyVal: String(x.copyVal || ''), body: String(x.body || '') }));
         if (!Array.isArray(trip.standaloneTickets)) trip.standaloneTickets = [];
@@ -2734,7 +2853,7 @@
     }
     $('weatherCityButtons').addEventListener('click', e=>{const btn=e.target.closest('[data-region]');if(btn)renderWeatherPage(btn.dataset.region);});
 
-    // ================= 5. Firebase 13-Byte Heartbeat & Granular Sync =================
+    // ================= 5. Firebase Granular Sync =================
     function setSyncBadge(state, text) {
       const badge = $('cloudSyncStatus');
       if (!badge) return;
@@ -2750,15 +2869,17 @@
         try {
           const res = await fetch(url, { ...options, signal: controller.signal });
           if (!res.ok) {
-            const err = new Error('HTTP ' + res.status); err.status = res.status;
-            if (res.status >= 400 && res.status < 500 && ![408, 429].includes(res.status)) throw Object.assign(err, { noRetry: true });
+            const err = new Error('HTTP ' + res.status);
+            err.status = res.status;
+            err.retryAfter = Number(res.headers.get('Retry-After')) || 0;
+            if (res.status >= 400 && res.status < 500 && ![408, 429].includes(res.status)) err.noRetry = true;
             throw err;
           }
           return res;
         } catch (err) {
           lastError = err;
           if (err.noRetry || attempt === retries) throw err;
-          const retryAfter = Number(err?.headers?.get?.('Retry-After')) || 0;
+          const retryAfter = Number(err.retryAfter) || 0;
           await new Promise(r => setTimeout(r, Math.max(retryAfter * 1000, 500 * (2 ** attempt) + Math.random() * 250)));
         } finally { clearTimeout(timer); }
       }
@@ -2768,46 +2889,164 @@
     function scheduleSyncRetry() {
       clearTimeout(syncRetryTimer);
       const delay = Math.min(60000, 1000 * (2 ** Math.min(syncRetryAttempt++, 6)));
-      syncRetryTimer = setTimeout(async () => { await flushPendingCloudPush(); if (!pendingSyncSlices.size && !deletedTripIdsQueue.size) pullWorkspaceFromCloud(false); }, delay);
+      syncRetryTimer = setTimeout(async () => {
+        await flushPendingCloudPush();
+        if (!pendingSyncSlices.size && !deletedTripIdsQueue.size) pullWorkspaceFromCloud(false);
+      }, delay);
+    }
+
+    function markLocalSliceVersion(trip, slice, token) {
+      if (!trip) return;
+      const now = Date.now();
+      if (slice === 'ALL') { trip._version = token; trip._updatedAt = now; return; }
+      if (slice === 'META' || slice === 'META_CORE') trip._coreVersion = token;
+      if (slice === 'META' || slice === 'META_RATES') trip._ratesVersion = token;
+      if (slice === 'META' || slice === 'META_QUICK') trip._quickVersion = token;
+      if (slice === 'META' || slice === 'META_TICKETS') trip._ticketsVersion = token;
+      if (slice === 'PREP') trip.prep.forEach((item, idx) => { item._order = idx; item._version = token; item._updatedAt = now; });
+      else if (slice.startsWith('PREP_ITEM:')) {
+        const item = trip.prep.find(x => x.id === slice.slice(10));
+        if (item) { item._order = trip.prep.indexOf(item); item._version = token; item._updatedAt = now; }
+      } else if (slice.startsWith('DAY_ITEM:')) {
+        const [, dayId, itemId] = slice.split(':');
+        const day = trip.days.find(x => x.id === dayId), item = day?.items.find(x => x.id === itemId);
+        if (item) { item._order = day.items.indexOf(item); item._version = token; item._updatedAt = now; }
+      } else if (slice.startsWith('DAY:')) {
+        const day = trip.days.find(x => x.id === slice.slice(4));
+        if (day) { day._order = trip.days.indexOf(day); day._version = token; day._updatedAt = now; }
+      }
+    }
+
+    function capturePendingSnapshots() {
+      const snapshots = [];
+      for (const raw of pendingSyncSlices) {
+        const [tripId, slice] = raw.split('::');
+        const trip = workspace.trips.find(t => t.id === tripId);
+        if (!trip) continue;
+        if (slice === 'ALL') snapshots.push({ tripId, slice, value: deepClone(trip) });
+        else if (slice === 'META') {
+          snapshots.push({ tripId, slice:'META_CORE', value:{ name:trip.name, defaultRegion:trip.defaultRegion, _coreVersion:trip._coreVersion } });
+          snapshots.push({ tripId, slice:'META_RATES', value:deepClone(trip.rates) });
+          snapshots.push({ tripId, slice:'META_QUICK', value:deepClone(trip.quickInfo) });
+          snapshots.push({ tripId, slice:'META_TICKETS', value:deepClone(trip.standaloneTickets) });
+        }
+        else if (slice === 'META_CORE') snapshots.push({ tripId, slice:'META_CORE', value:{ name:trip.name, defaultRegion:trip.defaultRegion, _coreVersion:trip._coreVersion } });
+        else if (slice === 'META_RATES') snapshots.push({ tripId, slice, value:deepClone(trip.rates) });
+        else if (slice === 'META_QUICK') snapshots.push({ tripId, slice, value:deepClone(trip.quickInfo) });
+        else if (slice === 'META_TICKETS') snapshots.push({ tripId, slice, value:deepClone(trip.standaloneTickets) });
+        else if (slice === 'PREP') snapshots.push({ tripId, slice, value:deepClone(trip.prep) });
+        else if (slice.startsWith('PREP_ITEM:')) {
+          const id=slice.slice(10), item=trip.prep.find(x=>x.id===id);
+          snapshots.push({ tripId, slice, id, value:item?deepClone(item):null });
+        } else if (slice.startsWith('DAY_ITEM:')) {
+          const [,dayId,itemId]=slice.split(':'), day=trip.days.find(x=>x.id===dayId), item=day?.items.find(x=>x.id===itemId);
+          snapshots.push({ tripId, slice, dayId, id:itemId, value:item?deepClone(item):null });
+        } else if (slice.startsWith('DAY:')) {
+          const id=slice.slice(4), day=trip.days.find(x=>x.id===id);
+          snapshots.push({ tripId, slice, id, value:day?deepClone(day):null });
+        }
+      }
+      return snapshots;
+    }
+
+    function applyPendingSnapshots(snapshots, deletedIds, previousCloudTs) {
+      let conflicts = 0;
+      const isConflict = (cloudValue, localValue) => Boolean(cloudValue && Number(cloudValue._updatedAt) > Number(previousCloudTs || 0) && cloudValue._version !== localValue?._version);
+      for (const snap of snapshots) {
+        let trip = workspace.trips.find(t => t.id === snap.tripId);
+        if (snap.slice === 'ALL') {
+          if (trip && isConflict(trip, snap.value)) conflicts++;
+          const idx=workspace.trips.findIndex(t=>t.id===snap.tripId);
+          if(idx>-1) workspace.trips[idx]=deepClone(snap.value); else workspace.trips.push(deepClone(snap.value));
+          continue;
+        }
+        if (!trip) continue;
+        if (snap.slice === 'META_CORE') { trip.name=snap.value.name; trip.defaultRegion=snap.value.defaultRegion; trip._coreVersion=snap.value._coreVersion; }
+        else if (snap.slice === 'META_RATES') trip.rates=deepClone(snap.value);
+        else if (snap.slice === 'META_QUICK') trip.quickInfo=deepClone(snap.value);
+        else if (snap.slice === 'META_TICKETS') trip.standaloneTickets=deepClone(snap.value);
+        else if (snap.slice === 'PREP') trip.prep=deepClone(snap.value);
+        else if (snap.slice.startsWith('PREP_ITEM:')) {
+          const idx=trip.prep.findIndex(x=>x.id===snap.id);
+          if (idx>-1 && snap.value && isConflict(trip.prep[idx],snap.value)) conflicts++;
+          if (!snap.value) { if(idx>-1) trip.prep.splice(idx,1); }
+          else if(idx>-1) trip.prep[idx]=deepClone(snap.value); else trip.prep.push(deepClone(snap.value));
+          trip.prep.sort((x,y)=>(x._order??0)-(y._order??0));
+        } else if (snap.slice.startsWith('DAY_ITEM:')) {
+          const day=trip.days.find(x=>x.id===snap.dayId); if(!day) continue;
+          const idx=day.items.findIndex(x=>x.id===snap.id);
+          if (idx>-1 && snap.value && isConflict(day.items[idx],snap.value)) conflicts++;
+          if (!snap.value) { if(idx>-1) day.items.splice(idx,1); }
+          else if(idx>-1) day.items[idx]=deepClone(snap.value); else day.items.push(deepClone(snap.value));
+          day.items.sort((x,y)=>(x._order??0)-(y._order??0));
+        } else if (snap.slice.startsWith('DAY:')) {
+          const idx=trip.days.findIndex(x=>x.id===snap.id);
+          if (!snap.value) { if(idx>-1) trip.days.splice(idx,1); }
+          else if(idx>-1) trip.days[idx]=deepClone(snap.value); else trip.days.push(deepClone(snap.value));
+          trip.days.sort((x,y)=>(x._order??0)-(y._order??0));
+        }
+      }
+      if (deletedIds.size) workspace.trips = workspace.trips.filter(t => !deletedIds.has(t.id));
+      if (conflicts) showToast(`⚠️ 偵測到 ${conflicts} 項同時修改；已先合併雲端，再保留本機待同步版本`);
     }
 
     async function flushPendingCloudPushNow() {
       clearTimeout(syncDebounceTimer);
-      await flushImageUploadQueue();
-      const slices = Array.from(pendingSyncSlices); const deletedTrips = Array.from(deletedTripIdsQueue);
-      if (!slices.length && !deletedTrips.length) return;
-      slices.forEach(s => pendingSyncSlices.delete(s)); deletedTrips.forEach(id => deletedTripIdsQueue.delete(id)); persistSyncState();
+      flushImageUploadQueue().catch(() => {});
+      if (!initialPullDone) { setSyncBadge('syncing', '☁️ 等待首次雲端讀取'); return false; }
+      let slices = Array.from(pendingSyncSlices), deletedTrips = Array.from(deletedTripIdsQueue);
+      if (!slices.length && !deletedTrips.length) return true;
       activeSyncCount++; setSyncBadge('syncing', '🔄 同步中');
       try {
+        const beforeRes = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json?t=${Date.now()}`, { method:'GET' }, 1, 10000);
+        const cloudBefore = Number(await beforeRes.json()) || 0;
+        if (cloudBefore > lastCloudPullAt) {
+          const rebased = await pullWorkspaceFromCloud(true, { skipFlush:true, preservePending:true });
+          if (!rebased) throw new Error('Cloud rebase deferred');
+          slices = Array.from(pendingSyncSlices); deletedTrips = Array.from(deletedTripIdsQueue);
+        }
+
+        slices.forEach(x=>pendingSyncSlices.delete(x)); deletedTrips.forEach(x=>deletedTripIdsQueue.delete(x)); persistSyncState();
         const updates = { 'workspace/updatedAt': { '.sv': 'timestamp' } };
         deletedTrips.forEach(delId => {
-          updates[`workspace/tripsMeta/${delId}`] = null; updates[`workspace/tripsPrepMap/${delId}`] = null; updates[`workspace/tripsDays/${delId}`] = null;
+          updates[`workspace/tripsMeta/${delId}`] = null;
+          updates[`workspace/tripsPrepMap/${delId}`] = null;
+          updates[`workspace/tripsDays/${delId}`] = null;
         });
         slices.forEach(rawSlice => {
-          const [tripId, slice, childId] = rawSlice.split('::'); const trip = workspace.trips.find(t => t.id === tripId); if (!trip) return;
-          if (slice === 'ALL' || slice === 'META') updates[`workspace/tripsMeta/${trip.id}`] = { id:trip.id, name:trip.name, defaultRegion:trip.defaultRegion, rates:trip.rates, quickInfo:trip.quickInfo, standaloneTickets:trip.standaloneTickets, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} };
+          const [tripId, slice] = rawSlice.split('::');
+          const trip = workspace.trips.find(t => t.id === tripId); if (!trip) return;
+          const versionToken = `${TAB_SYNC_ID}:${localEditSeq}`;
+          const fullMeta = { id:trip.id, name:trip.name, defaultRegion:trip.defaultRegion, rates:trip.rates, quickInfo:trip.quickInfo, standaloneTickets:trip.standaloneTickets, _version:trip._version||versionToken, _coreVersion:trip._coreVersion||versionToken, _ratesVersion:trip._ratesVersion||versionToken, _quickVersion:trip._quickVersion||versionToken, _ticketsVersion:trip._ticketsVersion||versionToken, _updatedAt:{'.sv':'timestamp'} };
+          if (slice === 'ALL' || slice === 'META') updates[`workspace/tripsMeta/${trip.id}`] = fullMeta;
+          else if (slice === 'META_CORE') {
+            updates[`workspace/tripsMeta/${trip.id}/id`] = trip.id; updates[`workspace/tripsMeta/${trip.id}/name`] = trip.name; updates[`workspace/tripsMeta/${trip.id}/defaultRegion`] = trip.defaultRegion; updates[`workspace/tripsMeta/${trip.id}/_coreVersion`] = trip._coreVersion||versionToken; updates[`workspace/tripsMeta/${trip.id}/_updatedAt`] = {'.sv':'timestamp'};
+          } else if (slice === 'META_RATES') { updates[`workspace/tripsMeta/${trip.id}/rates`] = trip.rates; updates[`workspace/tripsMeta/${trip.id}/_ratesVersion`] = trip._ratesVersion||versionToken; }
+          else if (slice === 'META_QUICK') { updates[`workspace/tripsMeta/${trip.id}/quickInfo`] = trip.quickInfo; updates[`workspace/tripsMeta/${trip.id}/_quickVersion`] = trip._quickVersion||versionToken; }
+          else if (slice === 'META_TICKETS') { updates[`workspace/tripsMeta/${trip.id}/standaloneTickets`] = trip.standaloneTickets; updates[`workspace/tripsMeta/${trip.id}/_ticketsVersion`] = trip._ticketsVersion||versionToken; }
           if (slice === 'ALL') {
-            const prepMap = {}; trip.prep.forEach((p, idx) => { prepMap[p.id] = { ...p, _order:idx, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} }; }); updates[`workspace/tripsPrepMap/${trip.id}`] = prepMap;
-            const daysMap = {}; trip.days.forEach((d, idx) => { const itemsMap={}; (d.items||[]).forEach((item,itemIdx)=>{itemsMap[item.id]={...item,_order:itemIdx,_version:localEditSeq,_updatedAt:{'.sv':'timestamp'}};}); daysMap[d.id] = { ...d, items:itemsMap, _order:idx, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} }; }); updates[`workspace/tripsDays/${trip.id}`] = daysMap;
+            const prepMap={}; trip.prep.forEach((item,idx)=>{prepMap[item.id]={...item,_order:idx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};}); updates[`workspace/tripsPrepMap/${trip.id}`]=prepMap;
+            const daysMap={}; trip.days.forEach((day,idx)=>{const itemsMap={};(day.items||[]).forEach((item,itemIdx)=>{itemsMap[item.id]={...item,_order:itemIdx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};});daysMap[day.id]={...day,items:itemsMap,_order:idx,_version:day._version||versionToken,_updatedAt:{'.sv':'timestamp'}};}); updates[`workspace/tripsDays/${trip.id}`]=daysMap;
           } else if (slice === 'PREP') {
-            trip.prep.forEach((p, idx) => { updates[`workspace/tripsPrepMap/${trip.id}/${p.id}`] = { ...p, _order:idx, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} }; });
+            trip.prep.forEach((item,idx)=>{updates[`workspace/tripsPrepMap/${trip.id}/${item.id}`]={...item,_order:idx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};});
           } else if (slice.startsWith('PREP_ITEM:')) {
-            const pId = slice.slice(10), idx = trip.prep.findIndex(p => p.id === pId); updates[`workspace/tripsPrepMap/${trip.id}/${pId}`] = idx > -1 ? { ...trip.prep[idx], _order:idx, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} } : null;
+            const id=slice.slice(10), idx=trip.prep.findIndex(x=>x.id===id); updates[`workspace/tripsPrepMap/${trip.id}/${id}`]=idx>-1?{...trip.prep[idx],_order:idx,_version:trip.prep[idx]._version||versionToken,_updatedAt:{'.sv':'timestamp'}}:null;
           } else if (slice.startsWith('DAY_ITEM:')) {
-            const [, dId, itemId] = slice.split(':'); const dIdx = trip.days.findIndex(d => d.id === dId); const day = trip.days[dIdx]; const item = day?.items.find(x => x.id === itemId);
-            updates[`workspace/tripsDays/${trip.id}/${dId}/items/${itemId}`] = item ? { ...item, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} } : null;
+            const [,dayId,itemId]=slice.split(':'), day=trip.days.find(x=>x.id===dayId), idx=day?.items.findIndex(x=>x.id===itemId)??-1, item=idx>-1?day.items[idx]:null;
+            updates[`workspace/tripsDays/${trip.id}/${dayId}/items/${itemId}`]=item?{...item,_order:idx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}}:null;
           } else if (slice.startsWith('DAY:')) {
-            const dId = slice.slice(4), idx = trip.days.findIndex(d => d.id === dId); if(idx>-1){const d=trip.days[idx],itemsMap={};(d.items||[]).forEach((item,itemIdx)=>{itemsMap[item.id]={...item,_order:itemIdx,_version:localEditSeq,_updatedAt:{'.sv':'timestamp'}};});updates[`workspace/tripsDays/${trip.id}/${dId}`]={...d,items:itemsMap,_order:idx,_version:localEditSeq,_updatedAt:{'.sv':'timestamp'}};}else updates[`workspace/tripsDays/${trip.id}/${dId}`]=null;
+            const id=slice.slice(4), idx=trip.days.findIndex(x=>x.id===id);
+            if(idx>-1){const day=trip.days[idx],itemsMap={};(day.items||[]).forEach((item,itemIdx)=>{itemsMap[item.id]={...item,_order:itemIdx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};});updates[`workspace/tripsDays/${trip.id}/${id}`]={...day,items:itemsMap,_order:idx,_version:day._version||versionToken,_updatedAt:{'.sv':'timestamp'}};} else updates[`workspace/tripsDays/${trip.id}/${id}`]=null;
           }
         });
         await fetchWithRetry(`${FIREBASE_BASE_URL}/.json`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(updates) }, 3, 20000);
-        const tsRes = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json`, { method:'GET' }, 1, 10000);
-        workspace.updatedAt = Number(await tsRes.json()) || Math.max(Number(workspace.updatedAt)||0, Date.now());
-        persistWorkspaceLocal(); syncRetryAttempt = 0; setSyncBadge('', '☁️ 雙人已同步');
+        const tsRes=await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json`,{method:'GET'},1,10000);
+        const serverTs=Number(await tsRes.json())||Date.now(); workspace.updatedAt=serverTs; lastCloudPullAt=serverTs; localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(serverTs));
+        persistWorkspaceLocal(); syncRetryAttempt=0; setSyncBadge('', '☁️ 雙人已同步'); return true;
       } catch (err) {
-        slices.forEach(s => pendingSyncSlices.add(s)); deletedTrips.forEach(id => deletedTripIdsQueue.add(id)); persistSyncState();
-        setSyncBadge('error', '⚠️ 離線暫存'); scheduleSyncRetry();
-      } finally { activeSyncCount = Math.max(0, activeSyncCount - 1); }
+        slices.forEach(x=>pendingSyncSlices.add(x)); deletedTrips.forEach(x=>deletedTripIdsQueue.add(x)); persistSyncState();
+        setSyncBadge('error','⚠️ 離線暫存'); scheduleSyncRetry(); return false;
+      } finally { activeSyncCount=Math.max(0,activeSyncCount-1); }
     }
 
     function flushPendingCloudPush() {
@@ -2816,51 +3055,58 @@
     }
 
     function saveWorkspace(slices = 'ALL', immediate = false, targetTripId = null) {
-      localEditSeq++; workspace.updatedAt = Math.max(Date.now(), (Number(workspace.updatedAt)||0) + 1);
-      const arr = Array.isArray(slices) ? slices : [slices];
-      if (arr.includes('ALL') && !targetTripId) workspace.trips.forEach(t => pendingSyncSlices.add(`${t.id}::ALL`));
-      else { const tId = targetTripId || getActiveTrip().id; arr.forEach(slice => pendingSyncSlices.add(`${tId}::${slice}`)); }
+      localEditSeq++; workspace.updatedAt=Math.max(Date.now(),(Number(workspace.updatedAt)||0)+1);
+      const arr=Array.isArray(slices)?slices:[slices], token=`${TAB_SYNC_ID}:${localEditSeq}`;
+      if(arr.includes('ALL')&&!targetTripId) workspace.trips.forEach(t=>{markLocalSliceVersion(t,'ALL',token);pendingSyncSlices.add(`${t.id}::ALL`);});
+      else { const tripId=targetTripId||getActiveTrip().id, trip=workspace.trips.find(t=>t.id===tripId); arr.filter(Boolean).forEach(slice=>{markLocalSliceVersion(trip,slice,token);pendingSyncSlices.add(`${tripId}::${slice}`);}); }
       persistWorkspaceLocal(); updateTicketsNavBadge(); persistSyncState(); clearTimeout(syncDebounceTimer);
-      if (immediate) return flushPendingCloudPush();
-      syncDebounceTimer = setTimeout(flushPendingCloudPush, 350);
+      if(!initialPullDone){setSyncBadge('syncing','☁️ 等待首次雲端讀取');return Promise.resolve(false);}
+      if(immediate)return flushPendingCloudPush(); syncDebounceTimer=setTimeout(flushPendingCloudPush,350); return Promise.resolve(true);
     }
 
-    async function pullWorkspaceFromCloud(forceOverride = false) {
+    async function pullWorkspaceFromCloud(forceOverride = false, options = {}) {
+      const { skipFlush=false, preservePending=false } = options;
       if (pullInFlight) return pullInFlight;
-      pullInFlight = (async () => {
+      if (hasActiveDraft()) { setSyncBadge('error','✏️ 編輯完成後再套用雲端更新'); return false; }
+      if(!skipFlush){
         await flushPendingCloudPush();
-        const seqAtStart = localEditSeq, localTs = Number(workspace.updatedAt) || 0;
-        try {
-          const tsRes = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json?t=${Date.now()}`, { method:'GET' }, 1, 10000);
-          const cloudTs = Number(await tsRes.json()) || 0;
-          if (!forceOverride && cloudTs > 0 && cloudTs <= localTs) { setSyncBadge('', '☁️ 雙人已同步'); return; }
-          const [metaRes, prepRes, daysRes] = await Promise.all([
-            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsMeta.json?t=${Date.now()}`, {method:'GET'}, 1, 15000),
-            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsPrepMap.json?t=${Date.now()}`, {method:'GET'}, 1, 15000),
-            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsDays.json?t=${Date.now()}`, {method:'GET'}, 1, 15000)
+        if(initialPullDone&&(pendingSyncSlices.size||deletedTripIdsQueue.size)){setSyncBadge('error','⚠️ 有未上傳修改，暫停套用雲端');return false;}
+      }
+      if (pullInFlight) return pullInFlight;
+      pullInFlight=(async()=>{
+        const seqAtStart=localEditSeq, localTs=Number(workspace.updatedAt)||0, previousCloudTs=lastCloudPullAt;
+        const shouldPreserve=preservePending||!initialPullDone||pendingSyncSlices.size>0||deletedTripIdsQueue.size>0;
+        const snapshots=shouldPreserve?capturePendingSnapshots():[], deletedIds=new Set(deletedTripIdsQueue);
+        try{
+          const tsRes=await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json?t=${Date.now()}`,{method:'GET'},1,10000); const cloudTs=Number(await tsRes.json())||0;
+          if(!forceOverride&&initialPullDone&&cloudTs>0&&cloudTs<=lastCloudPullAt){setSyncBadge('','☁️ 雙人已同步');return true;}
+          const [metaRes,prepRes,daysRes]=await Promise.all([
+            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsMeta.json?t=${Date.now()}`,{method:'GET'},1,15000),
+            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsPrepMap.json?t=${Date.now()}`,{method:'GET'},1,15000),
+            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsDays.json?t=${Date.now()}`,{method:'GET'},1,15000)
           ]);
-          const [tripsMeta, tripsPrepMap, tripsDays] = await Promise.all([metaRes.json(), prepRes.json(), daysRes.json()]);
-          if (!tripsMeta || typeof tripsMeta !== 'object') { workspace.updatedAt = cloudTs || localTs; saveWorkspace('ALL', true); return; }
-          if (localEditSeq !== seqAtStart || hasActiveDraft()) { setSyncBadge('error', '✏️ 已保留本機編輯；稍後再套用雲端更新'); return; }
-          const currentActiveId = workspace.activeTripId;
-          const rebuiltTrips = Object.values(tripsMeta).filter(Boolean).map(meta => {
-            const prepMap = tripsPrepMap?.[meta.id] || {};
-            const daysMap = tripsDays?.[meta.id] || {};
-            const cloudPrep = Object.values(prepMap).filter(Boolean).sort((a,b)=>(a._order??0)-(b._order??0));
-            const cloudDays = Object.values(daysMap).filter(Boolean).sort((a,b)=>(a._order??0)-(b._order??0)).map(day => {
-              if (day.items && !Array.isArray(day.items)) day.items = Object.values(day.items).filter(Boolean).sort((a,b)=>(a._order??0)-(b._order??0));
-              return day;
-            });
-            if (!cloudDays.length) showToast(`⚠️ 「${String(meta.name || '旅程')}」雲端缺少日程，已保留為空白而沒有套用其他旅程資料`);
-            return { ...meta, standaloneTickets:Array.isArray(meta.standaloneTickets)?meta.standaloneTickets:[], quickInfo:Array.isArray(meta.quickInfo)?meta.quickInfo:deepClone(DEFAULT_QUICK_INFO), prep:cloudPrep, days:cloudDays };
+          const [tripsMeta,tripsPrepMap,tripsDays]=await Promise.all([metaRes.json(),prepRes.json(),daysRes.json()]);
+          if(localEditSeq!==seqAtStart&&!shouldPreserve){setSyncBadge('error','✏️ 已保留本機編輯；稍後再套用雲端更新');return false;}
+          initialPullDone=true; lastCloudPullAt=cloudTs; localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(cloudTs));
+          if(!tripsMeta||typeof tripsMeta!=='object'){
+            workspace.updatedAt=cloudTs||localTs; persistWorkspaceLocal(); if(!pendingSyncSlices.size&&!deletedTripIdsQueue.size) saveWorkspace('ALL'); return true;
+          }
+          const currentActiveId=workspace.activeTripId;
+          const rebuiltTrips=Object.values(tripsMeta).filter(Boolean).map(meta=>{
+            const prepMap=tripsPrepMap?.[meta.id]||{}, daysMap=tripsDays?.[meta.id]||{};
+            const cloudPrep=Object.values(prepMap).filter(Boolean).sort((x,y)=>(x._order??0)-(y._order??0));
+            const cloudDays=Object.values(daysMap).filter(Boolean).sort((x,y)=>(x._order??0)-(y._order??0)).map(day=>{day.items=day.items?(Array.isArray(day.items)?day.items:Object.values(day.items).filter(Boolean).sort((x,y)=>(x._order??0)-(y._order??0))):[];return day;});
+            return {...meta,standaloneTickets:Array.isArray(meta.standaloneTickets)?meta.standaloneTickets:[],quickInfo:Array.isArray(meta.quickInfo)?meta.quickInfo:deepClone(DEFAULT_QUICK_INFO),prep:cloudPrep,days:cloudDays};
           });
-          if (!rebuiltTrips.length) return;
-          workspace = { updatedAt:cloudTs || localTs, activeTripId:rebuiltTrips.some(t=>t.id===currentActiveId)?currentActiveId:rebuiltTrips[0].id, trips:rebuiltTrips };
-          normalizeAllTripsData(); extractInlineBase64FromWorkspace(workspace, true); persistWorkspaceLocal();
-          if (!hasActiveDraft()) renderActiveViewOnly(); else setSyncBadge('error', '✏️ 雲端更新待編輯完成');
-          setSyncBadge('', '☁️ 雙人已同步');
-        } catch (err) { setSyncBadge('error', '⚠️ 連線異常'); }
-      })().finally(() => { pullInFlight = null; });
+          if(!rebuiltTrips.length)return false;
+          workspace={updatedAt:cloudTs||localTs,activeTripId:rebuiltTrips.some(t=>t.id===currentActiveId)?currentActiveId:rebuiltTrips[0].id,trips:rebuiltTrips};
+          if(shouldPreserve)applyPendingSnapshots(snapshots,deletedIds,previousCloudTs);
+          normalizeAllTripsData(); extractInlineBase64FromWorkspace(workspace,true); persistWorkspaceLocal(); renderActiveViewOnly();
+          setSyncBadge(pendingSyncSlices.size||deletedTripIdsQueue.size?'syncing':'',pendingSyncSlices.size||deletedTripIdsQueue.size?'🔄 已合併，等待上傳':'☁️ 雙人已同步');
+          if(pendingSyncSlices.size||deletedTripIdsQueue.size)setTimeout(flushPendingCloudPush,0);
+          return true;
+        }catch(err){setSyncBadge('error','⚠️ 連線異常');return false;}
+      })().finally(()=>{pullInFlight=null;});
       return pullInFlight;
     }
 
@@ -2875,7 +3121,6 @@
       if (document.visibilityState === 'visible') {
         pullWorkspaceFromCloud(false);
         const lb = $('mediaLightbox');
-      const requestToken = ++lightboxRequestToken;
         if (lb.classList.contains('open') && lb.classList.contains('qr-mode')) requestScannerWakeLock();
       } else {
         releaseScannerWakeLock();
@@ -2888,22 +3133,38 @@
 
     // ================= 6. Unified Modal & Lightbox Controls =================
     let lastModalFocus = null;
+    function restoreFocusAfterModal(modal) {
+      const target = modal?._returnFocus || lastModalFocus;
+      modal._returnFocus = null;
+      if (target && document.contains(target) && typeof target.focus === 'function') requestAnimationFrame(() => target.focus({ preventScroll:true }));
+    }
+    function closeModalElement(modal) {
+      if (!modal) return;
+      if (modal.id === 'appDialogModal' && typeof modal._cancelDialog === 'function') { modal._cancelDialog(); return; }
+      modal.classList.remove('open');
+      if (modal.id === 'quickInfoModal') editingQuickInfo = false;
+      restoreFocusAfterModal(modal);
+    }
     document.querySelectorAll('.modal-backdrop').forEach(modal => {
       modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.tabIndex = -1;
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) { modal.classList.remove('open'); if (modal.id === 'quickInfoModal') editingQuickInfo = false; }
-      });
+      new MutationObserver(() => {
+        if (modal.classList.contains('open') && !modal._returnFocus) {
+          modal._returnFocus = document.activeElement;
+          requestAnimationFrame(() => { if (!modal.contains(document.activeElement)) (modal.querySelector('button,input,select,textarea,a[href]') || modal).focus(); });
+        }
+      }).observe(modal, { attributes:true, attributeFilter:['class'] });
+      modal.addEventListener('click', e => { if (e.target === modal) closeModalElement(modal); });
     });
 
     document.addEventListener('click', (e) => {
       const closeTarget = e.target.closest('[data-close-modal]');
-      if (closeTarget) { const modal = $(closeTarget.dataset.closeModal); modal?.classList.remove('open'); if (modal?.id === 'quickInfoModal') editingQuickInfo = false; }
+      if (closeTarget) closeModalElement($(closeTarget.dataset.closeModal));
     });
 
     document.addEventListener('keydown', (e) => {
       const modal = Array.from(document.querySelectorAll('.modal-backdrop.open, .media-lightbox.open')).pop();
       if (!modal) return;
-      if (e.key === 'Escape') { e.preventDefault(); if (modal.id === 'mediaLightbox') closeMediaLightbox(); else { modal.classList.remove('open'); if (modal.id === 'quickInfoModal') editingQuickInfo = false; } return; }
+      if (e.key === 'Escape') { e.preventDefault(); if (modal.id === 'mediaLightbox') closeMediaLightbox(); else closeModalElement(modal); return; }
       if (e.key === 'Tab') {
         const focusable = Array.from(modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'));
         if (!focusable.length) { e.preventDefault(); modal.focus(); return; }
@@ -2915,10 +3176,18 @@
 
     function showAppDialog({ title='確認', message='', inputValue=null, confirmText='確定' } = {}) {
       return new Promise(resolve => {
-        const modal=$('appDialogModal'), input=$('appDialogInput'); $('appDialogTitle').textContent=title; $('appDialogMessage').textContent=message; $('appDialogConfirmBtn').textContent=confirmText;
+        const modal=$('appDialogModal'), input=$('appDialogInput');
+        lastModalFocus=document.activeElement; modal._returnFocus=lastModalFocus;
+        $('appDialogTitle').textContent=title; $('appDialogMessage').textContent=message; $('appDialogConfirmBtn').textContent=confirmText;
         input.style.display=inputValue===null?'none':'block'; input.value=inputValue ?? '';
-        const finish = value => { modal.classList.remove('open'); $('appDialogConfirmBtn').onclick=null; $('appDialogCancelBtn').onclick=null; resolve(value); };
-        $('appDialogConfirmBtn').onclick=()=>finish(inputValue===null?true:input.value.trim()); $('appDialogCancelBtn').onclick=()=>finish(inputValue===null?false:null);
+        let settled=false;
+        const finish = value => {
+          if(settled)return; settled=true; modal.classList.remove('open'); modal._cancelDialog=null;
+          $('appDialogConfirmBtn').onclick=null; $('appDialogCancelBtn').onclick=null; restoreFocusAfterModal(modal); resolve(value);
+        };
+        modal._cancelDialog=()=>finish(inputValue===null?false:null);
+        $('appDialogConfirmBtn').onclick=()=>finish(inputValue===null?true:input.value.trim());
+        $('appDialogCancelBtn').onclick=modal._cancelDialog;
         modal.classList.add('open'); requestAnimationFrame(()=> (inputValue===null?$('appDialogConfirmBtn'):input).focus());
       });
     }
@@ -2942,7 +3211,9 @@
     }
 
     async function openMediaLightbox(refOrSrc, caption = '', isQrMode = false) {
+      const requestToken = ++lightboxRequestToken;
       const lb = $('mediaLightbox');
+      lb._returnFocus = document.activeElement;
       lb.classList.toggle('qr-mode', Boolean(isQrMode));
       $('mediaLightboxCaption').textContent = caption || (isQrMode ? '電子門票 QR Code' : '圖片預覽');
       $('mediaLightboxHint').style.display = isQrMode ? 'block' : 'none';
@@ -2957,8 +3228,10 @@
 
     function closeMediaLightbox() {
       lightboxRequestToken++;
-      $('mediaLightbox').classList.remove('open', 'qr-mode');
+      const lb = $('mediaLightbox');
+      lb.classList.remove('open', 'qr-mode');
       releaseScannerWakeLock();
+      restoreFocusAfterModal(lb);
     }
 
     $('mediaLightbox').addEventListener('click', (e) => {
@@ -3017,7 +3290,7 @@
       } else if (currentTabId === 'view-weather') {
         const activeDay = trip.days.find(d => d.id === selectedDayId) || trip.days[0];
         const targetReg = activeDay?.region || selectedWeatherRegion;
-        renderWeatherPage(targetReg === 'hongkong' ? 'fukuoka' : targetReg);
+        renderWeatherPage(targetReg);
       } else if (currentTabId === 'view-fx') {
         updateFxFullPage();
       }
@@ -3089,7 +3362,7 @@
           item.body = $(`qi-body-${idx}`)?.value.trim() || '';
         });
         editingQuickInfo = false;
-        saveWorkspace('META');
+        saveWorkspace('META_QUICK');
         renderQuickInfoModal();
         showToast('常用資料已更新並同步！');
       }
@@ -3131,7 +3404,7 @@
       if (b64) {
         const imgRef = storeImageAsset(b64, true);
         getActiveTrip().standaloneTickets.unshift({ id: 'tk-' + Date.now(), label, data: imgRef, used: false });
-        saveWorkspace('META');
+        saveWorkspace('META_TICKETS');
         $('addTicketModal').classList.remove('open');
         renderTicketsPage();
         showToast('🎟️ 門票 QR Code 已儲存！');
@@ -3222,7 +3495,7 @@
       } else if (action === 'toggle-used') {
         if (kind === 'STANDALONE') {
           const tk = trip.standaloneTickets.find(t => t.id === targetId);
-          if (tk) { tk.used = !tk.used; saveWorkspace('META'); }
+          if (tk) { tk.used = !tk.used; saveWorkspace('META_TICKETS'); }
         } else if (kind === 'SPOT') {
           const spot = trip.days.find(d => d.id === dayId)?.items.find(s => s.id === targetId);
           const qr = spot?.qrs?.find(q => q.id === qrId); if (qr) { qr.used = !qr.used; saveWorkspace(`DAY_ITEM:${dayId}:${targetId}`); }
@@ -3234,12 +3507,13 @@
       } else if (action === 'delete' && kind === 'STANDALONE') {
         const idx = trip.standaloneTickets.findIndex(t => t.id === targetId);
         if (idx > -1) {
-          const [removed] = trip.standaloneTickets.splice(idx, 1);
-          saveWorkspace('META');
+          const tripId=trip.id, [removed] = trip.standaloneTickets.splice(idx, 1);
+          saveWorkspace('META_TICKETS');
           renderTicketsPage();
           showToast('已刪除門票 QR', () => {
-            trip.standaloneTickets.splice(idx, 0, removed);
-            saveWorkspace('META');
+            const latestTrip=workspace.trips.find(t=>t.id===tripId); if(!latestTrip||latestTrip.standaloneTickets.some(t=>t.id===removed.id))return;
+            latestTrip.standaloneTickets.splice(Math.min(idx,latestTrip.standaloneTickets.length),0,removed);
+            saveWorkspace('META_TICKETS',false,tripId);
             renderTicketsPage();
           });
         }
@@ -3304,7 +3578,7 @@
       if (!Number.isFinite(jVal) || jVal <= 0 || jVal > 1000 || !Number.isFinite(kVal) || kVal <= 0 || kVal > 1000) return showToast('⚠️ 請輸入大於 0 的有效匯率數字');
       trip.rates.JPY = jVal;
       trip.rates.KRW = kVal;
-      saveWorkspace('META');
+      saveWorkspace('META_RATES');
       updateFxFullPage();
       $('fxRateModal').classList.remove('open');
       showToast('匯率已更新並同步至購物清單！');
@@ -3320,7 +3594,7 @@
           img.onload = () => {
             try {
               const canvas = document.createElement('canvas');
-              const maxW = isQrCode ? 1200 : 1400, maxPixels = isQrCode ? 12_000_000 : 8_000_000;
+              const maxW = isQrCode ? 800 : 1400, maxPixels = isQrCode ? 4_000_000 : 8_000_000;
               let scale = Math.min(1, maxW / img.width, Math.sqrt(maxPixels / Math.max(1, img.width * img.height)));
               canvas.width = Math.max(1, Math.round(img.width * scale)); canvas.height = Math.max(1, Math.round(img.height * scale));
               const ctx = canvas.getContext('2d'); if (!ctx) return resolve(null);
@@ -3333,6 +3607,12 @@
         };
         reader.onerror = () => resolve(null); reader.readAsDataURL(file);
       });
+    }
+
+    async function compressFilesSequential(files, isQrCode = false) {
+      const results = [];
+      for (const file of Array.from(files || [])) results.push(await compressImageToDataUrl(file, isQrCode));
+      return results;
     }
 
     // ================= 12. Itinerary & Map =================
@@ -3359,9 +3639,9 @@
       currentMapQueryText = searchTerm;
       const encoded = encodeURIComponent(searchTerm);
 
-      $('liveMapFrame').dataset.src = `https://maps.google.com/maps?q=${encoded}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-      $('liveMapFrame').src = 'about:blank';
-      $('loadMapPreviewBtn').style.display = 'block';
+      const mapSrc = `https://maps.google.com/maps?q=${encoded}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      $('liveMapFrame').dataset.src = mapSrc;
+      if ($('liveMapFrame').src !== mapSrc) $('liveMapFrame').src = mapSrc;
       $('externalGoogleMapLink').href = `https://www.google.com/maps/search/?api=1&query=${encoded}`;
 
       const nLink = $('externalNaverMapLink');
@@ -3381,7 +3661,6 @@
       $('mapLocSub').textContent = subText || searchTerm;
     }
 
-    $('loadMapPreviewBtn').addEventListener('click', () => { const frame=$('liveMapFrame'); if (frame.dataset.src) { frame.src=frame.dataset.src; $('loadMapPreviewBtn').style.display='none'; } });
 
     function launchUberWithDestination(destText) {
       const cleanDest = (destText || '').trim();
@@ -3480,6 +3759,7 @@
               <option value="tokyo" ${day.region === 'tokyo' ? 'selected' : ''}>🇯🇵 東京</option>
               <option value="osaka" ${day.region === 'osaka' ? 'selected' : ''}>🇯🇵 大阪</option>
               <option value="seoul" ${day.region === 'seoul' ? 'selected' : ''}>🇰🇷 首爾</option>
+              <option value="hongkong" ${day.region === 'hongkong' ? 'selected' : ''}>🇭🇰 香港</option>
             </select>
             <button type="button" class="btn-cancel" data-it-action="cancel-header">取消</button>
             <button type="button" class="btn-confirm" data-it-action="save-header">確定</button>
@@ -3525,6 +3805,7 @@
 
       const moveDayOptions = trip.days.filter(d => d.id !== day.id).map(d => `<option value="${d.id}">${escapeHtml(d.badge)}</option>`).join('');
 
+      const visibleSpotIds = day.items.filter(spot => editingSpotId === spot.id || dayTagFilter === 'ALL' || spot.tag === dayTagFilter).map(spot => spot.id);
       let cardsHtml = '';
       day.items.forEach((spot, spotIdx) => {
         if (editingSpotId !== spot.id && dayTagFilter !== 'ALL' && spot.tag !== dayTagFilter) return;
@@ -3640,8 +3921,8 @@
                   <select class="move-day-select" data-it-change="move-day" aria-label="移動行程至其他天">
                     <option value="">移至日期…</option>${moveDayOptions}
                   </select>
-                  <button type="button" class="mini-btn" ${spotIdx === 0 ? 'disabled' : ''} data-it-action="move-up">↑</button>
-                  <button type="button" class="mini-btn" ${spotIdx === day.items.length - 1 ? 'disabled' : ''} data-it-action="move-down">↓</button>
+                  <button type="button" class="mini-btn" ${visibleSpotIds.indexOf(spot.id) <= 0 ? 'disabled' : ''} data-it-action="move-up">↑</button>
+                  <button type="button" class="mini-btn" ${visibleSpotIds.indexOf(spot.id) >= visibleSpotIds.length - 1 ? 'disabled' : ''} data-it-action="move-down">↓</button>
                   <button type="button" class="mini-btn" data-it-action="edit-spot">編輯</button>
                   <button type="button" class="mini-btn del" data-it-action="delete-spot">刪除</button>
                 </div>
@@ -3784,18 +4065,21 @@
         if (targetVisibleIndex >= 0 && targetVisibleIndex < visibleIds.length) {
           const otherIndex = day.items.findIndex(x => x.id === visibleIds[targetVisibleIndex]), currentIndex = day.items.findIndex(x => x.id === spot.id);
           [day.items[currentIndex], day.items[otherIndex]] = [day.items[otherIndex], day.items[currentIndex]];
-          saveWorkspace(`DAY:${day.id}`); renderSingleDayItinerary();
+          day.items.forEach((item,idx)=>item._order=idx);
+          saveWorkspace(day.items.map(item=>`DAY_ITEM:${day.id}:${item.id}`)); renderSingleDayItinerary();
         }
       } else if (action === 'delete-spot' && spot) {
         const delIdx = day.items.findIndex(s => s.id === spot.id);
         if (delIdx > -1) {
           const [removed] = day.items.splice(delIdx, 1);
-          saveWorkspace(`DAY:${day.id}`);
+          day.items.forEach((item,idx)=>item._order=idx);
+          saveWorkspace([`DAY_ITEM:${day.id}:${removed.id}`,...day.items.map(item=>`DAY_ITEM:${day.id}:${item.id}`)]);
           renderDayNavStrip(false);
           renderSingleDayItinerary();
           showToast(`已刪除「${removed.title}」`, () => {
             const latestTrip=getActiveTrip(), latestDay=latestTrip.days.find(d=>d.id===day.id); if(latestDay && !latestDay.items.some(x=>x.id===removed.id)) latestDay.items.splice(Math.min(delIdx,latestDay.items.length),0,removed);
-            saveWorkspace(`DAY:${day.id}`);
+            latestDay.items.forEach((item,idx)=>item._order=idx);
+            saveWorkspace(latestDay.items.map(item=>`DAY_ITEM:${latestDay.id}:${item.id}`));
             renderDayNavStrip(false);
             renderSingleDayItinerary();
           });
@@ -3830,7 +4114,8 @@
           if (idx > -1) {
             const [moved] = day.items.splice(idx, 1);
             toDay.items.push(moved);
-            saveWorkspace([`DAY:${day.id}`, `DAY:${toDay.id}`]);
+            day.items.forEach((item,i)=>item._order=i); toDay.items.forEach((item,i)=>item._order=i);
+            saveWorkspace([`DAY_ITEM:${day.id}:${moved.id}`,...day.items.map(item=>`DAY_ITEM:${day.id}:${item.id}`),...toDay.items.map(item=>`DAY_ITEM:${toDay.id}:${item.id}`)]);
             renderDayNavStrip(false);
             renderSingleDayItinerary();
             showToast(`已移至 ${toDay.badge} (${toDay.shortDate || toDay.date})`);
@@ -3956,6 +4241,18 @@
       } else proxyNoteEl.style.display = 'none';
     }
 
+    function matchesShopFilter(item) {
+      if (shopFilterMode === 'UNDONE') return !item.done;
+      if (shopFilterMode === 'TAX_REFUND') return Number(item.taxRefund) > 0 || Boolean(item.taxCompany);
+      if (shopFilterMode === 'PROXY_UNPAID') return item.category === '代購' && !item.proxyPaid;
+      if (shopFilterMode === 'ME') return item.payer !== '旅伴';
+      if (shopFilterMode === 'PARTNER') return item.payer === '旅伴';
+      if (shopFilterMode === 'CARD') return item.payment !== '現金';
+      if (shopFilterMode === 'CASH') return item.payment === '現金';
+      if (shopFilterMode.startsWith('TAG:')) return item.category === shopFilterMode.slice(4);
+      return true;
+    }
+
     function renderPrepList() {
       const trip = getActiveTrip();
       const container = $('prepList');
@@ -3964,19 +4261,10 @@
       updateShoppingBudgetSummary();
 
       let visibleCount = 0;
+      const visiblePrepIds = trip.prep.filter(item => editingPrepId === item.id || matchesShopFilter(item)).map(item => item.id);
 
       patchContainerHtml(container, trip.prep.map((item, idx) => {
-        if (editingPrepId !== item.id) {
-          if (shopFilterMode === 'UNDONE' && item.done) return '';
-          if (shopFilterMode === 'TAX_REFUND' && !(Number(item.taxRefund) > 0 || item.taxCompany)) return '';
-          if (shopFilterMode === 'PROXY_UNPAID' && !(item.category === '代購' && !item.proxyPaid)) return '';
-          if (shopFilterMode === 'ME' && item.payer === '旅伴') return '';
-          if (shopFilterMode === 'PARTNER' && item.payer !== '旅伴') return '';
-          if (shopFilterMode === 'CARD' && item.payment === '現金') return '';
-          if (shopFilterMode === 'CASH' && item.payment !== '現金') return '';
-          if (shopFilterMode.startsWith('TAG:') && item.category !== shopFilterMode.slice(4)) return '';
-        }
-
+        if (editingPrepId !== item.id && !matchesShopFilter(item)) return '';
         visibleCount++;
         if (editingPrepId === item.id) {
           const imgDrafts = tempPrepImgDrafts[item.id] || [];
@@ -4033,7 +4321,7 @@
                 </div>
                 <div class="form-field-group">
                   <span class="form-sublabel">🧾 退稅金額（自動扣減，支援算式）</span>
-                  <input type="text" inputmode="decimal" class="edit-input" style="font-weight:700; color:#2B6CB0;" id="prep-tax-${item.id}" data-math-preview="prep-tax-prev-${item.id}" value="${escapeHtml(item.taxRefund || '')}" />
+                  <input type="text" inputmode="decimal" class="edit-input" style="font-weight:700; color:#2B6CB0;" id="prep-tax-${item.id}" data-math-preview="prep-tax-prev-${item.id}" value="${escapeHtml(item.taxRefund ?? '')}" />
                   <span class="math-preview-hint" id="prep-tax-prev-${item.id}"></span>
                 </div>
                 <div class="form-field-group">
@@ -4154,8 +4442,8 @@
                 <div class="card-actions">
                   <div>${item.qrs.length ? `<button type="button" class="qr-trigger-btn" data-prep-action="view-qrs">📱 QR Code (${item.qrs.length})</button>` : ''}</div>
                   <div style="display:flex; gap:5px; align-items:center;">
-                    <button type="button" class="mini-btn" ${idx === 0 ? 'disabled' : ''} data-prep-action="move-up">↑</button>
-                    <button type="button" class="mini-btn" ${idx === trip.prep.length - 1 ? 'disabled' : ''} data-prep-action="move-down">↓</button>
+                    <button type="button" class="mini-btn" ${visiblePrepIds.indexOf(item.id) <= 0 ? 'disabled' : ''} data-prep-action="move-up">↑</button>
+                    <button type="button" class="mini-btn" ${visiblePrepIds.indexOf(item.id) >= visiblePrepIds.length - 1 ? 'disabled' : ''} data-prep-action="move-down">↓</button>
                     <button type="button" class="mini-btn" data-prep-action="edit">編輯</button>
                     <button type="button" class="mini-btn del" data-prep-action="delete">刪除</button>
                   </div>
@@ -4213,7 +4501,7 @@
         if (!input?.files?.length) return showToast('⚠️ 請先選擇至少一張圖片');
         const files = Array.from(input.files);
         input.value = '';
-        const b64Arr = await Promise.all(files.map(f => compressImageToDataUrl(f, false)));
+        const b64Arr = await compressFilesSequential(files, false);
         const refs=b64Arr.filter(Boolean).map(b=>storeImageAsset(b,true)); if(refs.length<files.length) showToast(`⚠️ ${files.length-refs.length} 張圖片格式不支援或處理失敗`);
         (tempPrepImgDrafts[id] ||= []).push(...refs);
         renderPrepList();
@@ -4243,66 +4531,50 @@
         renderPrepList();
       } else if (action === 'confirm') {
         if (actEl.disabled) return; actEl.disabled = true;
-        item.category = $(`prep-cat-${id}`).value;
-        item.payment = $(`prep-pay-${id}`).value;
-        item.payer = $(`prep-payer-${id}`).value;
-        item.proxyFor = $(`prep-proxy-for-${id}`)?.value.trim() || '';
-        item.proxyPaid = Boolean($(`prep-proxy-paid-${id}`)?.checked);
-        item.currency = $(`prep-cur-${id}`).value;
-        const parsedPrice=evaluateMathAmount($(`prep-price-${id}`).value), parsedTax=evaluateMathAmount($(`prep-tax-${id}`).value);
+        const parseAmount = value => String(value ?? '').trim() === '' ? 0 : evaluateMathAmount(value);
+        const parsedPrice=parseAmount($(`prep-price-${id}`).value), parsedTax=parseAmount($(`prep-tax-${id}`).value);
         if(!Number.isFinite(parsedPrice)||!Number.isFinite(parsedTax)){ actEl.disabled=false; return showToast('⚠️ 價格或退稅算式無效'); }
-        item.price=parsedPrice; item.taxRefund=parsedTax;
-        item.taxCompany = $(`prep-tax-co-${id}`).value;
-        item.buyDate = $(`prep-date-${id}`).value;
-        item.linkedDayId = $(`prep-linked-day-${id}`).value;
-        item.title = $(`prep-title-${id}`).value.trim() || '未命名購物項目';
-        item.url = $(`prep-url-${id}`).value.trim();
-        item.note = $(`prep-note-${id}`).value.trim();
-        item.imgs = deepClone(tempPrepImgDrafts[id] || []);
-        item.qrs = deepClone(tempPrepQrDrafts[id] || []);
-        delete item.img;
-        delete item.isNew;
 
-        const pendingImgInput = $(`prep-multi-img-${id}`);
-        const pendingQrInput = $(`new-prep-qr-file-${id}`);
+        const nextItem = {
+          category:$(`prep-cat-${id}`).value, payment:$(`prep-pay-${id}`).value, payer:$(`prep-payer-${id}`).value,
+          proxyFor:$(`prep-proxy-for-${id}`)?.value.trim()||'', proxyPaid:Boolean($(`prep-proxy-paid-${id}`)?.checked),
+          currency:$(`prep-cur-${id}`).value, price:parsedPrice, taxRefund:parsedTax, taxCompany:$(`prep-tax-co-${id}`).value,
+          buyDate:$(`prep-date-${id}`).value, linkedDayId:$(`prep-linked-day-${id}`).value,
+          title:$(`prep-title-${id}`).value.trim()||'未命名購物項目', url:$(`prep-url-${id}`).value.trim(), note:$(`prep-note-${id}`).value.trim(),
+          imgs:deepClone(tempPrepImgDrafts[id]||[]), qrs:deepClone(tempPrepQrDrafts[id]||[])
+        };
+        const pendingImgFiles = Array.from($(`prep-multi-img-${id}`)?.files || []);
+        const pendingQrFile = $(`new-prep-qr-file-${id}`)?.files?.[0] || null;
         const pendingQrLabel = $(`new-prep-qr-label-${id}`)?.value.trim() || '';
+        const extraImgs = await compressFilesSequential(pendingImgFiles, false);
+        const extraQr = pendingQrFile ? await compressImageToDataUrl(pendingQrFile, true) : null;
+        extraImgs.filter(Boolean).forEach(data => nextItem.imgs.push(storeImageAsset(data, true)));
+        if (extraQr) nextItem.qrs.push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label:pendingQrLabel, data:storeImageAsset(extraQr,true), used:false });
 
-        const [extraImgs, extraQr] = await Promise.all([
-          pendingImgInput?.files?.length
-            ? Promise.all(Array.from(pendingImgInput.files).map(f => compressImageToDataUrl(f, false)))
-            : Promise.resolve([]),
-          pendingQrInput?.files?.[0]
-            ? compressImageToDataUrl(pendingQrInput.files[0], true)
-            : Promise.resolve(null)
-        ]);
-
-        extraImgs.filter(Boolean).forEach(b => item.imgs.push(storeImageAsset(b, true)));
-        if (extraQr) item.qrs.push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label:pendingQrLabel, data:storeImageAsset(extraQr,true), used:false });
-
-        delete tempPrepImgDrafts[id];
-        delete tempPrepQrDrafts[id];
-        editingPrepId = null;
-        saveWorkspace(`PREP_ITEM:${id}`);
+        Object.assign(item,nextItem); delete item.img; delete item.isNew;
+        trip.prep.forEach((entry,i)=>entry._order=i);
+        delete tempPrepImgDrafts[id]; delete tempPrepQrDrafts[id]; editingPrepId=null;
+        saveWorkspace(trip.prep.map(entry=>`PREP_ITEM:${entry.id}`));
         renderPrepList();
       } else if (action === 'zoom-img') {
         openMediaLightbox(actEl.dataset.imgRef || actEl.src, item.title, false);
       } else if (action === 'view-qrs') {
         openQrViewerModal(item.title, item.qrs);
       } else if (action === 'move-up' || action === 'move-down') {
-        const visibleIds = trip.prep.filter(x => {
-          if (shopFilterMode==='UNDONE') return !x.done; if (shopFilterMode.startsWith('TAG:')) return x.category===shopFilterMode.slice(4); return true;
-        }).map(x=>x.id);
+        const visibleIds = trip.prep.filter(matchesShopFilter).map(x=>x.id);
         const vi=visibleIds.indexOf(id), ti=vi+(action==='move-up'?-1:1);
-        if(ti>=0 && ti<visibleIds.length){ const a=trip.prep.findIndex(x=>x.id===id), b=trip.prep.findIndex(x=>x.id===visibleIds[ti]); [trip.prep[a],trip.prep[b]]=[trip.prep[b],trip.prep[a]]; trip.prep.forEach((p,i)=>p._order=i); saveWorkspace('PREP'); renderPrepList(); }
+        if(ti>=0 && ti<visibleIds.length){ const a=trip.prep.findIndex(x=>x.id===id), b=trip.prep.findIndex(x=>x.id===visibleIds[ti]); [trip.prep[a],trip.prep[b]]=[trip.prep[b],trip.prep[a]]; trip.prep.forEach((p,i)=>p._order=i); saveWorkspace(trip.prep.map(p=>`PREP_ITEM:${p.id}`)); renderPrepList(); }
       } else if (action === 'delete') {
         const delIdx = trip.prep.findIndex(p => p.id === id);
         if (delIdx > -1) {
           const [removed] = trip.prep.splice(delIdx, 1);
-          saveWorkspace(`PREP_ITEM:${id}`);
+          trip.prep.forEach((entry,i)=>entry._order=i);
+          saveWorkspace([`PREP_ITEM:${id}`,...trip.prep.map(entry=>`PREP_ITEM:${entry.id}`)]);
           renderPrepList();
           showToast(`已刪除「${removed.title}」`, () => {
             const latest=getActiveTrip(); if(!latest.prep.some(x=>x.id===removed.id)) latest.prep.splice(Math.min(delIdx,latest.prep.length),0,removed);
-            saveWorkspace(`PREP_ITEM:${id}`);
+            latest.prep.forEach((entry,i)=>entry._order=i);
+            saveWorkspace(latest.prep.map(entry=>`PREP_ITEM:${entry.id}`));
             renderPrepList();
           });
         }
@@ -4400,14 +4672,14 @@
 
     $('renameTripBtn').onclick = async () => {
       const trip=getActiveTrip(); const nextName=await showAppDialog({title:'旅程改名',message:'請輸入新的旅程分頁名稱：',inputValue:trip.name,confirmText:'儲存'});
-      if(nextName){ trip.name=nextName.slice(0,200); saveWorkspace('META'); renderTripTabs(); $('activeTripTitle').textContent=trip.name; }
+      if(nextName){ trip.name=nextName.slice(0,200); saveWorkspace('META_CORE'); renderTripTabs(); $('activeTripTitle').textContent=trip.name; }
     };
 
     $('deleteTripBtn').onclick = async () => {
       if(workspace.trips.length<=1) return showToast('⚠️ 至少需要保留一個旅程分頁');
       discardUnsavedDrafts(); const trip=getActiveTrip();
       if(await showAppDialog({title:'刪除旅程',message:`確定要刪除「${trip.name}」分頁嗎？`,confirmText:'刪除'})){
-        const delId=trip.id; deletedTripIdsQueue.add(delId); workspace.trips=workspace.trips.filter(t=>t.id!==delId); workspace.activeTripId=workspace.trips[0].id; selectedDayId=pickInitialDayForTrip(workspace.trips[0]); saveWorkspace('ALL',true); renderTripTabs(); renderActiveViewOnly();
+        const delId=trip.id; deletedTripIdsQueue.add(delId); workspace.trips=workspace.trips.filter(t=>t.id!==delId); workspace.activeTripId=workspace.trips[0].id; selectedDayId=pickInitialDayForTrip(workspace.trips[0]); saveWorkspace([],true); renderTripTabs(); renderActiveViewOnly();
       }
     };
 
@@ -4427,57 +4699,53 @@
       const trip=getActiveTrip(); if(trip.days.length<=1) return showToast('⚠️ 至少需要保留一天行程');
       discardUnsavedDrafts(); const day=trip.days.find(d=>d.id===selectedDayId)||trip.days[0];
       if(await showAppDialog({title:'刪除行程天數',message:`確定刪除 ${day.badge}（${day.date}）及當日所有項目？`,confirmText:'刪除'})){
-        trip.days=trip.days.filter(d=>d.id!==day.id); trip.days.forEach((d,i)=>d.badge=`DAY ${i+1}`); selectedDayId=trip.days[0].id; saveWorkspace(`DAY:${day.id}`); saveWorkspace(trip.days.map(d=>`DAY:${d.id}`)); renderDayNavStrip(false); renderSingleDayItinerary();
+        const oldIndex=trip.days.findIndex(d=>d.id===day.id), affectedPrep=[];
+        trip.days=trip.days.filter(d=>d.id!==day.id);
+        trip.days.forEach((d,i)=>{ d.badge=`DAY ${i+1}`; if(/^第\s*\d+\s*天$/.test(d.date||''))d.date=`第 ${i+1} 天`; if(/^Day\s*\d+$/i.test(d.shortDate||''))d.shortDate=`Day ${i+1}`; });
+        trip.prep.forEach(item=>{if(item.linkedDayId===day.id){item.linkedDayId='';affectedPrep.push(`PREP_ITEM:${item.id}`);}});
+        selectedDayId=trip.days[Math.min(oldIndex,trip.days.length-1)].id;
+        saveWorkspace([`DAY:${day.id}`,...trip.days.map(d=>`DAY:${d.id}`),...affectedPrep]); renderDayNavStrip(false); renderSingleDayItinerary();
       }
     };
 
     $('cleanupOrphanImagesBtn').onclick = async () => {
-      await flushPendingCloudPush(); await pullWorkspaceFromCloud(true);
+      await flushPendingCloudPush();
+      const pulled = await pullWorkspaceFromCloud(true);
+      if (!pulled) return showToast('⚠️ 未能取得最新雲端資料，已取消清理以免誤刪圖片');
       const usedSet = collectReferencedImageIds();
-      const localKeys = Object.keys(imageVault);
+      const idbKeys = await listImageIdsFromIDB();
+      const localKeys = Array.from(new Set([...Object.keys(imageVault), ...idbKeys]));
       const localOrphans = localKeys.filter(k => !usedSet.has(k));
 
       let cloudOrphans = [];
       try {
         const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/images.json?shallow=true`, { method: 'GET' }, 1);
         const cloudKeysObj = await res.json();
-        if (cloudKeysObj && typeof cloudKeysObj === 'object') {
-          cloudOrphans = Object.keys(cloudKeysObj).filter(k => !usedSet.has(k));
-        }
-      } catch (e) {}
+        if (cloudKeysObj && typeof cloudKeysObj === 'object') cloudOrphans = Object.keys(cloudKeysObj).filter(k => !usedSet.has(k));
+      } catch (e) { showToast('⚠️ 雲端圖片清單讀取失敗；本次只檢查本機圖片'); }
 
       const allOrphans = Array.from(new Set([...localOrphans, ...cloudOrphans]));
-      if (!allOrphans.length) {
-        showToast('✨ 目前沒有未使用的冗餘圖片！');
-        return;
-      }
-      const now=Date.now(); let marks={}; try{marks=JSON.parse(localStorage.getItem(STORAGE_KEY_ORPHAN_MARKS)||'{}')}catch(e){}
-      const ready=allOrphans.filter(id=>now-(Number(marks[id])||0)>=24*60*60*1000);
+      let marks={}; try{marks=JSON.parse(localStorage.getItem(STORAGE_KEY_ORPHAN_MARKS)||'{}')}catch(e){}
+      for (const id of Object.keys(marks)) if (usedSet.has(id)) delete marks[id];
+      if (!allOrphans.length) { localStorage.setItem(STORAGE_KEY_ORPHAN_MARKS,JSON.stringify(marks)); showToast('✨ 目前沒有未使用的冗餘圖片！'); return; }
+
+      const now=Date.now(), ready=allOrphans.filter(id=>now-(Number(marks[id])||0)>=24*60*60*1000);
       if(!ready.length){ allOrphans.forEach(id=>marks[id] ||= now); localStorage.setItem(STORAGE_KEY_ORPHAN_MARKS,JSON.stringify(marks)); return showToast(`已標記 ${allOrphans.length} 張圖片；24 小時後再次清理才會永久刪除`); }
       if (!(await showAppDialog({title:'清理冗餘圖片',message:`${ready.length} 張圖片已標記超過 24 小時，確定永久刪除？`,confirmText:'永久刪除'}))) return;
-      allOrphans.splice(0,allOrphans.length,...ready);
 
-      for (const imgId of allOrphans) {
-        delete imageVault[imgId];
-        await deleteImageFromIDB(imgId);
+      for (const imgId of ready) {
+        delete imageVault[imgId]; imageLru.delete(imgId); pendingImageUploads.delete(imgId);
+        await deleteImageFromIDB(imgId); delete marks[imgId];
       }
-      const cloudReady = cloudOrphans.filter(id => allOrphans.includes(id));
+      persistImageUploadQueue(); localStorage.setItem(STORAGE_KEY_ORPHAN_MARKS,JSON.stringify(marks));
+      const cloudReady = cloudOrphans.filter(id => ready.includes(id));
       if (cloudReady.length) {
-        const patchBody = {};
-        cloudReady.forEach(k => { patchBody[`images/${k}`] = null; });
-        try {
-          await fetchWithRetry(`${FIREBASE_BASE_URL}/.json`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(patchBody)
-          }, 2);
-        } catch (e) {}
+        const patchBody = {}; cloudReady.forEach(k => { patchBody[`images/${k}`] = null; });
+        try { await fetchWithRetry(`${FIREBASE_BASE_URL}/.json`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(patchBody) }, 2); }
+        catch (e) { showToast('⚠️ 本機已清理，但部分雲端圖片刪除失敗'); }
       }
-      try {
-        const kb = (new Blob([JSON.stringify(workspace)]).size / 1024).toFixed(1);
-        $('storageSizeLabel').textContent = `文字資料 ${kb} KB｜已快取 ${Object.keys(imageVault).length} 張圖片 (IndexedDB)`;
-      } catch (e) {}
-      showToast(`🧹 已清理 ${allOrphans.length} 張冗餘圖片！`);
+      try { const kb=(new Blob([JSON.stringify(workspace)]).size/1024).toFixed(1); $('storageSizeLabel').textContent=`文字資料 ${kb} KB｜已快取 ${Object.keys(imageVault).length} 張圖片 (IndexedDB)`; } catch (e) {}
+      showToast(`🧹 已清理 ${ready.length} 張冗餘圖片！`);
     };
 
     let baseViewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
@@ -4520,22 +4788,19 @@
 
     $('exportBackupBtn').onclick = async () => {
       const neededIds = Array.from(collectReferencedImageIds());
-      const missingIds = neededIds.filter(id => !imageVault[id]);
-      if (missingIds.length) {
-        showToast(`⏳ 正在從雲端下載 ${missingIds.length} 張圖片以建立完整備份...`);
-        await Promise.all(missingIds.map(id => resolveImageAsync(id)));
+      const exportImages = {}, missingAfter = [];
+      if (neededIds.length) showToast(`⏳ 正在整理 ${neededIds.length} 張圖片以建立完整備份...`);
+      for (const id of neededIds) {
+        let data = imageVault[id] || await getImageFromIDB(id);
+        if (!data) data = await resolveImageAsync(id);
+        if (SAFE_DATA_IMAGE_RE.test(data || '')) exportImages[id] = data; else missingAfter.push(id);
       }
-      const exportImages = {};
-      neededIds.forEach(id => { if (imageVault[id]) exportImages[id] = imageVault[id]; });
-      const missingAfter=neededIds.filter(id=>!exportImages[id]); if(missingAfter.length) showToast(`⚠️ ${missingAfter.length} 張圖片未能下載，備份會標示缺圖`);
+      if(missingAfter.length) showToast(`⚠️ ${missingAfter.length} 張圖片未能下載，備份已標示缺圖`);
       const exportPayload={workspace,images:exportImages,missingImages:missingAfter,exportedAt:new Date().toISOString()};
-      const url = URL.createObjectURL(new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' }));
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `travel-backup-${getTodayIsoString()}.json`;
-      a.style.display='none'; document.body.appendChild(a); a.click();
+      const url=URL.createObjectURL(new Blob([JSON.stringify(exportPayload,null,2)],{type:'application/json'}));
+      const a=document.createElement('a'); a.href=url; a.download=`travel-backup-${getTodayIsoString()}.json`; a.style.display='none'; document.body.appendChild(a); a.click();
       setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},30000);
-      showToast(`✅ 已匯出完整備份（含 ${Object.keys(exportImages).length} 張圖片/QR）`);
+      showToast(`✅ 已匯出備份（含 ${Object.keys(exportImages).length} 張圖片/QR）`);
     };
 
     $('importBackupBtn').onclick=()=>{ const input=$('importBackupFile'); input.value=''; input.click(); };
@@ -4557,13 +4822,13 @@
     };
 
     const themeToggle = $('themeToggle');
+    function applyThemeColor(isDark){ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',isDark?'#181817':'#F9F8F6'); }
     if (localStorage.getItem('fb_trip_theme') === 'dark') {
-      document.body.classList.add('dark-mode');
-      themeToggle.textContent = '☀️ 淺色模式';
-    }
+      document.body.classList.add('dark-mode'); themeToggle.textContent = '☀️ 淺色模式'; applyThemeColor(true);
+    } else applyThemeColor(false);
     themeToggle.onclick = () => {
       const isDark = document.body.classList.toggle('dark-mode');
-      localStorage.setItem('fb_trip_theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('fb_trip_theme', isDark ? 'dark' : 'light'); applyThemeColor(isDark);
       themeToggle.textContent = isDark ? '☀️ 淺色模式' : '🌙 深色模式';
     };
 
@@ -4576,7 +4841,14 @@
 
     window.addEventListener('storage', e => {
       if(e.key!==STORAGE_KEY_WORKSPACE||!e.newValue) return;
-      try{ const next=JSON.parse(e.newValue); if(Number(next.updatedAt)>Number(workspace.updatedAt)&&!hasActiveDraft()){ workspace=next; normalizeAllTripsData(); selectedDayId=pickInitialDayForTrip(getActiveTrip()); renderActiveViewOnly(); } }catch(err){}
+      try{
+        const next=JSON.parse(e.newValue);
+        if(Number(next.updatedAt)>Number(workspace.updatedAt)&&!hasActiveDraft()){
+          const currentTripId=workspace.activeTripId, currentDayId=selectedDayId; workspace=next; normalizeAllTripsData();
+          if(workspace.trips.some(t=>t.id===currentTripId)) workspace.activeTripId=currentTripId;
+          const active=getActiveTrip(); selectedDayId=active.days.some(d=>d.id===currentDayId)?currentDayId:pickInitialDayForTrip(active); renderActiveViewOnly();
+        }
+      }catch(err){}
     });
 
     // ================= 15. Instant First Paint Boot =================
@@ -4604,7 +4876,8 @@
       if (hadInline) persistWorkspaceLocal();
       hydrateLazyImages(document);
 
-      pullWorkspaceFromCloud(false);
+      const initialPulled = await pullWorkspaceFromCloud(false);
+      if (initialPulled) { await migrateLegacyCloudImages(); flushPendingCloudPush(); }
     })();
   </script>
 </body>
