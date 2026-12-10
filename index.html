@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VP62hWP+kPNNKWjR71QwLQQr+Ex289M/nfbl5qtdS8E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pRXAYRDO+opDVIzi6NPhR8qAhUHxTVMcxrMW1MSl5i4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F9F8F6" />
@@ -1987,7 +1987,7 @@
       hongkong: { name: '香港', short: '香港', lat: 22.3193, lon: 114.1694, source: 'Open-Meteo（模型：best match）', model: 'best_match', locale: 'zh' }
     };
 
-    const SHOPPING_TAGS = ['手信', '藥妝', '衣服', '波鞋', '代購', '玩具', '保險', '飾品', '電話卡', '現金', '門票', '租車', '餐廳訂位', '入境登記'];
+    const SHOPPING_TAGS = ['手信', '藥妝', '衣服', '波鞋', '代購', '玩具', '保險', '飾品', '電話卡', '現金', '機票', '酒店', '門票', '租車', '餐廳訂位', '入境Visa'];
     const ITINERARY_TAGS = ['航班', '酒店', '景點', '早餐', '午餐', '晚餐', '商店', '交通'];
 
     const TAX_COMPANIES = [
@@ -2656,6 +2656,7 @@
 
     function normalizePrepItem(item, idx = 0) {
       if (!Array.isArray(item.imgs)) item.imgs = item.img ? [item.img] : [];
+      if (item.category === '入境登記') item.category = '入境Visa';
       if (!Array.isArray(item.qrs)) item.qrs = [];
       item.payer = item.payer || '我';
       item.url = item.url ?? '';
@@ -4192,7 +4193,7 @@
     }
 
     function isTaxFreeEligible(currency, price, category) {
-      if (['現金', '電話卡', '保險', '租車', '門票', '餐廳訂位', '入境登記'].includes(category)) return false;
+      if (['現金', '電話卡', '保險', '機票', '酒店', '租車', '門票', '餐廳訂位', '入境Visa'].includes(category)) return false;
       const val = Number(price) || 0;
       return (currency === 'JPY' && val >= 5000) || (currency === 'KRW' && val >= 15000);
     }
