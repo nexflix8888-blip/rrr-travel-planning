@@ -2,7 +2,8 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://*.firebaseio.com https://*.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F9F8F6" />
@@ -14,7 +15,7 @@
       --bg-panel: #F3F1ED;
       --text-main: #2D2D2D;
       --text-sub: #73706B;
-      --accent: #E07A5F;
+      --accent: #B84D32;
       --accent-soft: #FCEEE9;
       --border-color: #E6E2DA;
       --shadow-soft: 0 4px 14px rgba(45, 45, 45, 0.05);
@@ -1410,7 +1411,7 @@
       border: 2px solid #E2E8F0;
       padding: 12px;
       background: #FFFFFF;
-      image-rendering: pixelated;
+      image-rendering: auto;
     }
 
     .quick-info-block {
@@ -1508,6 +1509,10 @@
       white-space: nowrap;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+      .compact-topbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
     @media (max-width: 960px) {
       .itinerary-map-grid { grid-template-columns: 1fr; }
       .map-sticky-desktop { position: static; }
@@ -1530,7 +1535,7 @@
       </div>
       <div class="topbar-actions-bar">
         <button type="button" class="info-trigger-btn" id="openQuickInfoBtn">📋 資料</button>
-        <span class="sync-badge syncing" id="cloudSyncStatus" title="點擊立即與旅伴同步">🔄 連線中</span>
+        <button type="button" class="sync-badge syncing" id="cloudSyncStatus" title="點擊立即與旅伴同步" aria-label="立即同步雲端資料">🔄 連線中</button>
         <button type="button" class="settings-trigger-btn" id="settingsToggleBtn">⚙️ 設定</button>
       </div>
     </div>
@@ -1553,6 +1558,7 @@
           <button type="button" class="icon-btn" id="forcePushCloudBtn">⬆️ 強制上傳本機至雲端</button>
           <button type="button" class="icon-btn" id="openFirebaseRuleBtn">🔐 永久雲端規則說明</button>
           <button type="button" class="icon-btn" id="addDayBtn">+ 新增天數</button>
+          <button type="button" class="icon-btn" id="deleteDayBtn">− 刪除目前天數</button>
           <button type="button" class="icon-btn" id="themeToggle">🌙 深色模式</button>
           <button type="button" class="icon-btn" id="cleanupOrphanImagesBtn">🧹 清理冗餘圖片</button>
           <button type="button" class="icon-btn" id="exportBackupBtn">📤 匯出備份</button>
@@ -1592,8 +1598,9 @@
             <div style="color: var(--text-sub); font-size: 11.5px;" id="mapLocSub">點擊行程「📍 地圖」即時查看位置</div>
           </div>
           <div class="map-frame-wrap">
-            <iframe id="liveMapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
+            <iframe id="liveMapFrame" loading="lazy" title="行程地點 Google Maps 預覽" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
           </div>
+          <button type="button" class="icon-btn" id="loadMapPreviewBtn" style="width:100%; margin-bottom:8px;">🗺️ 載入地圖預覽</button>
           <div class="map-external-links">
             <a class="external-map-link" id="externalGoogleMapLink" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%9C%E9%90%B5Prezio%E9%A3%AF%E5%BA%97%E5%8D%9A%E5%A4%9A%E7%AB%99%E5%89%8D" target="_blank" rel="noopener">
               ↗ 在 Google Maps App 開啟導航
@@ -1736,7 +1743,7 @@
         </div>
 
         <div class="fx-big-input-box">
-          <input type="number" inputmode="decimal" class="fx-big-input" id="fxAmountInput" value="1000" min="0" step="any" placeholder="0" />
+          <input type="number" inputmode="decimal" class="fx-big-input" id="fxAmountInput" value="1000" min="0" max="1000000000" step="any" placeholder="0" />
           <select class="fx-big-select" id="fxFromCurrency">
             <option value="JPY">🇯🇵 JPY 日圓</option>
             <option value="KRW">🇰🇷 KRW 韓元</option>
@@ -1793,11 +1800,11 @@
         <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="addTicketModal">✕</button>
       </div>
       <div class="form-field-group">
-        <label class="form-sublabel">票券名稱 / 場次備註</label>
+        <label class="form-sublabel" for="standaloneTicketLabel">票券名稱 / 場次備註</label>
         <input class="edit-input" id="standaloneTicketLabel" placeholder="例如：JR 特急指定席車票 / 優惠券" />
       </div>
       <div class="form-field-group">
-        <label class="form-sublabel">選擇 QR Code 截圖或圖片</label>
+        <label class="form-sublabel" for="standaloneTicketFile">選擇 QR Code 截圖或圖片</label>
         <input type="file" accept="image/*" id="standaloneTicketFile" class="file-picker-input" />
       </div>
       <div class="edit-actions">
@@ -1831,12 +1838,12 @@
         可同時設定日圓與韓元的兌換率，儲存後會即時套用到匯率計算器與「購物清單」港幣總額（並同步給旅伴）。
       </p>
       <div class="form-field-group">
-        <label class="form-sublabel">🇯🇵 1 日圓 (JPY) = 多少港幣 (HKD)</label>
+        <label class="form-sublabel" for="modalJpyRateInput">🇯🇵 1 日圓 (JPY) = 多少港幣 (HKD)</label>
         <input type="number" inputmode="decimal" step="0.0001" class="edit-input" style="font-size:16px; font-weight:700;" id="modalJpyRateInput" />
         <span style="font-size:11.5px; color:var(--text-sub);" id="modalJpyPreview"></span>
       </div>
       <div class="form-field-group">
-        <label class="form-sublabel">🇰🇷 1 韓元 (KRW) = 多少港幣 (HKD)</label>
+        <label class="form-sublabel" for="modalKrwRateInput">🇰🇷 1 韓元 (KRW) = 多少港幣 (HKD)</label>
         <input type="number" inputmode="decimal" step="0.0001" class="edit-input" style="font-size:16px; font-weight:700;" id="modalKrwRateInput" />
         <span style="font-size:11.5px; color:var(--text-sub);" id="modalKrwPreview"></span>
       </div>
@@ -1855,12 +1862,12 @@
         <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="newTripModal">✕</button>
       </div>
       <div class="form-field-group">
-        <label class="form-sublabel">旅程名稱</label>
+        <label class="form-sublabel" for="newTripNameInput">旅程名稱</label>
         <input class="edit-input" id="newTripNameInput" placeholder="例如：2027 東京五日自由行" />
       </div>
       <div class="edit-grid-2col">
         <div class="form-field-group">
-          <label class="form-sublabel">主要地區</label>
+          <label class="form-sublabel" for="newTripRegionSelect">主要地區</label>
           <select class="edit-select" id="newTripRegionSelect">
             <option value="fukuoka">日本・福岡 (JMA)</option>
             <option value="tokyo">日本・東京 (JMA)</option>
@@ -1871,7 +1878,7 @@
           </select>
         </div>
         <div class="form-field-group">
-          <label class="form-sublabel">天數</label>
+          <label class="form-sublabel" for="newTripDaysCount">天數</label>
           <input type="number" min="1" max="21" value="5" class="edit-input" id="newTripDaysCount" />
         </div>
       </div>
@@ -1927,10 +1934,26 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="appDialogModal" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle" tabindex="-1">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-sticky-header"><h3 id="appDialogTitle">確認</h3></div>
+      <p id="appDialogMessage" style="font-size:13.5px; line-height:1.6; white-space:pre-wrap;"></p>
+      <input id="appDialogInput" class="edit-input" style="display:none;" />
+      <div class="edit-actions">
+        <button type="button" class="btn-cancel" id="appDialogCancelBtn">取消</button>
+        <button type="button" class="btn-confirm" id="appDialogConfirmBtn">確定</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const FIREBASE_BASE_URL = 'https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app';
     const STORAGE_KEY_WORKSPACE = 'travel_workspace_trips_v14';
     const STORAGE_KEY_IMAGES_LEGACY = 'travel_img_vault_v15';
+    const STORAGE_KEY_SYNC = 'travel_pending_sync_v2';
+    const STORAGE_KEY_ACTIVE_TRIP = 'travel_active_trip_v1';
+    const STORAGE_KEY_IMAGE_QUEUE = 'travel_image_upload_queue_v1';
+    const STORAGE_KEY_ORPHAN_MARKS = 'travel_orphan_marks_v1';
     const IDB_NAME = 'TravelAppVaultDB';
     const IDB_STORE = 'images';
     const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -1938,12 +1961,12 @@
     const deepClone = (obj) => JSON.parse(JSON.stringify(obj));
 
     const CITY_COORDS = {
-      fukuoka:  { name: '福岡市', short: '福岡', lat: 33.5904, lon: 130.4017, source: '🇯🇵 日本氣象廳 JMA', model: 'jma_seamless' },
-      busan:    { name: '釜山廣域市', short: '釜山', lat: 35.1796, lon: 129.0756, source: '🇰🇷 韓國氣象廳 KMA', model: 'best_match' },
-      tokyo:    { name: '東京都', short: '東京', lat: 35.6762, lon: 139.6503, source: '🇯🇵 日本氣象廳 JMA', model: 'jma_seamless' },
-      osaka:    { name: '大阪市', short: '大阪', lat: 34.6937, lon: 135.5023, source: '🇯🇵 日本氣象廳 JMA', model: 'jma_seamless' },
-      seoul:    { name: '首爾特別市', short: '首爾', lat: 37.5665, lon: 126.9780, source: '🇰🇷 韓國氣象廳 KMA', model: 'best_match' },
-      hongkong: { name: '香港', short: '香港', lat: 22.3193, lon: 114.1694, source: '🇭🇰 香港區域氣象', model: 'best_match' }
+      fukuoka:  { name: '福岡市', short: '福岡', lat: 33.5904, lon: 130.4017, source: 'Open-Meteo（模型：JMA）', model: 'jma_seamless', locale: 'ja' },
+      busan:    { name: '釜山廣域市', short: '釜山', lat: 35.1796, lon: 129.0756, source: 'Open-Meteo（模型：KMA/best match）', model: 'best_match', locale: 'ko' },
+      tokyo:    { name: '東京都', short: '東京', lat: 35.6762, lon: 139.6503, source: 'Open-Meteo（模型：JMA）', model: 'jma_seamless', locale: 'ja' },
+      osaka:    { name: '大阪市', short: '大阪', lat: 34.6937, lon: 135.5023, source: 'Open-Meteo（模型：JMA）', model: 'jma_seamless', locale: 'ja' },
+      seoul:    { name: '首爾特別市', short: '首爾', lat: 37.5665, lon: 126.9780, source: 'Open-Meteo（模型：KMA/best match）', model: 'best_match', locale: 'ko' },
+      hongkong: { name: '香港', short: '香港', lat: 22.3193, lon: 114.1694, source: 'Open-Meteo（模型：best match）', model: 'best_match', locale: 'zh' }
     };
 
     const SHOPPING_TAGS = ['手信', '藥妝', '衣服', '波鞋', '代購', '玩具', '保險', '飾品', '電話卡', '現金', '門票', '租車', '餐廳訂位', '入境登記'];
@@ -2097,38 +2120,64 @@
       return idbPromise;
     }
 
+    const IMAGE_ID_RE = /^img_\d+_[a-z0-9]+$/;
+    const SAFE_ITEM_ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
+    const SAFE_DATA_IMAGE_RE = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=\r\n]+$/;
+    const imageFailureUntil = new Map();
+    const imageLru = new Map();
+    const MAX_MEMORY_IMAGES = 24;
+    let lazyImageObserver = null;
+    let pendingImageUploads = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_IMAGE_QUEUE) || '[]').filter(x => IMAGE_ID_RE.test(x)));
+
+    function isSafeImageRef(ref) {
+      return typeof ref === 'string' && (IMAGE_ID_RE.test(ref) || SAFE_DATA_IMAGE_RE.test(ref));
+    }
+
+    function rememberImage(imgId, dataUrl) {
+      if (!IMAGE_ID_RE.test(imgId) || !SAFE_DATA_IMAGE_RE.test(dataUrl)) return false;
+      imageVault[imgId] = dataUrl;
+      imageLru.delete(imgId);
+      imageLru.set(imgId, true);
+      while (imageLru.size > MAX_MEMORY_IMAGES) {
+        const oldest = imageLru.keys().next().value;
+        imageLru.delete(oldest);
+        delete imageVault[oldest];
+      }
+      return true;
+    }
+
     async function hydrateVaultFromIDB() {
+      // Only migrate the legacy localStorage vault. Normal boot no longer loads every image into RAM.
       try {
         const legacyRaw = localStorage.getItem(STORAGE_KEY_IMAGES_LEGACY);
-        if (legacyRaw) {
-          const legacyObj = JSON.parse(legacyRaw);
-          if (legacyObj && typeof legacyObj === 'object') {
-            Object.assign(imageVault, legacyObj);
-            for (const [k, v] of Object.entries(legacyObj)) await putImageToIDB(k, v);
-          }
-          localStorage.removeItem(STORAGE_KEY_IMAGES_LEGACY);
+        if (!legacyRaw) return;
+        const legacyObj = JSON.parse(legacyRaw);
+        for (const [k, v] of Object.entries(legacyObj || {})) {
+          if (!IMAGE_ID_RE.test(k) || !SAFE_DATA_IMAGE_RE.test(v)) continue;
+          await putImageToIDB(k, v);
+          pendingImageUploads.add(k);
         }
-      } catch (e) {}
+        localStorage.removeItem(STORAGE_KEY_IMAGES_LEGACY);
+        persistImageUploadQueue();
+      } catch (e) { console.warn('Legacy image migration skipped', e); }
+    }
 
+    async function getImageFromIDB(imgId) {
+      if (!IMAGE_ID_RE.test(imgId)) return null;
       const db = await openImageVaultDB();
-      if (!db) return;
+      if (!db) return null;
       return new Promise((resolve) => {
         try {
           const tx = db.transaction(IDB_STORE, 'readonly');
-          const req = tx.objectStore(IDB_STORE).openCursor();
-          req.onsuccess = (e) => {
-            const cursor = e.target.result;
-            if (cursor) {
-              imageVault[cursor.key] = cursor.value;
-              cursor.continue();
-            } else resolve();
-          };
-          req.onerror = () => resolve();
-        } catch (e) { resolve(); }
+          const req = tx.objectStore(IDB_STORE).get(imgId);
+          req.onsuccess = () => resolve(SAFE_DATA_IMAGE_RE.test(req.result || '') ? req.result : null);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
       });
     }
 
     async function putImageToIDB(imgId, dataUrl) {
+      if (!IMAGE_ID_RE.test(imgId) || !SAFE_DATA_IMAGE_RE.test(dataUrl)) return;
       const db = await openImageVaultDB();
       if (!db) return;
       return new Promise((resolve) => {
@@ -2175,67 +2224,89 @@
       return used;
     }
 
+    function persistImageUploadQueue() {
+      try { localStorage.setItem(STORAGE_KEY_IMAGE_QUEUE, JSON.stringify(Array.from(pendingImageUploads))); } catch (e) {}
+    }
+
+    async function flushImageUploadQueue() {
+      for (const imgId of Array.from(pendingImageUploads)) {
+        let dataUrl = imageVault[imgId] || await getImageFromIDB(imgId);
+        if (!SAFE_DATA_IMAGE_RE.test(dataUrl || '')) { pendingImageUploads.delete(imgId); continue; }
+        try {
+          await fetchWithRetry(`${FIREBASE_BASE_URL}/images/${imgId}.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dataUrl)
+          }, 3, 20000);
+          pendingImageUploads.delete(imgId);
+        } catch (e) { break; }
+      }
+      persistImageUploadQueue();
+    }
+
     function storeImageAsset(dataUrl, pushToCloud = true) {
-      if (!dataUrl) return '';
-      if (dataUrl.startsWith('img_')) return dataUrl;
-      const imgId = 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-      imageVault[imgId] = dataUrl;
+      if (!SAFE_DATA_IMAGE_RE.test(dataUrl || '')) return '';
+      const imgId = 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+      rememberImage(imgId, dataUrl);
       putImageToIDB(imgId, dataUrl);
       if (pushToCloud) {
-        fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/images/${imgId}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(dataUrl)
-        }, 2).catch(() => {});
+        pendingImageUploads.add(imgId);
+        persistImageUploadQueue();
+        flushImageUploadQueue().catch(() => {});
       }
       return imgId;
     }
 
     function getImageSrcSync(ref) {
-      if (!ref) return '';
-      if (ref.startsWith('data:')) return ref;
+      if (!isSafeImageRef(ref)) return TRANSPARENT_PIXEL;
+      if (SAFE_DATA_IMAGE_RE.test(ref)) return ref;
       return imageVault[ref] || TRANSPARENT_PIXEL;
     }
 
     async function resolveImageAsync(ref) {
-      if (!ref) return '';
-      if (ref.startsWith('data:')) return ref;
+      if (!isSafeImageRef(ref)) return TRANSPARENT_PIXEL;
+      if (SAFE_DATA_IMAGE_RE.test(ref)) return ref;
       if (imageVault[ref]) return imageVault[ref];
+      if ((imageFailureUntil.get(ref) || 0) > Date.now()) return TRANSPARENT_PIXEL;
       if (inFlightImages[ref]) return inFlightImages[ref];
-
       inFlightImages[ref] = (async () => {
         try {
-          const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/images/${ref}.json`, { method: 'GET' }, 1);
+          const local = await getImageFromIDB(ref);
+          if (local) { rememberImage(ref, local); return local; }
+          const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/images/${ref}.json`, { method: 'GET' }, 1, 15000);
           const dataUrl = await res.json();
-          if (typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
-            imageVault[ref] = dataUrl;
-            putImageToIDB(ref, dataUrl);
+          if (SAFE_DATA_IMAGE_RE.test(dataUrl || '')) {
+            rememberImage(ref, dataUrl);
+            await putImageToIDB(ref, dataUrl);
             return dataUrl;
           }
-        } catch (e) {}
+        } catch (e) { imageFailureUntil.set(ref, Date.now() + 60000); }
         return TRANSPARENT_PIXEL;
       })();
+      try { return await inFlightImages[ref]; }
+      finally { delete inFlightImages[ref]; }
+    }
 
-      const out = await inFlightImages[ref];
-      delete inFlightImages[ref];
-      return out;
+    function loadLazyImage(img) {
+      const ref = img.dataset.imgRef;
+      if (!isSafeImageRef(ref)) { img.removeAttribute('data-img-ref'); return; }
+      resolveImageAsync(ref).then(src => {
+        if (src !== TRANSPARENT_PIXEL && img.dataset.imgRef === ref) {
+          img.src = src;
+          img.removeAttribute('data-img-ref');
+        }
+      });
     }
 
     function hydrateLazyImages(rootEl = document) {
-      rootEl.querySelectorAll('img[data-img-ref]').forEach(img => {
+      if (!lazyImageObserver && 'IntersectionObserver' in window) {
+        lazyImageObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+          if (entry.isIntersecting) { lazyImageObserver.unobserve(entry.target); loadLazyImage(entry.target); }
+        }), { rootMargin: '180px' });
+      }
+      rootEl.querySelectorAll('img').forEach(img => {
+        img.loading = 'lazy'; img.decoding = 'async';
         const ref = img.dataset.imgRef;
         if (!ref) return;
-        if (ref.startsWith('data:') || imageVault[ref]) {
-          img.src = ref.startsWith('data:') ? ref : imageVault[ref];
-          img.removeAttribute('data-img-ref');
-        } else {
-          resolveImageAsync(ref).then(src => {
-            if (src && src !== TRANSPARENT_PIXEL) {
-              img.src = src;
-              img.removeAttribute('data-img-ref');
-            }
-          });
-        }
+        if (lazyImageObserver) lazyImageObserver.observe(img); else loadLazyImage(img);
       });
     }
 
@@ -2294,6 +2365,13 @@
     let currentMapQueryText = '靜鐵Prezio飯店博多站前';
     let wakeLockSentinel = null;
     let undoSnapshot = null;
+    let localEditSeq = 0;
+    let weatherRenderToken = 0;
+    let lightboxRequestToken = 0;
+    let syncRetryAttempt = 0;
+    let syncRetryTimer = null;
+    let pullInFlight = null;
+    let syncChain = Promise.resolve();
 
     const tempSpotImgDraft = {};
     const tempQrDrafts = {};
@@ -2306,62 +2384,140 @@
     let syncDebounceTimer = null;
     const pendingSyncSlices = new Set();
     const deletedTripIdsQueue = new Set();
+    try {
+      const syncState = JSON.parse(localStorage.getItem(STORAGE_KEY_SYNC) || '{}');
+      (syncState.slices || []).forEach(v => pendingSyncSlices.add(v));
+      (syncState.deletedTrips || []).forEach(v => deletedTripIdsQueue.add(v));
+      localEditSeq = Number(syncState.localEditSeq) || 0;
+    } catch (e) {}
 
     const $ = (id) => document.getElementById(id);
 
     function escapeHtml(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
+    function safeId(value, prefix = 'id') {
+      const text = String(value || '');
+      return SAFE_ITEM_ID_RE.test(text) ? text : `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    }
+    function safeRegion(value, fallback = 'fukuoka') { return CITY_COORDS[value] ? value : fallback; }
+    function safeCurrency(value) { return ['JPY', 'KRW', 'HKD'].includes(value) ? value : 'HKD'; }
+    function ensureQr(qr) {
+      const value = qr && typeof qr === 'object' ? qr : {};
+      return { id: safeId(value.id, 'qr'), label: String(value.label || '').slice(0, 200), data: isSafeImageRef(value.data) ? value.data : '', used: Boolean(value.used) };
+    }
+    function persistSyncState() {
+      try { localStorage.setItem(STORAGE_KEY_SYNC, JSON.stringify({ slices: Array.from(pendingSyncSlices), deletedTrips: Array.from(deletedTripIdsQueue), localEditSeq })); } catch (e) {}
+    }
+    function hasActiveDraft() { return Boolean(editingPrepId || editingSpotId || editingDayHeader || editingQuickInfo); }
 
+    function patchContainerHtml(root, html) {
+      const tpl=document.createElement('template'); tpl.innerHTML=html;
+      const keyOf=node=>node.nodeType===1 ? (node.id || node.getAttribute('data-spot-id') || node.getAttribute('data-prep-id') || node.getAttribute('data-day') || '') : '';
+      const sync=(oldNode,newNode,keepRootAttrs=false)=>{
+        if(!oldNode||oldNode.nodeType!==newNode.nodeType||(oldNode.nodeType===1&&oldNode.tagName!==newNode.tagName)){oldNode?.replaceWith(newNode.cloneNode(true));return;}
+        if(oldNode.nodeType===3){if(oldNode.nodeValue!==newNode.nodeValue)oldNode.nodeValue=newNode.nodeValue;return;}
+        if(!keepRootAttrs){[...oldNode.attributes].forEach(a=>{if(!newNode.hasAttribute(a.name))oldNode.removeAttribute(a.name);});[...newNode.attributes].forEach(a=>{if(oldNode.getAttribute(a.name)!==a.value)oldNode.setAttribute(a.name,a.value);});}
+        const oldChildren=[...oldNode.childNodes], keyed=new Map(oldChildren.map(n=>[keyOf(n),n]).filter(([k])=>k));
+        [...newNode.childNodes].forEach((next,i)=>{let current=(keyOf(next)&&keyed.get(keyOf(next)))||oldNode.childNodes[i];if(!current){oldNode.appendChild(next.cloneNode(true));return;}if(current!==oldNode.childNodes[i])oldNode.insertBefore(current,oldNode.childNodes[i]||null);sync(current,next);});
+        while(oldNode.childNodes.length>newNode.childNodes.length)oldNode.lastChild.remove();
+      };
+      const holder=document.createElement(root.tagName||'div'); holder.append(...tpl.content.cloneNode(true).childNodes); sync(root,holder,true);
+    }
+
+    function captureFormState(root) {
+      if (!root) return null;
+      const state = {};
+      root.querySelectorAll('input[id], textarea[id], select[id]').forEach(el => {
+        if (el.type === 'file') return;
+        state[el.id] = { value: el.value, checked: el.checked, start: el.selectionStart, end: el.selectionEnd };
+      });
+      return { state, activeId: root.contains(document.activeElement) ? document.activeElement.id : '' };
+    }
+    function restoreFormState(root, snap) {
+      if (!root || !snap) return;
+      Object.entries(snap.state).forEach(([id, value]) => {
+        const el = document.getElementById(id); if (!el || !root.contains(el)) return;
+        if (typeof value.checked === 'boolean' && ['checkbox','radio'].includes(el.type)) el.checked = value.checked;
+        else el.value = value.value;
+      });
+      const active = snap.activeId && document.getElementById(snap.activeId);
+      if (active && root.contains(active)) { active.focus({ preventScroll: true }); try { active.setSelectionRange(snap.state[snap.activeId].start, snap.state[snap.activeId].end); } catch (e) {} }
+    }
+    function wireFormLabels(root = document) {
+      root.querySelectorAll('.form-field-group').forEach((group, idx) => {
+        let label = group.querySelector('.form-sublabel');
+        const control = group.querySelector('input:not([type="hidden"]),select,textarea');
+        if (!label || !control) return;
+        if (!control.id) control.id = `field-${Date.now()}-${idx}`;
+        if (label.tagName !== 'LABEL') {
+          const next = document.createElement('label'); next.className = label.className; next.innerHTML = label.innerHTML; label.replaceWith(next); label = next;
+        }
+        label.htmlFor = control.id;
+      });
+    }
+
+    const toastQueue = [];
+    let toastShowing = false;
     function showToast(msg, undoAction = null) {
-      const banner = $('toastBanner');
-      const undoBtn = $('toastUndoBtn');
-      $('toastText').textContent = msg;
-      undoSnapshot = undoAction;
-      undoBtn.style.display = undoAction ? 'inline-block' : 'none';
-
-      banner.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        banner.classList.remove('show');
-        undoSnapshot = null;
-      }, undoAction ? 4200 : 2200);
+      toastQueue.push({ msg: String(msg), undoAction });
+      if (toastShowing) return;
+      const displayNext = () => {
+        if (!toastQueue.length) { toastShowing = false; return; }
+        toastShowing = true;
+        const item = toastQueue.shift();
+        const banner = $('toastBanner'); const undoBtn = $('toastUndoBtn');
+        $('toastText').textContent = item.msg;
+        undoSnapshot = item.undoAction;
+        undoBtn.style.display = item.undoAction ? 'inline-block' : 'none';
+        banner.classList.add('show');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => {
+          banner.classList.remove('show'); undoSnapshot = null;
+          setTimeout(displayNext, 180);
+        }, item.undoAction ? 4200 : 2200);
+      };
+      displayNext();
     }
 
     $('toastUndoBtn').addEventListener('click', () => {
-      if (typeof undoSnapshot === 'function') {
-        const fn = undoSnapshot;
-        undoSnapshot = null;
-        $('toastBanner').classList.remove('show');
-        fn();
-      }
+      if (typeof undoSnapshot !== 'function') return;
+      const fn = undoSnapshot; undoSnapshot = null;
+      clearTimeout(window._toastTimer); $('toastBanner').classList.remove('show');
+      Promise.resolve(fn()).finally(() => { toastShowing = false; showToast('已復原'); });
     });
 
-    function copyTextWithToast(text, customMsg) {
+    async function copyTextWithToast(text, customMsg) {
       const str = String(text ?? '');
-      const fallbackCopy = () => {
+      let copied = false;
+      try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(str); copied = true; } } catch (e) {}
+      if (!copied) {
         const ta = document.createElement('textarea');
-        ta.value = str;
-        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta);
-      };
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(str).catch(fallbackCopy);
-      else fallbackCopy();
-      showToast(customMsg || `已複製：${str}`);
+        ta.value = str; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;';
+        document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+        try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+        ta.remove();
+      }
+      showToast(copied ? (customMsg || `已複製：${str}`) : '⚠️ 無法自動複製，請長按內容手動複製');
+      return copied;
     }
 
     function evaluateMathAmount(rawStr) {
-      const cleaned = String(rawStr || '').replace(/,/g, '').replace(/\s+/g, '');
-      if (!cleaned) return 0;
-      if (!/^[0-9+\-*/().]+$/.test(cleaned)) return parseFloat(cleaned) || 0;
-      try {
-        const res = Function('"use strict";return (' + cleaned + ')')();
-        if (typeof res === 'number' && isFinite(res) && res >= 0) return Math.round(res * 100) / 100;
-      } catch (e) {}
-      return parseFloat(cleaned) || 0;
+      const input = String(rawStr || '').replace(/,/g, '').replace(/\s+/g, '');
+      if (!input || !/^[0-9+\-*/().]+$/.test(input)) return Number.NaN;
+      const tokens = input.match(/(?:\d+\.?\d*|\.\d+|[()+\-*/])/g) || [];
+      if (tokens.join('') !== input) return Number.NaN;
+      let pos = 0;
+      function primary() {
+        const t = tokens[pos++];
+        if (t === '(') { const v = expr(); if (tokens[pos++] !== ')') throw new Error(); return v; }
+        if (t === '+') return primary(); if (t === '-') return -primary();
+        const n = Number(t); if (!Number.isFinite(n)) throw new Error(); return n;
+      }
+      function term() { let v = primary(); while (tokens[pos] === '*' || tokens[pos] === '/') { const op = tokens[pos++], rhs = primary(); if (op === '/' && rhs === 0) throw new Error(); v = op === '*' ? v * rhs : v / rhs; } return v; }
+      function expr() { let v = term(); while (tokens[pos] === '+' || tokens[pos] === '-') { const op = tokens[pos++], rhs = term(); v = op === '+' ? v + rhs : v - rhs; } return v; }
+      try { const result = expr(); return pos === tokens.length && Number.isFinite(result) && result >= 0 ? Math.round(result * 100) / 100 : Number.NaN; }
+      catch (e) { return Number.NaN; }
     }
 
     function getTodayIsoString() {
@@ -2396,13 +2552,37 @@
     }
 
     function normalizeAllTripsData() {
-      (workspace.trips || []).forEach(trip => {
-        trip.rates = trip.rates || { JPY: 0.052, KRW: 0.0059 };
+      if (!workspace || typeof workspace !== 'object') workspace = {};
+      if (!Array.isArray(workspace.trips) || !workspace.trips.length) workspace.trips = deepClone(INITIAL_TRIPS);
+      workspace.updatedAt = Number(workspace.updatedAt) || 0;
+      workspace.trips = workspace.trips.filter(t => t && typeof t === 'object').map((trip, tripIdx) => {
+        trip.id = safeId(trip.id, `trip${tripIdx}`);
+        trip.name = String(trip.name || '未命名旅程').slice(0, 200);
+        trip.defaultRegion = safeRegion(trip.defaultRegion);
+        trip.rates = trip.rates && typeof trip.rates === 'object' ? trip.rates : { JPY: 0.052, KRW: 0.0059 };
         if (!Array.isArray(trip.quickInfo)) trip.quickInfo = deepClone(DEFAULT_QUICK_INFO);
+        trip.quickInfo = trip.quickInfo.filter(x => x && typeof x === 'object').map((x, i) => ({ id: safeId(x.id, `qi${i}`), title: String(x.title || ''), copyVal: String(x.copyVal || ''), body: String(x.body || '') }));
         if (!Array.isArray(trip.standaloneTickets)) trip.standaloneTickets = [];
+        trip.standaloneTickets = trip.standaloneTickets.filter(Boolean).map((x, i) => ({ ...ensureQr(x), id: safeId(x.id, `tk${i}`) }));
         if (!Array.isArray(trip.prep)) trip.prep = [];
-        trip.prep.forEach((p, idx) => normalizePrepItem(p, idx));
+        trip.prep = trip.prep.filter(x => x && typeof x === 'object').map((p, idx) => {
+          p.id = safeId(p.id, `prep${idx}`); normalizePrepItem(p, idx); p.currency = safeCurrency(p.currency);
+          p.imgs = p.imgs.filter(isSafeImageRef); p.qrs = p.qrs.map(ensureQr).filter(q => q.data); return p;
+        });
+        if (!Array.isArray(trip.days)) trip.days = [];
+        trip.days = trip.days.filter(d => d && typeof d === 'object').map((day, dayIdx) => {
+          day.id = safeId(day.id, `day${dayIdx}`); day.region = safeRegion(day.region, trip.defaultRegion);
+          if (!Array.isArray(day.items)) day.items = [];
+          day.items = day.items.filter(x => x && typeof x === 'object').map((spot, spotIdx) => {
+            spot.id = safeId(spot.id, `spot${spotIdx}`); spot.startTime=normalizeTimeForDisplay(spot.startTime); spot.endTime=normalizeTimeForDisplay(spot.endTime); spot.img = isSafeImageRef(spot.img) ? spot.img : '';
+            if (!Array.isArray(spot.qrs)) spot.qrs = []; spot.qrs = spot.qrs.map(ensureQr).filter(q => q.data); return spot;
+          });
+          return day;
+        });
+        return trip;
       });
+      const localActive = localStorage.getItem(STORAGE_KEY_ACTIVE_TRIP);
+      workspace.activeTripId = workspace.trips.some(t => t.id === localActive) ? localActive : (workspace.trips.some(t => t.id === workspace.activeTripId) ? workspace.activeTripId : workspace.trips[0].id);
     }
 
     function sortPrepItemsByDone(trip) {
@@ -2412,10 +2592,12 @@
     }
 
     function getActiveTrip() {
+      if (!workspace?.trips?.length) normalizeAllTripsData();
       let trip = workspace.trips.find(t => t.id === workspace.activeTripId);
       if (!trip) {
         trip = workspace.trips[0];
         workspace.activeTripId = trip.id;
+        localStorage.setItem(STORAGE_KEY_ACTIVE_TRIP, trip.id);
       }
       return trip;
     }
@@ -2431,6 +2613,8 @@
     function persistWorkspaceLocal() {
       try {
         localStorage.setItem(STORAGE_KEY_WORKSPACE, JSON.stringify(workspace));
+        localStorage.setItem(STORAGE_KEY_ACTIVE_TRIP, workspace.activeTripId || '');
+        persistSyncState();
       } catch (e) {
         showToast('⚠️ 本機儲存空間已滿，建議清理舊旅程分頁');
       }
@@ -2442,18 +2626,18 @@
       return `
         <div class="qr-edit-list">
           ${qrList.length === 0 ? '<span style="font-size:12px; color:var(--text-sub);">尚未加入 QR Code，可於下方新增：</span>' : qrList.map((qr, qIdx) => `
-            <div class="qr-edit-card" data-qr-idx="${qIdx}">
+            <div class="qr-edit-card" data-qr-id="${escapeHtml(qr.id)}">
               <div class="qr-edit-card-top">
-                <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" />
+                <img src="${escapeHtml(getImageSrcSync(qr.data))}" data-img-ref="${escapeHtml(qr.data)}" loading="lazy" decoding="async" alt="${escapeHtml(qr.label || 'QR Code')}" />
                 <div class="qr-edit-card-info">
                   <strong>QR 憑證 #${qIdx + 1}</strong><br/>
                   <span style="color:var(--text-sub);">${escapeHtml(qr.label || '電子憑證')}</span>
                 </div>
               </div>
               <div class="qr-edit-card-actions">
-                <input type="file" accept="image/*" id="replace-${prefix}qr-${itemId}-${qIdx}" data-${kindPrefix}-file="replace-qr" data-idx="${qIdx}" data-qr-idx="${qIdx}" style="display:none;" />
-                <button type="button" class="mini-btn" data-${kindPrefix}-action="trigger-replace-qr" data-idx="${qIdx}" data-qr-idx="${qIdx}">🔄 更換 QR</button>
-                <button type="button" class="mini-btn del" data-${kindPrefix}-action="remove-qr" data-idx="${qIdx}" data-qr-idx="${qIdx}">🗑️ 刪除 QR</button>
+                <input type="file" accept="image/*" id="replace-${prefix}qr-${itemId}-${qr.id}" data-${kindPrefix}-file="replace-qr" data-qr-id="${escapeHtml(qr.id)}" style="display:none;" />
+                <button type="button" class="mini-btn" data-${kindPrefix}-action="trigger-replace-qr" data-qr-id="${escapeHtml(qr.id)}">🔄 更換 QR</button>
+                <button type="button" class="mini-btn del" data-${kindPrefix}-action="remove-qr" data-qr-id="${escapeHtml(qr.id)}">🗑️ 刪除 QR</button>
               </div>
             </div>
           `).join('')}
@@ -2479,61 +2663,43 @@
 
     async function fetchCityWeather(cityKey) {
       const cfg = CITY_COORDS[cityKey] || CITY_COORDS.fukuoka;
-      if (weatherCache[cityKey]) return weatherCache[cityKey];
+      const cached = weatherCache[cityKey];
+      if (cached?.data && cached.expiresAt > Date.now()) return cached.data;
+      if (cached?.failedAt && Date.now() - cached.failedAt < 5 * 60 * 1000) return cached.data;
       if (inFlightWeather[cityKey]) return inFlightWeather[cityKey];
-
       inFlightWeather[cityKey] = (async () => {
-        for (const m of [cfg.model, 'best_match']) {
+        for (const m of [...new Set([cfg.model, 'best_match'])]) {
           try {
             const url = `https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=auto&models=${m}`;
-            const res = await fetch(url);
-            if (!res.ok) continue;
-            const data = await res.json();
-            const cur = data.current;
+            const res = await fetchWithRetry(url, { method: 'GET' }, 1, 12000);
+            const data = await res.json(), cur = data.current, daily = data.daily;
             if (!cur || cur.temperature_2m == null) continue;
-
             const info = wmoToIconAndText(cur.weather_code);
-            const daily = data.daily;
-            const forecast = (daily?.time || []).map((t, idx) => {
-              const dInfo = wmoToIconAndText(daily.weather_code[idx]);
-              return {
-                date: t,
-                icon: dInfo.icon,
-                text: dInfo.text,
-                max: daily.temperature_2m_max[idx] != null ? Math.round(daily.temperature_2m_max[idx]) : '--',
-                min: daily.temperature_2m_min[idx] != null ? Math.round(daily.temperature_2m_min[idx]) : '--',
-                pop: daily.precipitation_probability_max?.[idx] ?? null
-              };
-            });
-
-            const result = {
-              cityName: cfg.name, shortName: cfg.short, source: cfg.source,
-              icon: info.icon, text: info.text,
-              temp: Math.round(cur.temperature_2m),
-              apparent: Math.round(cur.apparent_temperature ?? cur.temperature_2m),
-              humidity: cur.relative_humidity_2m != null ? Math.round(cur.relative_humidity_2m) : '--',
-              wind: cur.wind_speed_10m != null ? Math.round(cur.wind_speed_10m) : '--',
-              forecast
-            };
-            weatherCache[cityKey] = result;
+            const result = { cityName: cfg.name, shortName: cfg.short, source: cfg.source, icon: info.icon, text: info.text,
+              temp: Math.round(cur.temperature_2m), apparent: Math.round(cur.apparent_temperature ?? cur.temperature_2m),
+              humidity: cur.relative_humidity_2m != null ? Math.round(cur.relative_humidity_2m) : '--', wind: cur.wind_speed_10m != null ? Math.round(cur.wind_speed_10m) : '--',
+              forecast: (daily?.time || []).map((t, idx) => { const di = wmoToIconAndText(daily.weather_code[idx]); return { date:t, icon:di.icon, text:di.text, max:daily.temperature_2m_max[idx] == null?'--':Math.round(daily.temperature_2m_max[idx]), min:daily.temperature_2m_min[idx] == null?'--':Math.round(daily.temperature_2m_min[idx]), pop:daily.precipitation_probability_max?.[idx] ?? null }; }) };
+            weatherCache[cityKey] = { data: result, expiresAt: Date.now() + 30 * 60 * 1000, failedAt: 0 };
             return result;
           } catch (e) {}
         }
-        return { cityName: cfg.name, shortName: cfg.short, source: cfg.source, icon: '⛅', text: '暫無連線', temp: '--', apparent: '--', humidity: '--', wind: '--', forecast: [] };
+        const fallback = cached?.data || { cityName:cfg.name, shortName:cfg.short, source:cfg.source, icon:'⛅', text:'暫無連線', temp:'--', apparent:'--', humidity:'--', wind:'--', forecast:[] };
+        weatherCache[cityKey] = { data:fallback, expiresAt:0, failedAt:Date.now() };
+        return fallback;
       })();
-
-      const out = await inFlightWeather[cityKey];
-      delete inFlightWeather[cityKey];
-      return out;
+      try { return await inFlightWeather[cityKey]; } finally { delete inFlightWeather[cityKey]; }
     }
 
     async function renderWeatherPage(regionKey) {
-      selectedWeatherRegion = regionKey || selectedWeatherRegion;
+      selectedWeatherRegion = safeRegion(regionKey || selectedWeatherRegion);
+      const renderToken = ++weatherRenderToken;
       document.querySelectorAll('#weatherCityButtons .filter-chip').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.region === selectedWeatherRegion);
       });
 
-      const w = await fetchCityWeather(selectedWeatherRegion);
+      const requestedRegion = selectedWeatherRegion;
+      const w = await fetchCityWeather(requestedRegion);
+      if (renderToken !== weatherRenderToken || requestedRegion !== selectedWeatherRegion) return;
       $('wPageSource').textContent = w.source;
       $('wPageCityName').textContent = w.cityName;
       $('wPageDesc').textContent = `${w.text}（即時更新）`;
@@ -2563,9 +2729,10 @@
       }).join('');
     }
 
-    document.querySelectorAll('#weatherCityButtons .filter-chip').forEach(btn => {
-      btn.addEventListener('click', () => renderWeatherPage(btn.dataset.region));
-    });
+    function renderWeatherCityButtons() {
+      $('weatherCityButtons').innerHTML=Object.entries(CITY_COORDS).map(([key,cfg])=>`<button type="button" class="filter-chip ${key===selectedWeatherRegion?'active':''}" data-region="${key}">${cfg.locale==='ko'?'🇰🇷':(cfg.locale==='ja'?'🇯🇵':'🌏')} ${escapeHtml(cfg.short)}</button>`).join('');
+    }
+    $('weatherCityButtons').addEventListener('click', e=>{const btn=e.target.closest('[data-region]');if(btn)renderWeatherPage(btn.dataset.region);});
 
     // ================= 5. Firebase 13-Byte Heartbeat & Granular Sync =================
     function setSyncBadge(state, text) {
@@ -2575,211 +2742,126 @@
       badge.textContent = text;
     }
 
-    async function fetchWithRetry(url, options, retries = 2) {
+    async function fetchWithRetry(url, options = {}, retries = 2, timeoutMs = 15000) {
+      let lastError;
       for (let attempt = 0; attempt <= retries; attempt++) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 8500);
           const res = await fetch(url, { ...options, signal: controller.signal });
-          clearTimeout(timer);
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (!res.ok) {
+            const err = new Error('HTTP ' + res.status); err.status = res.status;
+            if (res.status >= 400 && res.status < 500 && ![408, 429].includes(res.status)) throw Object.assign(err, { noRetry: true });
+            throw err;
+          }
           return res;
         } catch (err) {
-          if (attempt === retries) throw err;
-          await new Promise(r => setTimeout(r, 450 * (attempt + 1)));
-        }
+          lastError = err;
+          if (err.noRetry || attempt === retries) throw err;
+          const retryAfter = Number(err?.headers?.get?.('Retry-After')) || 0;
+          await new Promise(r => setTimeout(r, Math.max(retryAfter * 1000, 500 * (2 ** attempt) + Math.random() * 250)));
+        } finally { clearTimeout(timer); }
       }
+      throw lastError;
     }
 
-    async function flushPendingCloudPush() {
+    function scheduleSyncRetry() {
+      clearTimeout(syncRetryTimer);
+      const delay = Math.min(60000, 1000 * (2 ** Math.min(syncRetryAttempt++, 6)));
+      syncRetryTimer = setTimeout(async () => { await flushPendingCloudPush(); if (!pendingSyncSlices.size && !deletedTripIdsQueue.size) pullWorkspaceFromCloud(false); }, delay);
+    }
+
+    async function flushPendingCloudPushNow() {
       clearTimeout(syncDebounceTimer);
-      const slices = Array.from(pendingSyncSlices);
-      pendingSyncSlices.clear();
-      const deletedTrips = Array.from(deletedTripIdsQueue);
-      deletedTripIdsQueue.clear();
-
+      await flushImageUploadQueue();
+      const slices = Array.from(pendingSyncSlices); const deletedTrips = Array.from(deletedTripIdsQueue);
       if (!slices.length && !deletedTrips.length) return;
-
-      activeSyncCount++;
-      setSyncBadge('syncing', '🔄 同步中');
+      slices.forEach(s => pendingSyncSlices.delete(s)); deletedTrips.forEach(id => deletedTripIdsQueue.delete(id)); persistSyncState();
+      activeSyncCount++; setSyncBadge('syncing', '🔄 同步中');
       try {
-        const updates = {
-          'workspace/updatedAt': workspace.updatedAt,
-          'workspace/activeTripId': workspace.activeTripId
-        };
-
+        const updates = { 'workspace/updatedAt': { '.sv': 'timestamp' } };
         deletedTrips.forEach(delId => {
-          updates[`workspace/tripsMeta/${delId}`] = null;
-          updates[`workspace/tripsPrepMap/${delId}`] = null;
-          updates[`workspace/tripsDays/${delId}`] = null;
+          updates[`workspace/tripsMeta/${delId}`] = null; updates[`workspace/tripsPrepMap/${delId}`] = null; updates[`workspace/tripsDays/${delId}`] = null;
         });
-
         slices.forEach(rawSlice => {
-          const [tripId, slice] = rawSlice.split('::');
-          const trip = workspace.trips.find(t => t.id === tripId);
-          if (!trip) return;
-
-          if (slice === 'ALL' || slice === 'META') {
-            updates[`workspace/tripsMeta/${trip.id}`] = {
-              id: trip.id,
-              name: trip.name,
-              defaultRegion: trip.defaultRegion || 'fukuoka',
-              rates: trip.rates || { JPY: 0.052, KRW: 0.0059 },
-              quickInfo: trip.quickInfo || DEFAULT_QUICK_INFO,
-              standaloneTickets: trip.standaloneTickets || []
-            };
-          }
-
+          const [tripId, slice, childId] = rawSlice.split('::'); const trip = workspace.trips.find(t => t.id === tripId); if (!trip) return;
+          if (slice === 'ALL' || slice === 'META') updates[`workspace/tripsMeta/${trip.id}`] = { id:trip.id, name:trip.name, defaultRegion:trip.defaultRegion, rates:trip.rates, quickInfo:trip.quickInfo, standaloneTickets:trip.standaloneTickets, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} };
           if (slice === 'ALL') {
-            const prepMap = {};
-            trip.prep.forEach((p, idx) => { prepMap[p.id] = { ...p, _order: idx }; });
-            updates[`workspace/tripsPrepMap/${trip.id}`] = prepMap;
-
-            const daysMap = {};
-            trip.days.forEach((d, idx) => { daysMap[d.id] = { ...d, _order: idx }; });
-            updates[`workspace/tripsDays/${trip.id}`] = daysMap;
+            const prepMap = {}; trip.prep.forEach((p, idx) => { prepMap[p.id] = { ...p, _order:idx, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} }; }); updates[`workspace/tripsPrepMap/${trip.id}`] = prepMap;
+            const daysMap = {}; trip.days.forEach((d, idx) => { const itemsMap={}; (d.items||[]).forEach((item,itemIdx)=>{itemsMap[item.id]={...item,_order:itemIdx,_version:localEditSeq,_updatedAt:{'.sv':'timestamp'}};}); daysMap[d.id] = { ...d, items:itemsMap, _order:idx, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} }; }); updates[`workspace/tripsDays/${trip.id}`] = daysMap;
           } else if (slice === 'PREP') {
-            const prepMap = {};
-            trip.prep.forEach((p, idx) => { prepMap[p.id] = { ...p, _order: idx }; });
-            updates[`workspace/tripsPrepMap/${trip.id}`] = prepMap;
+            trip.prep.forEach((p, idx) => { updates[`workspace/tripsPrepMap/${trip.id}/${p.id}`] = { ...p, _order:idx, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} }; });
           } else if (slice.startsWith('PREP_ITEM:')) {
-            const pId = slice.slice(10);
-            const idx = trip.prep.findIndex(p => p.id === pId);
-            updates[`workspace/tripsPrepMap/${trip.id}/${pId}`] = idx > -1 ? { ...trip.prep[idx], _order: idx } : null;
+            const pId = slice.slice(10), idx = trip.prep.findIndex(p => p.id === pId); updates[`workspace/tripsPrepMap/${trip.id}/${pId}`] = idx > -1 ? { ...trip.prep[idx], _order:idx, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} } : null;
+          } else if (slice.startsWith('DAY_ITEM:')) {
+            const [, dId, itemId] = slice.split(':'); const dIdx = trip.days.findIndex(d => d.id === dId); const day = trip.days[dIdx]; const item = day?.items.find(x => x.id === itemId);
+            updates[`workspace/tripsDays/${trip.id}/${dId}/items/${itemId}`] = item ? { ...item, _version:localEditSeq, _updatedAt:{'.sv':'timestamp'} } : null;
           } else if (slice.startsWith('DAY:')) {
-            const dId = slice.slice(4);
-            const idx = trip.days.findIndex(d => d.id === dId);
-            if (idx > -1) updates[`workspace/tripsDays/${trip.id}/${dId}`] = { ...trip.days[idx], _order: idx };
+            const dId = slice.slice(4), idx = trip.days.findIndex(d => d.id === dId); if(idx>-1){const d=trip.days[idx],itemsMap={};(d.items||[]).forEach((item,itemIdx)=>{itemsMap[item.id]={...item,_order:itemIdx,_version:localEditSeq,_updatedAt:{'.sv':'timestamp'}};});updates[`workspace/tripsDays/${trip.id}/${dId}`]={...d,items:itemsMap,_order:idx,_version:localEditSeq,_updatedAt:{'.sv':'timestamp'}};}else updates[`workspace/tripsDays/${trip.id}/${dId}`]=null;
           }
         });
-
-        await fetchWithRetry(`${FIREBASE_BASE_URL}/.json`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(updates)
-        }, 2);
-
-        setSyncBadge('', '☁️ 雙人已同步');
+        await fetchWithRetry(`${FIREBASE_BASE_URL}/.json`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(updates) }, 3, 20000);
+        const tsRes = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json`, { method:'GET' }, 1, 10000);
+        workspace.updatedAt = Number(await tsRes.json()) || Math.max(Number(workspace.updatedAt)||0, Date.now());
+        persistWorkspaceLocal(); syncRetryAttempt = 0; setSyncBadge('', '☁️ 雙人已同步');
       } catch (err) {
-        slices.forEach(s => pendingSyncSlices.add(s));
-        deletedTrips.forEach(id => deletedTripIdsQueue.add(id));
-        setSyncBadge('error', '⚠️ 離線暫存');
-      } finally {
-        activeSyncCount = Math.max(0, activeSyncCount - 1);
-      }
+        slices.forEach(s => pendingSyncSlices.add(s)); deletedTrips.forEach(id => deletedTripIdsQueue.add(id)); persistSyncState();
+        setSyncBadge('error', '⚠️ 離線暫存'); scheduleSyncRetry();
+      } finally { activeSyncCount = Math.max(0, activeSyncCount - 1); }
+    }
+
+    function flushPendingCloudPush() {
+      syncChain = syncChain.then(flushPendingCloudPushNow, flushPendingCloudPushNow);
+      return syncChain;
     }
 
     function saveWorkspace(slices = 'ALL', immediate = false, targetTripId = null) {
-      workspace.updatedAt = Date.now();
-      persistWorkspaceLocal();
-      updateTicketsNavBadge();
-
-      const tId = targetTripId || getActiveTrip().id;
+      localEditSeq++; workspace.updatedAt = Math.max(Date.now(), (Number(workspace.updatedAt)||0) + 1);
       const arr = Array.isArray(slices) ? slices : [slices];
-      arr.forEach(s => pendingSyncSlices.add(`${tId}::${s}`));
-      clearTimeout(syncDebounceTimer);
-      if (immediate) flushPendingCloudPush();
-      else syncDebounceTimer = setTimeout(flushPendingCloudPush, 350);
+      if (arr.includes('ALL') && !targetTripId) workspace.trips.forEach(t => pendingSyncSlices.add(`${t.id}::ALL`));
+      else { const tId = targetTripId || getActiveTrip().id; arr.forEach(slice => pendingSyncSlices.add(`${tId}::${slice}`)); }
+      persistWorkspaceLocal(); updateTicketsNavBadge(); persistSyncState(); clearTimeout(syncDebounceTimer);
+      if (immediate) return flushPendingCloudPush();
+      syncDebounceTimer = setTimeout(flushPendingCloudPush, 350);
     }
 
     async function pullWorkspaceFromCloud(forceOverride = false) {
-      if ((activeSyncCount > 0 || pendingSyncSlices.size > 0 || deletedTripIdsQueue.size > 0) && !forceOverride) return;
-      try {
-        const localTs = Number(workspace.updatedAt) || 0;
-
-        if (!forceOverride && localTs > 0) {
-          const tsRes = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json?t=${Date.now()}`, { method: 'GET' }, 1);
+      if (pullInFlight) return pullInFlight;
+      pullInFlight = (async () => {
+        await flushPendingCloudPush();
+        const seqAtStart = localEditSeq, localTs = Number(workspace.updatedAt) || 0;
+        try {
+          const tsRes = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json?t=${Date.now()}`, { method:'GET' }, 1, 10000);
           const cloudTs = Number(await tsRes.json()) || 0;
-          if (cloudTs > 0 && cloudTs <= localTs) {
-            setSyncBadge('', '☁️ 雙人已同步');
-            return;
-          }
-        }
-
-        const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace.json?t=${Date.now()}`, { method: 'GET' }, 1);
-        const raw = await res.json();
-
-        if (!raw) {
-          saveWorkspace('ALL', true);
-          return;
-        }
-
-        const cloudTs = Number(raw.updatedAt) || 0;
-        if (forceOverride || cloudTs > localTs) {
-          if (raw.tripsMeta && typeof raw.tripsMeta === 'object') {
-            const currentActiveId = workspace.activeTripId;
-            const rebuiltTrips = Object.values(raw.tripsMeta).filter(Boolean).map(meta => {
-              let cloudPrep = raw.tripsPrepMap?.[meta.id]
-                ? Object.values(raw.tripsPrepMap[meta.id]).filter(Boolean).sort((a, b) => (a._order ?? 0) - (b._order ?? 0))
-                : [];
-              const cloudDays = raw.tripsDays?.[meta.id]
-                ? Object.values(raw.tripsDays[meta.id]).filter(Boolean).sort((a, b) => (a._order ?? 0) - (b._order ?? 0))
-                : deepClone(INITIAL_TRIPS[0].days);
-
-              const localTrip = workspace.trips.find(t => t.id === meta.id);
-              if (editingPrepId && localTrip) {
-                const lItem = localTrip.prep.find(p => p.id === editingPrepId);
-                if (lItem) {
-                  cloudPrep = cloudPrep.some(p => p.id === editingPrepId)
-                    ? cloudPrep.map(p => p.id === editingPrepId ? lItem : p)
-                    : [lItem, ...cloudPrep];
-                }
-              }
-
-              let mergedDays = cloudDays;
-              if ((editingSpotId || editingDayHeader) && localTrip) {
-                mergedDays = mergedDays.map(cDay => {
-                  const lDay = localTrip.days.find(d => d.id === cDay.id);
-                  if (!lDay) return cDay;
-                  let nextDay = { ...cDay };
-                  if (editingDayHeader && cDay.id === selectedDayId) {
-                    nextDay.date = lDay.date;
-                    nextDay.shortDate = lDay.shortDate;
-                    nextDay.city = lDay.city;
-                    nextDay.region = lDay.region;
-                  }
-                  if (editingSpotId) {
-                    const lSpot = lDay.items.find(s => s.id === editingSpotId);
-                    if (lSpot) {
-                      nextDay.items = nextDay.items.some(s => s.id === editingSpotId)
-                        ? nextDay.items.map(s => s.id === editingSpotId ? lSpot : s)
-                        : [...nextDay.items, lSpot];
-                    }
-                  }
-                  return nextDay;
-                });
-              }
-
-              return {
-                ...meta,
-                standaloneTickets: Array.isArray(meta.standaloneTickets) ? meta.standaloneTickets : [],
-                quickInfo: (editingQuickInfo && localTrip) ? localTrip.quickInfo : (Array.isArray(meta.quickInfo) ? meta.quickInfo : deepClone(DEFAULT_QUICK_INFO)),
-                prep: cloudPrep,
-                days: mergedDays
-              };
+          if (!forceOverride && cloudTs > 0 && cloudTs <= localTs) { setSyncBadge('', '☁️ 雙人已同步'); return; }
+          const [metaRes, prepRes, daysRes] = await Promise.all([
+            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsMeta.json?t=${Date.now()}`, {method:'GET'}, 1, 15000),
+            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsPrepMap.json?t=${Date.now()}`, {method:'GET'}, 1, 15000),
+            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsDays.json?t=${Date.now()}`, {method:'GET'}, 1, 15000)
+          ]);
+          const [tripsMeta, tripsPrepMap, tripsDays] = await Promise.all([metaRes.json(), prepRes.json(), daysRes.json()]);
+          if (!tripsMeta || typeof tripsMeta !== 'object') { workspace.updatedAt = cloudTs || localTs; saveWorkspace('ALL', true); return; }
+          if (localEditSeq !== seqAtStart || hasActiveDraft()) { setSyncBadge('error', '✏️ 已保留本機編輯；稍後再套用雲端更新'); return; }
+          const currentActiveId = workspace.activeTripId;
+          const rebuiltTrips = Object.values(tripsMeta).filter(Boolean).map(meta => {
+            const prepMap = tripsPrepMap?.[meta.id] || {};
+            const daysMap = tripsDays?.[meta.id] || {};
+            const cloudPrep = Object.values(prepMap).filter(Boolean).sort((a,b)=>(a._order??0)-(b._order??0));
+            const cloudDays = Object.values(daysMap).filter(Boolean).sort((a,b)=>(a._order??0)-(b._order??0)).map(day => {
+              if (day.items && !Array.isArray(day.items)) day.items = Object.values(day.items).filter(Boolean).sort((a,b)=>(a._order??0)-(b._order??0));
+              return day;
             });
-
-            if (rebuiltTrips.length) {
-              const preferredActiveId = rebuiltTrips.some(t => t.id === currentActiveId)
-                ? currentActiveId
-                : (rebuiltTrips.some(t => t.id === raw.activeTripId) ? raw.activeTripId : rebuiltTrips[0].id);
-              workspace = {
-                updatedAt: cloudTs,
-                activeTripId: preferredActiveId,
-                trips: rebuiltTrips
-              };
-            }
-          }
-          normalizeAllTripsData();
-          const migrated = extractInlineBase64FromWorkspace(workspace, true);
-          persistWorkspaceLocal();
-          if (migrated) saveWorkspace('ALL', false);
-          renderActiveViewOnly();
-        }
-        setSyncBadge('', '☁️ 雙人已同步');
-      } catch (err) {
-        setSyncBadge('error', '⚠️ 連線異常');
-      }
+            if (!cloudDays.length) showToast(`⚠️ 「${String(meta.name || '旅程')}」雲端缺少日程，已保留為空白而沒有套用其他旅程資料`);
+            return { ...meta, standaloneTickets:Array.isArray(meta.standaloneTickets)?meta.standaloneTickets:[], quickInfo:Array.isArray(meta.quickInfo)?meta.quickInfo:deepClone(DEFAULT_QUICK_INFO), prep:cloudPrep, days:cloudDays };
+          });
+          if (!rebuiltTrips.length) return;
+          workspace = { updatedAt:cloudTs || localTs, activeTripId:rebuiltTrips.some(t=>t.id===currentActiveId)?currentActiveId:rebuiltTrips[0].id, trips:rebuiltTrips };
+          normalizeAllTripsData(); extractInlineBase64FromWorkspace(workspace, true); persistWorkspaceLocal();
+          if (!hasActiveDraft()) renderActiveViewOnly(); else setSyncBadge('error', '✏️ 雲端更新待編輯完成');
+          setSyncBadge('', '☁️ 雙人已同步');
+        } catch (err) { setSyncBadge('error', '⚠️ 連線異常'); }
+      })().finally(() => { pullInFlight = null; });
+      return pullInFlight;
     }
 
     $('cloudSyncStatus').addEventListener('click', () => { setSyncBadge('syncing', '🔄 同步中'); pullWorkspaceFromCloud(true); });
@@ -2788,11 +2870,12 @@
     $('openFirebaseRuleBtn').addEventListener('click', () => $('firebaseRuleModal').classList.add('open'));
     $('copyFirebaseRuleBtn').addEventListener('click', () => copyTextWithToast($('firebaseRuleCode').textContent, '已複製 Firebase 規則代碼！'));
 
-    setInterval(() => { if (document.visibilityState === 'visible') pullWorkspaceFromCloud(false); }, 15000);
+    setInterval(async () => { if (document.visibilityState === 'visible') { await flushPendingCloudPush(); pullWorkspaceFromCloud(false); } }, 15000);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         pullWorkspaceFromCloud(false);
         const lb = $('mediaLightbox');
+      const requestToken = ++lightboxRequestToken;
         if (lb.classList.contains('open') && lb.classList.contains('qr-mode')) requestScannerWakeLock();
       } else {
         releaseScannerWakeLock();
@@ -2804,24 +2887,51 @@
     });
 
     // ================= 6. Unified Modal & Lightbox Controls =================
+    let lastModalFocus = null;
     document.querySelectorAll('.modal-backdrop').forEach(modal => {
+      modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.tabIndex = -1;
       modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('open');
+        if (e.target === modal) { modal.classList.remove('open'); if (modal.id === 'quickInfoModal') editingQuickInfo = false; }
       });
     });
 
     document.addEventListener('click', (e) => {
       const closeTarget = e.target.closest('[data-close-modal]');
-      if (closeTarget) $(closeTarget.dataset.closeModal)?.classList.remove('open');
+      if (closeTarget) { const modal = $(closeTarget.dataset.closeModal); modal?.classList.remove('open'); if (modal?.id === 'quickInfoModal') editingQuickInfo = false; }
     });
 
+    document.addEventListener('keydown', (e) => {
+      const modal = Array.from(document.querySelectorAll('.modal-backdrop.open, .media-lightbox.open')).pop();
+      if (!modal) return;
+      if (e.key === 'Escape') { e.preventDefault(); if (modal.id === 'mediaLightbox') closeMediaLightbox(); else { modal.classList.remove('open'); if (modal.id === 'quickInfoModal') editingQuickInfo = false; } return; }
+      if (e.key === 'Tab') {
+        const focusable = Array.from(modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'));
+        if (!focusable.length) { e.preventDefault(); modal.focus(); return; }
+        const first=focusable[0], last=focusable[focusable.length-1];
+        if (e.shiftKey && document.activeElement===first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement===last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    function showAppDialog({ title='確認', message='', inputValue=null, confirmText='確定' } = {}) {
+      return new Promise(resolve => {
+        const modal=$('appDialogModal'), input=$('appDialogInput'); $('appDialogTitle').textContent=title; $('appDialogMessage').textContent=message; $('appDialogConfirmBtn').textContent=confirmText;
+        input.style.display=inputValue===null?'none':'block'; input.value=inputValue ?? '';
+        const finish = value => { modal.classList.remove('open'); $('appDialogConfirmBtn').onclick=null; $('appDialogCancelBtn').onclick=null; resolve(value); };
+        $('appDialogConfirmBtn').onclick=()=>finish(inputValue===null?true:input.value.trim()); $('appDialogCancelBtn').onclick=()=>finish(inputValue===null?false:null);
+        modal.classList.add('open'); requestAnimationFrame(()=> (inputValue===null?$('appDialogConfirmBtn'):input).focus());
+      });
+    }
+
     async function requestScannerWakeLock() {
+      if (!('wakeLock' in navigator)) { $('mediaLightboxHint').textContent = '💡 此瀏覽器不支援螢幕常亮，掃描時請保持畫面亮起'; return false; }
+      const requestedForOpenLightbox = $('mediaLightbox').classList.contains('open');
       try {
-        if ('wakeLock' in navigator && !wakeLockSentinel) {
-          wakeLockSentinel = await navigator.wakeLock.request('screen');
-          wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
-        }
-      } catch (e) {}
+        const sentinel = await navigator.wakeLock.request('screen');
+        if (!requestedForOpenLightbox || !$('mediaLightbox').classList.contains('open')) { await sentinel.release(); return false; }
+        wakeLockSentinel = sentinel; sentinel.addEventListener('release', () => { if (wakeLockSentinel===sentinel) wakeLockSentinel=null; });
+        $('mediaLightboxHint').textContent = '💡 已啟用螢幕常亮；點擊空白處關閉'; return true;
+      } catch (e) { $('mediaLightboxHint').textContent = '💡 無法啟用螢幕常亮，掃描時請保持畫面亮起'; return false; }
     }
 
     function releaseScannerWakeLock() {
@@ -2842,10 +2952,11 @@
       if (isQrMode) requestScannerWakeLock();
 
       const fullSrc = await resolveImageAsync(refOrSrc);
-      if (fullSrc && fullSrc !== TRANSPARENT_PIXEL) $('mediaLightboxImg').src = fullSrc;
+      if (requestToken === lightboxRequestToken && lb.classList.contains('open') && fullSrc && fullSrc !== TRANSPARENT_PIXEL) $('mediaLightboxImg').src = fullSrc;
     }
 
     function closeMediaLightbox() {
+      lightboxRequestToken++;
       $('mediaLightbox').classList.remove('open', 'qr-mode');
       releaseScannerWakeLock();
     }
@@ -2932,6 +3043,7 @@
     function renderQuickInfoModal() {
       const trip = getActiveTrip();
       const container = $('quickInfoBodyContainer');
+      const formSnapshot = captureFormState(container);
       $('toggleEditQuickInfoBtn').textContent = editingQuickInfo ? '✓ 完成編輯' : '✎ 編輯';
 
       if (editingQuickInfo) {
@@ -2956,6 +3068,7 @@
           </div>
         `).join('');
       }
+      restoreFormState(container, formSnapshot); wireFormLabels(container);
     }
 
     $('quickInfoBodyContainer').addEventListener('click', (e) => {
@@ -2993,8 +3106,8 @@
     });
 
     function openDriverFlashcard(title, mapQuery, region) {
-      const isKorea = (region === 'busan' || region === 'seoul');
-      $('driverGreetingText').textContent = isKorea ? '기사님, 여기로 가주세요 (司機先生，請載我去這裡)' : 'すみません、ここまでお願いします (不好意思，請載我去這裡)';
+      const locale = CITY_COORDS[safeRegion(region)]?.locale || 'zh';
+      $('driverGreetingText').textContent = locale === 'ko' ? '기사님, 여기로 가주세요 (司機先生，請載我去這裡)' : (locale === 'ja' ? 'すみません、ここまでお願いします (不好意思，請載我去這裡)' : '司機先生，請載我去這裡');
       const mainDest = (mapQuery && mapQuery !== title) ? mapQuery : title;
       $('driverBigDestText').textContent = mainDest;
       $('driverSubAddrText').textContent = (mapQuery && mapQuery !== title) ? title : '';
@@ -3010,9 +3123,10 @@
     });
 
     $('confirmAddStandaloneTicketBtn').addEventListener('click', async () => {
+      const saveBtn = $('confirmAddStandaloneTicketBtn'); if (saveBtn.disabled) return; saveBtn.disabled = true;
       const fileInput = $('standaloneTicketFile');
       const label = $('standaloneTicketLabel').value.trim() || '電子門票 / 憑證';
-      if (!fileInput?.files?.[0]) return showToast('⚠️ 請先選擇一張 QR Code 圖片');
+      if (!fileInput?.files?.[0]) { saveBtn.disabled = false; return showToast('⚠️ 請先選擇一張 QR Code 圖片'); }
       const b64 = await compressImageToDataUrl(fileInput.files[0], true);
       if (b64) {
         const imgRef = storeImageAsset(b64, true);
@@ -3021,7 +3135,8 @@
         $('addTicketModal').classList.remove('open');
         renderTicketsPage();
         showToast('🎟️ 門票 QR Code 已儲存！');
-      }
+      } else showToast('⚠️ 圖片格式不支援或處理失敗');
+      saveBtn.disabled = false;
     });
 
     function collectAllTickets() {
@@ -3031,10 +3146,10 @@
         list.push({ kind: 'STANDALONE', ticketId: tk.id, source: '🎟️ 獨立上傳門票', label: tk.label || `門票 #${idx + 1}`, data: tk.data, used: Boolean(tk.used) });
       });
       trip.days.forEach(d => d.items.forEach(s => (s.qrs || []).forEach((qr, idx) => {
-        list.push({ kind: 'SPOT', dayId: d.id, itemId: s.id, qrIdx: idx, source: `${d.badge} (${d.shortDate || d.date}) ｜ ${s.title}`, label: qr.label || `電子票券 #${idx + 1}`, data: qr.data, used: Boolean(qr.used) });
+        list.push({ kind: 'SPOT', dayId: d.id, itemId: s.id, qrId: qr.id, source: `${d.badge} (${d.shortDate || d.date}) ｜ ${s.title}`, label: qr.label || `電子票券 #${idx + 1}`, data: qr.data, used: Boolean(qr.used) });
       })));
       trip.prep.forEach(p => (p.qrs || []).forEach((qr, idx) => {
-        list.push({ kind: 'PREP', itemId: p.id, qrIdx: idx, source: `購物/憑證 [${p.category}] ｜ ${p.title}`, label: qr.label || `憑證 QR #${idx + 1}`, data: qr.data, used: Boolean(qr.used) });
+        list.push({ kind: 'PREP', itemId: p.id, qrId: qr.id, source: `購物/憑證 [${p.category}] ｜ ${p.title}`, label: qr.label || `憑證 QR #${idx + 1}`, data: qr.data, used: Boolean(qr.used) });
       }));
       return list;
     }
@@ -3067,10 +3182,10 @@
         return;
       }
 
-      container.innerHTML = `<div class="ticket-grid">${filtered.map(t => {
+      patchContainerHtml(container, `<div class="ticket-grid">${filtered.map(t => {
         const targetId = t.kind === 'STANDALONE' ? t.ticketId : t.itemId;
         return `
-          <div class="ticket-card ${t.used ? 'used-dimmed' : ''}" data-tk-kind="${t.kind}" data-tk-day="${escapeHtml(t.dayId || '')}" data-tk-target="${escapeHtml(targetId)}" data-tk-idx="${t.qrIdx ?? 0}">
+          <div class="ticket-card ${t.used ? 'used-dimmed' : ''}" data-tk-kind="${t.kind}" data-tk-day="${escapeHtml(t.dayId || '')}" data-tk-target="${escapeHtml(targetId)}" data-tk-qr-id="${escapeHtml(t.qrId || '')}">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
               <div>
                 <span class="ticket-source-tag">${escapeHtml(t.source)}</span>
@@ -3078,16 +3193,16 @@
               </div>
               ${t.kind === 'STANDALONE' ? `<button type="button" class="mini-btn del" data-tk-action="delete">刪除</button>` : ''}
             </div>
-            <div class="ticket-qr-box" data-tk-action="scan" data-tk-ref="${escapeHtml(t.data)}" data-tk-label="${escapeHtml(t.label)}">
+            <button type="button" class="ticket-qr-box" data-tk-action="scan" data-tk-ref="${escapeHtml(t.data)}" data-tk-label="${escapeHtml(t.label)}">
               <img src="${getImageSrcSync(t.data)}" data-img-ref="${escapeHtml(t.data)}" alt="${escapeHtml(t.label)}" />
               <div style="font-size:11px; color:#666; margin-top:6px;">🔍 點擊開啟純白高對比掃描</div>
-            </div>
+            </button>
             <button type="button" class="ticket-used-btn ${t.used ? 'is-used' : ''}" data-tk-action="toggle-used">
               ${t.used ? '☑️ 已使用（點擊恢復未使用）' : '⬜ 標記為已使用'}
             </button>
           </div>
         `;
-      }).join('')}</div>`;
+      }).join('')}</div>`);
       hydrateLazyImages(container);
     }
 
@@ -3099,7 +3214,7 @@
       const kind = card.dataset.tkKind;
       const dayId = card.dataset.tkDay;
       const targetId = card.dataset.tkTarget;
-      const qrIdx = Number(card.dataset.tkIdx);
+      const qrId = card.dataset.tkQrId;
       const trip = getActiveTrip();
 
       if (action === 'scan') {
@@ -3110,10 +3225,10 @@
           if (tk) { tk.used = !tk.used; saveWorkspace('META'); }
         } else if (kind === 'SPOT') {
           const spot = trip.days.find(d => d.id === dayId)?.items.find(s => s.id === targetId);
-          if (spot?.qrs?.[qrIdx]) { spot.qrs[qrIdx].used = !spot.qrs[qrIdx].used; saveWorkspace(`DAY:${dayId}`); }
+          const qr = spot?.qrs?.find(q => q.id === qrId); if (qr) { qr.used = !qr.used; saveWorkspace(`DAY_ITEM:${dayId}:${targetId}`); }
         } else if (kind === 'PREP') {
           const prep = trip.prep.find(p => p.id === targetId);
-          if (prep?.qrs?.[qrIdx]) { prep.qrs[qrIdx].used = !prep.qrs[qrIdx].used; saveWorkspace(`PREP_ITEM:${targetId}`); }
+          const qr = prep?.qrs?.find(q => q.id === qrId); if (qr) { qr.used = !qr.used; saveWorkspace(`PREP_ITEM:${targetId}`); }
         }
         renderTicketsPage();
       } else if (action === 'delete' && kind === 'STANDALONE') {
@@ -3136,7 +3251,8 @@
       const trip = getActiveTrip();
       const rJpy = trip.rates.JPY || 0.052;
       const rKrw = trip.rates.KRW || 0.0059;
-      const amount = parseFloat($('fxAmountInput').value) || 0;
+      const rawAmount = Number($('fxAmountInput').value);
+      const amount = Number.isFinite(rawAmount) ? Math.min(1000000000, Math.max(0, rawAmount)) : 0;
       const from = $('fxFromCurrency').value;
 
       const hkdVal = from === 'JPY' ? amount * rJpy : (from === 'KRW' ? amount * rKrw : amount);
@@ -3185,7 +3301,7 @@
       const trip = getActiveTrip();
       const jVal = parseFloat($('modalJpyRateInput').value);
       const kVal = parseFloat($('modalKrwRateInput').value);
-      if (isNaN(jVal) || jVal <= 0 || isNaN(kVal) || kVal <= 0) return showToast('⚠️ 請輸入大於 0 的有效匯率數字');
+      if (!Number.isFinite(jVal) || jVal <= 0 || jVal > 1000 || !Number.isFinite(kVal) || kVal <= 0 || kVal > 1000) return showToast('⚠️ 請輸入大於 0 的有效匯率數字');
       trip.rates.JPY = jVal;
       trip.rates.KRW = kVal;
       saveWorkspace('META');
@@ -3197,29 +3313,25 @@
     // ================= 11. Image Compression =================
     function compressImageToDataUrl(file, isQrCode = false) {
       return new Promise((resolve) => {
-        if (!file) return resolve(null);
+        if (!file || file.size > 15 * 1024 * 1024 || !/^image\//.test(file.type || '')) return resolve(null);
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const MAX_W = isQrCode ? 850 : 480;
-            const QUALITY = isQrCode ? 0.86 : 0.65;
-            const scale = img.width > MAX_W ? MAX_W / img.width : 1;
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            const ctx = canvas.getContext('2d');
-            if (isQrCode) ctx.imageSmoothingEnabled = false;
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const mime = isQrCode ? 'image/webp' : 'image/jpeg';
-            const outUrl = canvas.toDataURL(mime, QUALITY);
-            resolve(outUrl.startsWith('data:image/webp') ? outUrl : canvas.toDataURL('image/jpeg', QUALITY));
+            try {
+              const canvas = document.createElement('canvas');
+              const maxW = isQrCode ? 1200 : 1400, maxPixels = isQrCode ? 12_000_000 : 8_000_000;
+              let scale = Math.min(1, maxW / img.width, Math.sqrt(maxPixels / Math.max(1, img.width * img.height)));
+              canvas.width = Math.max(1, Math.round(img.width * scale)); canvas.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = canvas.getContext('2d'); if (!ctx) return resolve(null);
+              ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              const outUrl = canvas.toDataURL(isQrCode ? 'image/png' : 'image/jpeg', isQrCode ? 1 : 0.78);
+              resolve(SAFE_DATA_IMAGE_RE.test(outUrl) ? outUrl : null);
+            } catch (err) { resolve(null); }
           };
-          img.onerror = () => resolve(null);
-          img.src = e.target.result;
+          img.onerror = () => resolve(null); img.src = e.target.result;
         };
-        reader.onerror = () => resolve(null);
-        reader.readAsDataURL(file);
+        reader.onerror = () => resolve(null); reader.readAsDataURL(file);
       });
     }
 
@@ -3241,24 +3353,26 @@
       const trip = getActiveTrip();
       const activeDay = trip.days.find(d => d.id === selectedDayId) || trip.days[0];
       const region = regionOverride || activeDay?.region || 'fukuoka';
-      const isKorea = (region === 'busan' || region === 'seoul');
+      const isKorea = CITY_COORDS[safeRegion(region)]?.locale === 'ko';
 
       const searchTerm = (query || title || '').trim();
       currentMapQueryText = searchTerm;
       const encoded = encodeURIComponent(searchTerm);
 
-      $('liveMapFrame').src = `https://maps.google.com/maps?q=${encoded}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      $('liveMapFrame').dataset.src = `https://maps.google.com/maps?q=${encoded}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      $('liveMapFrame').src = 'about:blank';
+      $('loadMapPreviewBtn').style.display = 'block';
       $('externalGoogleMapLink').href = `https://www.google.com/maps/search/?api=1&query=${encoded}`;
 
       const nLink = $('externalNaverMapLink');
       const uBtn = $('externalUberBtn');
       if (isKorea) {
-        $('mapEngineBadge').textContent = 'Google Maps 預覽（釜山）';
+        $('mapEngineBadge').textContent = `Google Maps 預覽（${CITY_COORDS[region]?.short || '韓國'}）`;
         nLink.style.display = 'block';
         nLink.href = `https://map.naver.com/p/search/${encoded}`;
         uBtn.style.display = 'block';
       } else {
-        $('mapEngineBadge').textContent = 'Google Maps 預覽（福岡）';
+        $('mapEngineBadge').textContent = `Google Maps 預覽（${CITY_COORDS[region]?.short || '日本'}）`;
         nLink.style.display = 'none';
         uBtn.style.display = 'none';
       }
@@ -3267,10 +3381,12 @@
       $('mapLocSub').textContent = subText || searchTerm;
     }
 
+    $('loadMapPreviewBtn').addEventListener('click', () => { const frame=$('liveMapFrame'); if (frame.dataset.src) { frame.src=frame.dataset.src; $('loadMapPreviewBtn').style.display='none'; } });
+
     function launchUberWithDestination(destText) {
       const cleanDest = (destText || '').trim();
       copyTextWithToast(cleanDest, `🚕 已複製「${cleanDest}」，正在開啟 Uber...`);
-      window.open(`https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(cleanDest)}`, '_blank');
+      window.open(`https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(cleanDest)}`, '_blank', 'noopener,noreferrer');
     }
     $('externalUberBtn').addEventListener('click', () => launchUberWithDestination(currentMapQueryText));
 
@@ -3278,13 +3394,13 @@
       const trip = getActiveTrip();
       $('dayCountLabel').textContent = `共 ${trip.days.length} 天行程`;
 
-      dayNavStripEl.innerHTML = trip.days.map(day => {
+      patchContainerHtml(dayNavStripEl, trip.days.map(day => {
         const past = isDayPast(day);
-        const w = weatherCache[day.region || trip.defaultRegion || 'fukuoka'];
+        const w = weatherCache[day.region || trip.defaultRegion || 'fukuoka']?.data;
         const wText = w ? `${w.icon} ${w.temp}°C` : '⛅ --°C';
         const isActive = day.id === selectedDayId;
         return `
-          <div class="day-pill-card ${past ? 'past-day' : ''} ${isActive ? 'active' : ''}" data-day="${day.id}">
+          <button type="button" class="day-pill-card ${past ? 'past-day' : ''} ${isActive ? 'active' : ''}" data-day="${escapeHtml(day.id)}">
             <div class="day-pill-top">
               <span>${escapeHtml(day.badge)} ${past ? '(已過)' : ''}</span>
               <span class="pill-weather" data-region="${day.region || 'fukuoka'}">${wText}</span>
@@ -3294,9 +3410,9 @@
               <span class="day-pill-city-text" title="${escapeHtml(day.city)}">${escapeHtml(day.city)}</span>
               <span>${day.items.length}項</span>
             </div>
-          </div>
+          </button>
         `;
-      }).join('');
+      }).join(''));
 
       if (scrollToActive) {
         const activeEl = dayNavStripEl.querySelector('.day-pill-card.active');
@@ -3307,7 +3423,7 @@
       const uniqueRegions = [...new Set(trip.days.map(d => d.region || trip.defaultRegion || 'fukuoka'))];
       Promise.all(uniqueRegions.map(r => fetchCityWeather(r))).then(() => {
         dayNavStripEl.querySelectorAll('.pill-weather').forEach(el => {
-          const w = weatherCache[el.dataset.region];
+          const w = weatherCache[el.dataset.region]?.data;
           if (w) el.textContent = `${w.icon} ${w.temp}°C`;
         });
       });
@@ -3331,24 +3447,31 @@
       }
     });
 
+    function normalizeTimeForDisplay(value) {
+      const text=String(value||'').trim(); const m=text.match(/^(\d{1,2}):(\d{2})(am|pm)$/i); if(!m) return text;
+      let hour=Number(m[1]); if(m[3].toLowerCase()==='pm' && hour<12) hour+=12; if(m[3].toLowerCase()==='am' && hour===12) hour=0;
+      return `${String(hour).padStart(2,'0')}:${m[2]}`;
+    }
     function formatSpotTime(spot) {
-      if (spot.startTime && spot.endTime) return `${spot.startTime} – ${spot.endTime}`;
-      return spot.startTime || spot.endTime || spot.time || '時間待定';
+      const start=normalizeTimeForDisplay(spot.startTime), end=normalizeTimeForDisplay(spot.endTime);
+      if (start && end) return `${start} – ${end}`; return start || end || normalizeTimeForDisplay(spot.time) || '時間待定';
     }
 
     function renderSingleDayItinerary() {
       const trip = getActiveTrip();
       const container = $('itineraryContainer');
+      const formSnapshot = captureFormState(container);
       let day = trip.days.find(d => d.id === selectedDayId);
       if (!day) { day = trip.days[0]; selectedDayId = day?.id; }
       if (!day) return;
 
-      const isKorea = (day.region === 'busan' || day.region === 'seoul');
+      const isKorea = CITY_COORDS[safeRegion(day.region)]?.locale === 'ko';
 
       const headerHtml = editingDayHeader ? `
         <div class="day-header">
           <div class="day-header-edit-box">
             <span class="day-badge">${escapeHtml(day.badge)}</span>
+            <input type="date" class="edit-input" style="width:150px;" id="edit-day-iso-input" value="${escapeHtml(day.isoDate || '')}" />
             <input class="edit-input" style="width:140px;" id="edit-day-date-input" value="${escapeHtml(day.date)}" />
             <input class="edit-input" style="flex:1; min-width:140px;" id="edit-day-city-input" value="${escapeHtml(day.city)}" />
             <select class="edit-select" style="width:105px;" id="edit-day-region-select">
@@ -3412,7 +3535,7 @@
           const currentImgDraft = tempSpotImgDraft[spot.id] !== undefined ? tempSpotImgDraft[spot.id] : (spot.img || '');
 
           cardsHtml += `
-            <article class="spot-card" data-spot-id="${spot.id}">
+            <article class="spot-card" data-spot-id="${escapeHtml(spot.id)}">
               <div class="edit-form">
                 <div class="edit-grid-2col">
                   <div class="form-field-group">
@@ -3461,7 +3584,7 @@
                     ${currentImgDraft ? `
                       <div class="qr-edit-card">
                         <div class="qr-edit-card-top">
-                          <img src="${getImageSrcSync(currentImgDraft)}" data-img-ref="${escapeHtml(currentImgDraft)}" />
+                          <img src="${escapeHtml(getImageSrcSync(currentImgDraft))}" data-img-ref="${escapeHtml(currentImgDraft)}" loading="lazy" decoding="async" alt="參考圖片" />
                           <div class="qr-edit-card-info"><strong>已上傳參考圖片</strong></div>
                         </div>
                         <div class="qr-edit-card-actions">
@@ -3487,7 +3610,7 @@
         } else {
           const destQuery = spot.mapQuery || spot.title;
           cardsHtml += `
-            <article class="spot-card ${spot.done ? 'done' : ''}" data-spot-id="${spot.id}" data-spot-idx="${spotIdx}">
+            <article class="spot-card ${spot.done ? 'done' : ''}" data-spot-id="${escapeHtml(spot.id)}" data-spot-idx="${spotIdx}">
               <div class="spot-top">
                 <div class="spot-meta-left">
                   <span class="spot-time">${escapeHtml(formatSpotTime(spot))}</span>
@@ -3500,9 +3623,9 @@
               </div>
               <div class="spot-title">${escapeHtml(spot.title)}</div>
               ${spot.mapQuery ? `<div class="spot-address-line">📌 ${escapeHtml(spot.mapQuery)}</div>` : ''}
-              ${spot.mapCode ? `<div class="spot-mapcode-pill" data-it-action="copy-mapcode">🚗 ${escapeHtml(spot.mapCode)} (點擊複製)</div>` : ''}
+              ${spot.mapCode ? `<button type="button" class="spot-mapcode-pill" data-it-action="copy-mapcode">🚗 ${escapeHtml(spot.mapCode)} (點擊複製)</button>` : ''}
               ${spot.note ? `<div class="spot-note">${escapeHtml(spot.note)}</div>` : ''}
-              ${spot.img ? `<div class="multi-img-grid single-large"><img src="${getImageSrcSync(spot.img)}" data-img-ref="${escapeHtml(spot.img)}" data-it-action="zoom-img" alt="參考圖" /></div>` : ''}
+              ${spot.img ? `<div class="multi-img-grid single-large"><img src="${escapeHtml(getImageSrcSync(spot.img))}" data-img-ref="${escapeHtml(spot.img)}" data-it-action="zoom-img" alt="參考圖" loading="lazy" decoding="async" /></div>` : ''}
               <div class="spot-footer">
                 <div class="action-btns-left">
                   <button type="button" class="map-trigger-btn" data-it-action="focus-map">📍 地圖</button>
@@ -3532,8 +3655,8 @@
         cardsHtml = `<div style="text-align:center; padding:22px 10px; color:var(--text-sub); font-size:13px;">此分類標籤下暫無行程項目。</div>`;
       }
 
-      container.innerHTML = `<section class="panel" data-day-id="${day.id}">${headerHtml}${tagFilterHtml}${linkedBannerHtml}<div class="spot-list">${cardsHtml}</div></section>`;
-      hydrateLazyImages(container);
+      patchContainerHtml(container, `<section class="panel" data-day-id="${escapeHtml(day.id)}">${headerHtml}${tagFilterHtml}${linkedBannerHtml}<div class="spot-list">${cardsHtml}</div></section>`);
+      hydrateLazyImages(container); restoreFormState(container, formSnapshot); wireFormLabels(container);
     }
 
     $('itineraryContainer').addEventListener('click', async (e) => {
@@ -3549,12 +3672,14 @@
       const spotIdx = Number(card?.dataset.spotIdx);
       const spot = spotId ? day.items.find(s => s.id === spotId) : null;
 
-      if (action === 'edit-header') { editingDayHeader = true; renderSingleDayItinerary(); }
+      if (action === 'edit-header') { discardUnsavedDrafts(); editingDayHeader = true; renderSingleDayItinerary(); }
       else if (action === 'cancel-header') { editingDayHeader = false; renderSingleDayItinerary(); }
       else if (action === 'save-header') {
         const newDate = $('edit-day-date-input').value.trim();
         const newCity = $('edit-day-city-input').value.trim();
-        if (newDate) { day.date = newDate; day.shortDate = newDate; }
+        const iso = $('edit-day-iso-input').value;
+        if (newDate) day.date = newDate;
+        if (iso) { day.isoDate = iso; const d=new Date(iso+'T00:00:00'); const wd=['日','一','二','三','四','五','六'][d.getDay()]; day.shortDate=`${d.getMonth()+1}/${d.getDate()} (${wd})`; }
         if (newCity) day.city = newCity;
         day.region = $('edit-day-region-select').value;
         editingDayHeader = false;
@@ -3564,9 +3689,10 @@
       } else if (action === 'goto-shop') {
         switchBottomTab('view-shopping');
       } else if (action === 'add-spot') {
+        discardUnsavedDrafts();
         dayTagFilter = 'ALL';
         const newId = 'sp-' + Date.now();
-        day.items.push({ id: newId, startTime: '12:00pm', endTime: '15:00pm', tag: '景點', reserved: false, title: '', mapQuery: '', mapCode: '', note: '', done: false, img: '', qrs: [], isNew: true });
+        day.items.push({ id: newId, startTime: '12:00', endTime: '15:00', tag: '景點', reserved: false, title: '', mapQuery: '', mapCode: '', note: '', done: false, img: '', qrs: [], isNew: true });
         tempSpotImgDraft[newId] = '';
         tempQrDrafts[newId] = [];
         editingSpotId = newId;
@@ -3576,6 +3702,7 @@
           $(`spot-title-${newId}`)?.focus();
         });
       } else if (action === 'edit-spot' && spot) {
+        discardUnsavedDrafts();
         tempSpotImgDraft[spot.id] = spot.img || '';
         tempQrDrafts[spot.id] = deepClone(spot.qrs || []);
         editingSpotId = spot.id;
@@ -3601,16 +3728,17 @@
         fileInput.value = '';
         if (labelInput) labelInput.value = '';
         if (b64) {
-          (tempQrDrafts[spot.id] ||= []).push({ label, data: storeImageAsset(b64, true), used: false });
+          (tempQrDrafts[spot.id] ||= []).push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label, data:storeImageAsset(b64,true), used:false });
           renderSingleDayItinerary();
           showToast('✅ 已加入 QR Code');
-        }
+        } else showToast('⚠️ 圖片格式不支援或處理失敗');
       } else if (action === 'trigger-replace-qr' && spot) {
-        $(`replace-qr-${spot.id}-${actEl.dataset.qrIdx}`)?.click();
+        $(`replace-qr-${spot.id}-${actEl.dataset.qrId}`)?.click();
       } else if (action === 'remove-qr' && spot) {
-        tempQrDrafts[spot.id]?.splice(Number(actEl.dataset.qrIdx), 1);
+        const qIdx=(tempQrDrafts[spot.id]||[]).findIndex(q=>q.id===actEl.dataset.qrId); if(qIdx>-1) tempQrDrafts[spot.id].splice(qIdx,1);
         renderSingleDayItinerary();
       } else if (action === 'confirm-spot' && spot) {
+        if (actEl.disabled) return; actEl.disabled = true;
         spot.startTime = $(`spot-start-${spot.id}`).value.trim();
         spot.endTime = $(`spot-end-${spot.id}`).value.trim();
         spot.tag = $(`spot-tag-${spot.id}`).value;
@@ -3627,13 +3755,13 @@
         const pendingQrLabel = $(`new-qr-label-${spot.id}`)?.value.trim() || '';
         if (pendingQrInput?.files?.[0]) {
           const qrB64 = await compressImageToDataUrl(pendingQrInput.files[0], true);
-          if (qrB64) spot.qrs.push({ label: pendingQrLabel, data: storeImageAsset(qrB64, true), used: false });
+          if (qrB64) spot.qrs.push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label:pendingQrLabel, data:storeImageAsset(qrB64,true), used:false }); else showToast('⚠️ QR 圖片處理失敗，其他行程內容仍已儲存');
         }
 
         delete tempSpotImgDraft[spot.id];
         delete tempQrDrafts[spot.id];
         editingSpotId = null;
-        saveWorkspace(`DAY:${day.id}`);
+        saveWorkspace(`DAY_ITEM:${day.id}:${spot.id}`);
         renderDayNavStrip(false);
         renderSingleDayItinerary();
         focusMap(spot.mapQuery, spot.title, `${day.date} ｜ ${formatSpotTime(spot)}`, day.region);
@@ -3650,16 +3778,14 @@
         launchUberWithDestination(spot.mapQuery || spot.title);
       } else if (action === 'view-qrs' && spot) {
         openQrViewerModal(spot.title, spot.qrs);
-      } else if (action === 'move-up' && spotIdx > 0) {
-        const [moved] = day.items.splice(spotIdx, 1);
-        day.items.splice(spotIdx - 1, 0, moved);
-        saveWorkspace(`DAY:${day.id}`);
-        renderSingleDayItinerary();
-      } else if (action === 'move-down' && spotIdx < day.items.length - 1) {
-        const [moved] = day.items.splice(spotIdx, 1);
-        day.items.splice(spotIdx + 1, 0, moved);
-        saveWorkspace(`DAY:${day.id}`);
-        renderSingleDayItinerary();
+      } else if ((action === 'move-up' || action === 'move-down') && spot) {
+        const visibleIds = day.items.filter(x => dayTagFilter === 'ALL' || x.tag === dayTagFilter).map(x => x.id);
+        const visibleIndex = visibleIds.indexOf(spot.id), targetVisibleIndex = visibleIndex + (action === 'move-up' ? -1 : 1);
+        if (targetVisibleIndex >= 0 && targetVisibleIndex < visibleIds.length) {
+          const otherIndex = day.items.findIndex(x => x.id === visibleIds[targetVisibleIndex]), currentIndex = day.items.findIndex(x => x.id === spot.id);
+          [day.items[currentIndex], day.items[otherIndex]] = [day.items[otherIndex], day.items[currentIndex]];
+          saveWorkspace(`DAY:${day.id}`); renderSingleDayItinerary();
+        }
       } else if (action === 'delete-spot' && spot) {
         const delIdx = day.items.findIndex(s => s.id === spot.id);
         if (delIdx > -1) {
@@ -3668,7 +3794,7 @@
           renderDayNavStrip(false);
           renderSingleDayItinerary();
           showToast(`已刪除「${removed.title}」`, () => {
-            day.items.splice(delIdx, 0, removed);
+            const latestTrip=getActiveTrip(), latestDay=latestTrip.days.find(d=>d.id===day.id); if(latestDay && !latestDay.items.some(x=>x.id===removed.id)) latestDay.items.splice(Math.min(delIdx,latestDay.items.length),0,removed);
             saveWorkspace(`DAY:${day.id}`);
             renderDayNavStrip(false);
             renderSingleDayItinerary();
@@ -3694,7 +3820,7 @@
 
       if (e.target.dataset.itChange === 'toggle-done' && spot) {
         spot.done = e.target.checked;
-        saveWorkspace(`DAY:${day.id}`);
+        saveWorkspace(`DAY_ITEM:${day.id}:${spot.id}`);
         if (card) card.classList.toggle('done', spot.done);
       } else if (e.target.dataset.itChange === 'move-day' && spot) {
         const targetDayId = e.target.value;
@@ -3712,11 +3838,12 @@
         }
       } else if (e.target.dataset.itFile === 'spot-img' && spot && e.target.files?.[0]) {
         const b64 = await compressImageToDataUrl(e.target.files[0], false);
-        if (b64) { tempSpotImgDraft[spot.id] = storeImageAsset(b64, true); renderSingleDayItinerary(); }
+        if (b64) { tempSpotImgDraft[spot.id]=storeImageAsset(b64,true); renderSingleDayItinerary(); } else showToast('⚠️ 圖片格式不支援或處理失敗');
       } else if (e.target.dataset.itFile === 'replace-qr' && spot && e.target.files?.[0]) {
-        const qIdx = Number(e.target.dataset.qrIdx);
+        const qIdx = (tempQrDrafts[spot.id]||[]).findIndex(q=>q.id===e.target.dataset.qrId);
         const b64 = await compressImageToDataUrl(e.target.files[0], true);
-        if (b64 && tempQrDrafts[spot.id]?.[qIdx]) {
+        if (!b64) return showToast('⚠️ 圖片格式不支援或處理失敗');
+        if (qIdx > -1 && tempQrDrafts[spot.id]?.[qIdx]) {
           tempQrDrafts[spot.id][qIdx].data = storeImageAsset(b64, true);
           renderSingleDayItinerary();
         }
@@ -3728,7 +3855,7 @@
       $('qrViewerList').innerHTML = (qrs || []).map((qr, i) => `
         <div class="qr-display-item" style="${qr.used ? 'opacity:0.45; filter:grayscale(85%);' : ''}">
           <div class="qr-display-label">QR Code ${i + 1}${qr.label ? ` － ${escapeHtml(qr.label)}` : ''} ${qr.used ? '(已使用)' : ''}</div>
-          <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" data-qr-scan="1" data-qr-label="${escapeHtml(qr.label || title)}" style="cursor:pointer;" />
+          <img src="${escapeHtml(getImageSrcSync(qr.data))}" data-img-ref="${escapeHtml(qr.data)}" loading="lazy" decoding="async" data-qr-scan="1" data-qr-label="${escapeHtml(qr.label || title)}" style="cursor:pointer;" />
         </div>
       `).join('');
       hydrateLazyImages($('qrViewerList'));
@@ -3787,7 +3914,7 @@
 
     function normalizeUrl(rawUrl) {
       const t = (rawUrl || '').trim();
-      return !t ? '' : (/^https?:\/\//i.test(t) ? t : 'https://' + t);
+      if(!t) return ''; const candidate=/^https?:\/\//i.test(t)?t:'https://'+t; try{const u=new URL(candidate); return ['http:','https:'].includes(u.protocol)?u.href:'';}catch(e){return '';}
     }
 
     function updateShoppingBudgetSummary() {
@@ -3832,13 +3959,13 @@
     function renderPrepList() {
       const trip = getActiveTrip();
       const container = $('prepList');
-      if (!editingPrepId) sortPrepItemsByDone(trip);
+      const formSnapshot = captureFormState(container);
       renderShopFilterPills();
       updateShoppingBudgetSummary();
 
       let visibleCount = 0;
 
-      container.innerHTML = trip.prep.map((item, idx) => {
+      patchContainerHtml(container, trip.prep.map((item, idx) => {
         if (editingPrepId !== item.id) {
           if (shopFilterMode === 'UNDONE' && item.done) return '';
           if (shopFilterMode === 'TAX_REFUND' && !(Number(item.taxRefund) > 0 || item.taxCompany)) return '';
@@ -3858,7 +3985,7 @@
           const taxCoOptions = TAX_COMPANIES.map(tc => `<option value="${tc.id}" ${item.taxCompany === tc.id ? 'selected' : ''}>${escapeHtml(tc.name)}</option>`).join('');
 
           return `
-            <div class="prep-item" data-prep-id="${item.id}">
+            <div class="prep-item" data-prep-id="${escapeHtml(item.id)}">
               <div class="edit-form">
                 <div class="form-field-group">
                   <span class="form-sublabel">🏷️ 分類標籤</span>
@@ -3900,13 +4027,13 @@
                   </div>
                   <div class="form-field-group">
                     <span class="form-sublabel">含稅原價（支援算式）</span>
-                    <input type="text" inputmode="decimal" class="edit-input" style="font-weight:700;" id="prep-price-${item.id}" data-math-preview="prep-price-prev-${item.id}" value="${item.price ?? ''}" />
+                    <input type="text" inputmode="decimal" class="edit-input" style="font-weight:700;" id="prep-price-${item.id}" data-math-preview="prep-price-prev-${item.id}" value="${escapeHtml(item.price ?? '')}" />
                     <span class="math-preview-hint" id="prep-price-prev-${item.id}"></span>
                   </div>
                 </div>
                 <div class="form-field-group">
                   <span class="form-sublabel">🧾 退稅金額（自動扣減，支援算式）</span>
-                  <input type="text" inputmode="decimal" class="edit-input" style="font-weight:700; color:#2B6CB0;" id="prep-tax-${item.id}" data-math-preview="prep-tax-prev-${item.id}" value="${item.taxRefund || ''}" />
+                  <input type="text" inputmode="decimal" class="edit-input" style="font-weight:700; color:#2B6CB0;" id="prep-tax-${item.id}" data-math-preview="prep-tax-prev-${item.id}" value="${escapeHtml(item.taxRefund || '')}" />
                   <span class="math-preview-hint" id="prep-tax-prev-${item.id}"></span>
                 </div>
                 <div class="form-field-group">
@@ -3941,7 +4068,7 @@
                     ${imgDrafts.map((src, iIdx) => `
                       <div class="qr-edit-card">
                         <div class="qr-edit-card-top">
-                          <img src="${getImageSrcSync(src)}" data-img-ref="${escapeHtml(src)}" />
+                          <img src="${escapeHtml(getImageSrcSync(src))}" data-img-ref="${escapeHtml(src)}" loading="lazy" decoding="async" alt="參考圖片" />
                           <div class="qr-edit-card-info"><strong>參考圖片 #${iIdx + 1}</strong></div>
                         </div>
                         <div class="qr-edit-card-actions">
@@ -3994,7 +4121,7 @@
         }
 
         return `
-          <div class="prep-item ${item.done ? 'done' : ''}" data-prep-id="${item.id}" data-prep-idx="${idx}">
+          <div class="prep-item ${item.done ? 'done' : ''}" data-prep-id="${escapeHtml(item.id)}" data-prep-idx="${idx}">
             <div class="prep-row">
               <input type="checkbox" class="prep-check" ${item.done ? 'checked' : ''} data-prep-change="toggle-done" />
               <div class="prep-content">
@@ -4021,7 +4148,7 @@
                 ` : ''}
                 ${item.imgs.length ? `
                   <div class="multi-img-grid ${item.imgs.length === 1 ? 'single-large' : ''}">
-                    ${item.imgs.map(src => `<img src="${getImageSrcSync(src)}" data-img-ref="${escapeHtml(src)}" data-prep-action="zoom-img" alt="參考圖" />`).join('')}
+                    ${item.imgs.map(src => `<img src="${escapeHtml(getImageSrcSync(src))}" data-img-ref="${escapeHtml(src)}" data-prep-action="zoom-img" alt="參考圖" loading="lazy" decoding="async" />`).join('')}
                   </div>
                 ` : ''}
                 <div class="card-actions">
@@ -4037,10 +4164,10 @@
             </div>
           </div>
         `;
-      }).join('');
+      }).join(''));
 
       $('shopFilterCountLabel').textContent = `${visibleCount} 項`;
-      hydrateLazyImages(container);
+      hydrateLazyImages(container); restoreFormState(container, formSnapshot); wireFormLabels(container);
     }
 
     $('prepList').addEventListener('input', (e) => {
@@ -4051,7 +4178,7 @@
       const raw = e.target.value.trim();
       if (/[+\-*/()]/.test(raw)) {
         const val = evaluateMathAmount(raw);
-        prevEl.textContent = `= ${val.toLocaleString()}`;
+        prevEl.textContent = Number.isFinite(val) ? `= ${val.toLocaleString()}` : '⚠️ 算式無效';
       } else {
         prevEl.textContent = '';
       }
@@ -4069,7 +4196,7 @@
       if (!item) return;
 
       if (action === 'edit') {
-        normalizePrepItem(item);
+        discardUnsavedDrafts(); normalizePrepItem(item);
         tempPrepImgDrafts[id] = deepClone(item.imgs || []);
         tempPrepQrDrafts[id] = deepClone(item.qrs || []);
         editingPrepId = id;
@@ -4087,7 +4214,7 @@
         const files = Array.from(input.files);
         input.value = '';
         const b64Arr = await Promise.all(files.map(f => compressImageToDataUrl(f, false)));
-        const refs = b64Arr.filter(Boolean).map(b => storeImageAsset(b, true));
+        const refs=b64Arr.filter(Boolean).map(b=>storeImageAsset(b,true)); if(refs.length<files.length) showToast(`⚠️ ${files.length-refs.length} 張圖片格式不支援或處理失敗`);
         (tempPrepImgDrafts[id] ||= []).push(...refs);
         renderPrepList();
         showToast('✅ 已加入參考圖片');
@@ -4105,24 +4232,26 @@
         fileInput.value = '';
         if (labelInput) labelInput.value = '';
         if (b64) {
-          (tempPrepQrDrafts[id] ||= []).push({ label, data: storeImageAsset(b64, true), used: false });
+          (tempPrepQrDrafts[id] ||= []).push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label, data:storeImageAsset(b64,true), used:false });
           renderPrepList();
           showToast('✅ 已加入 QR Code');
-        }
+        } else showToast('⚠️ 圖片格式不支援或處理失敗');
       } else if (action === 'trigger-replace-qr') {
-        $(`replace-prep-qr-${id}-${actEl.dataset.idx}`)?.click();
+        $(`replace-prep-qr-${id}-${actEl.dataset.qrId}`)?.click();
       } else if (action === 'remove-qr') {
-        tempPrepQrDrafts[id]?.splice(Number(actEl.dataset.idx), 1);
+        const qIdx=(tempPrepQrDrafts[id]||[]).findIndex(q=>q.id===actEl.dataset.qrId); if(qIdx>-1) tempPrepQrDrafts[id].splice(qIdx,1);
         renderPrepList();
       } else if (action === 'confirm') {
+        if (actEl.disabled) return; actEl.disabled = true;
         item.category = $(`prep-cat-${id}`).value;
         item.payment = $(`prep-pay-${id}`).value;
         item.payer = $(`prep-payer-${id}`).value;
         item.proxyFor = $(`prep-proxy-for-${id}`)?.value.trim() || '';
         item.proxyPaid = Boolean($(`prep-proxy-paid-${id}`)?.checked);
         item.currency = $(`prep-cur-${id}`).value;
-        item.price = evaluateMathAmount($(`prep-price-${id}`).value);
-        item.taxRefund = evaluateMathAmount($(`prep-tax-${id}`).value);
+        const parsedPrice=evaluateMathAmount($(`prep-price-${id}`).value), parsedTax=evaluateMathAmount($(`prep-tax-${id}`).value);
+        if(!Number.isFinite(parsedPrice)||!Number.isFinite(parsedTax)){ actEl.disabled=false; return showToast('⚠️ 價格或退稅算式無效'); }
+        item.price=parsedPrice; item.taxRefund=parsedTax;
         item.taxCompany = $(`prep-tax-co-${id}`).value;
         item.buyDate = $(`prep-date-${id}`).value;
         item.linkedDayId = $(`prep-linked-day-${id}`).value;
@@ -4148,30 +4277,23 @@
         ]);
 
         extraImgs.filter(Boolean).forEach(b => item.imgs.push(storeImageAsset(b, true)));
-        if (extraQr) item.qrs.push({ label: pendingQrLabel, data: storeImageAsset(extraQr, true), used: false });
+        if (extraQr) item.qrs.push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label:pendingQrLabel, data:storeImageAsset(extraQr,true), used:false });
 
         delete tempPrepImgDrafts[id];
         delete tempPrepQrDrafts[id];
         editingPrepId = null;
-        sortPrepItemsByDone(trip);
-        saveWorkspace('PREP');
+        saveWorkspace(`PREP_ITEM:${id}`);
         renderPrepList();
       } else if (action === 'zoom-img') {
         openMediaLightbox(actEl.dataset.imgRef || actEl.src, item.title, false);
       } else if (action === 'view-qrs') {
         openQrViewerModal(item.title, item.qrs);
-      } else if (action === 'move-up' && idx > 0) {
-        const [moved] = trip.prep.splice(idx, 1);
-        trip.prep.splice(idx - 1, 0, moved);
-        trip.prep.forEach((p, i) => { p._order = i; });
-        saveWorkspace('PREP');
-        renderPrepList();
-      } else if (action === 'move-down' && idx < trip.prep.length - 1) {
-        const [moved] = trip.prep.splice(idx, 1);
-        trip.prep.splice(idx + 1, 0, moved);
-        trip.prep.forEach((p, i) => { p._order = i; });
-        saveWorkspace('PREP');
-        renderPrepList();
+      } else if (action === 'move-up' || action === 'move-down') {
+        const visibleIds = trip.prep.filter(x => {
+          if (shopFilterMode==='UNDONE') return !x.done; if (shopFilterMode.startsWith('TAG:')) return x.category===shopFilterMode.slice(4); return true;
+        }).map(x=>x.id);
+        const vi=visibleIds.indexOf(id), ti=vi+(action==='move-up'?-1:1);
+        if(ti>=0 && ti<visibleIds.length){ const a=trip.prep.findIndex(x=>x.id===id), b=trip.prep.findIndex(x=>x.id===visibleIds[ti]); [trip.prep[a],trip.prep[b]]=[trip.prep[b],trip.prep[a]]; trip.prep.forEach((p,i)=>p._order=i); saveWorkspace('PREP'); renderPrepList(); }
       } else if (action === 'delete') {
         const delIdx = trip.prep.findIndex(p => p.id === id);
         if (delIdx > -1) {
@@ -4179,7 +4301,7 @@
           saveWorkspace(`PREP_ITEM:${id}`);
           renderPrepList();
           showToast(`已刪除「${removed.title}」`, () => {
-            trip.prep.splice(delIdx, 0, removed);
+            const latest=getActiveTrip(); if(!latest.prep.some(x=>x.id===removed.id)) latest.prep.splice(Math.min(delIdx,latest.prep.length),0,removed);
             saveWorkspace(`PREP_ITEM:${id}`);
             renderPrepList();
           });
@@ -4196,8 +4318,7 @@
 
       if (e.target.dataset.prepChange === 'toggle-done') {
         item.done = e.target.checked;
-        sortPrepItemsByDone(trip);
-        saveWorkspace('PREP');
+        saveWorkspace(`PREP_ITEM:${id}`);
         renderPrepList();
       } else if (e.target.dataset.prepChange === 'toggle-proxy') {
         const box = $(`prep-proxy-box-${id}`);
@@ -4205,11 +4326,12 @@
       } else if (e.target.dataset.prepFile === 'replace-img' && e.target.files?.[0]) {
         const iIdx = Number(e.target.dataset.idx);
         const b64 = await compressImageToDataUrl(e.target.files[0], false);
-        if (b64) { (tempPrepImgDrafts[id] ||= [])[iIdx] = storeImageAsset(b64, true); renderPrepList(); }
+        if(b64){(tempPrepImgDrafts[id]||=[])[iIdx]=storeImageAsset(b64,true);renderPrepList();}else showToast('⚠️ 圖片格式不支援或處理失敗');
       } else if (e.target.dataset.prepFile === 'replace-qr' && e.target.files?.[0]) {
-        const qIdx = Number(e.target.dataset.idx);
-        const b64 = await compressImageToDataUrl(e.target.files[0], true);
-        if (b64 && tempPrepQrDrafts[id]?.[qIdx]) {
+        const qIdx=(tempPrepQrDrafts[id]||[]).findIndex(q=>q.id===e.target.dataset.qrId);
+        const b64=await compressImageToDataUrl(e.target.files[0],true);
+        if(!b64) return showToast('⚠️ 圖片格式不支援或處理失敗');
+        if(qIdx>-1 && tempPrepQrDrafts[id]?.[qIdx]) {
           tempPrepQrDrafts[id][qIdx].data = storeImageAsset(b64, true);
           renderPrepList();
         }
@@ -4217,6 +4339,7 @@
     });
 
     $('addPrepBtn').addEventListener('click', () => {
+      discardUnsavedDrafts();
       shopFilterMode = 'ALL';
       renderShopFilterPills();
       const newId = 'p-' + Date.now();
@@ -4230,9 +4353,9 @@
 
     // ================= 14. Trip Tabs, Backup & Theme =================
     function renderTripTabs() {
-      $('tripTabsList').innerHTML = workspace.trips.map(trip =>
+      patchContainerHtml($('tripTabsList'), workspace.trips.map(trip =>
         `<button type="button" class="trip-tab ${trip.id === workspace.activeTripId ? 'active' : ''}" data-trip-id="${trip.id}">✈️ ${escapeHtml(trip.name)}</button>`
-      ).join('');
+      ).join(''));
     }
     $('tripTabsList').addEventListener('click', async (e) => {
       const btn = e.target.closest('.trip-tab');
@@ -4242,6 +4365,7 @@
       workspace.activeTripId = btn.dataset.tripId;
       selectedDayId = pickInitialDayForTrip(getActiveTrip());
       persistWorkspaceLocal();
+      localStorage.setItem(STORAGE_KEY_ACTIVE_TRIP, workspace.activeTripId);
       renderTripTabs();
       renderActiveViewOnly();
     });
@@ -4256,7 +4380,7 @@
 
       const newDays = Array.from({ length: count }, (_, i) => ({
         id: `d-${Date.now()}-${i}`, badge: `DAY ${i + 1}`, isoDate: '', date: `第 ${i + 1} 天`, shortDate: `Day ${i + 1}`, city: cityLabel, region,
-        items: [{ id: `sp-${Date.now()}-${i}`, startTime: '10:00am', endTime: '12:00pm', tag: '景點', reserved: false, title: `${cityLabel} 行程待規劃`, mapQuery: cityLabel, mapCode: '', note: '點擊「編輯」輸入詳細時間與地點。', done: false, img: '', qrs: [] }]
+        items: [{ id: `sp-${Date.now()}-${i}`, startTime: '10:00', endTime: '12:00', tag: '景點', reserved: false, title: `${cityLabel} 行程待規劃`, mapQuery: cityLabel, mapCode: '', note: '點擊「編輯」輸入詳細時間與地點。', done: false, img: '', qrs: [] }]
       }));
 
       const newTrip = {
@@ -4274,28 +4398,21 @@
       renderActiveViewOnly();
     };
 
-    $('renameTripBtn').onclick = () => {
-      const trip = getActiveTrip();
-      const nextName = prompt('請輸入新的旅程分頁名稱：', trip.name);
-      if (nextName?.trim()) { trip.name = nextName.trim(); saveWorkspace('META'); renderTripTabs(); $('activeTripTitle').textContent = trip.name; }
+    $('renameTripBtn').onclick = async () => {
+      const trip=getActiveTrip(); const nextName=await showAppDialog({title:'旅程改名',message:'請輸入新的旅程分頁名稱：',inputValue:trip.name,confirmText:'儲存'});
+      if(nextName){ trip.name=nextName.slice(0,200); saveWorkspace('META'); renderTripTabs(); $('activeTripTitle').textContent=trip.name; }
     };
 
-    $('deleteTripBtn').onclick = () => {
-      if (workspace.trips.length <= 1) return showToast('⚠️ 至少需要保留一個旅程分頁');
-      const trip = getActiveTrip();
-      if (confirm(`確定要刪除「${trip.name}」分頁嗎？`)) {
-        const delId = trip.id;
-        deletedTripIdsQueue.add(delId);
-        workspace.trips = workspace.trips.filter(t => t.id !== delId);
-        workspace.activeTripId = workspace.trips[0].id;
-        selectedDayId = pickInitialDayForTrip(workspace.trips[0]);
-        saveWorkspace('ALL', true);
-        renderTripTabs();
-        renderActiveViewOnly();
+    $('deleteTripBtn').onclick = async () => {
+      if(workspace.trips.length<=1) return showToast('⚠️ 至少需要保留一個旅程分頁');
+      discardUnsavedDrafts(); const trip=getActiveTrip();
+      if(await showAppDialog({title:'刪除旅程',message:`確定要刪除「${trip.name}」分頁嗎？`,confirmText:'刪除'})){
+        const delId=trip.id; deletedTripIdsQueue.add(delId); workspace.trips=workspace.trips.filter(t=>t.id!==delId); workspace.activeTripId=workspace.trips[0].id; selectedDayId=pickInitialDayForTrip(workspace.trips[0]); saveWorkspace('ALL',true); renderTripTabs(); renderActiveViewOnly();
       }
     };
 
     $('addDayBtn').onclick = () => {
+      discardUnsavedDrafts();
       const trip = getActiveTrip();
       const nextNum = trip.days.length + 1;
       const lastRegion = trip.days[trip.days.length - 1]?.region || trip.defaultRegion || 'fukuoka';
@@ -4306,14 +4423,23 @@
       switchBottomTab('view-itinerary');
     };
 
+    $('deleteDayBtn').onclick = async () => {
+      const trip=getActiveTrip(); if(trip.days.length<=1) return showToast('⚠️ 至少需要保留一天行程');
+      discardUnsavedDrafts(); const day=trip.days.find(d=>d.id===selectedDayId)||trip.days[0];
+      if(await showAppDialog({title:'刪除行程天數',message:`確定刪除 ${day.badge}（${day.date}）及當日所有項目？`,confirmText:'刪除'})){
+        trip.days=trip.days.filter(d=>d.id!==day.id); trip.days.forEach((d,i)=>d.badge=`DAY ${i+1}`); selectedDayId=trip.days[0].id; saveWorkspace(`DAY:${day.id}`); saveWorkspace(trip.days.map(d=>`DAY:${d.id}`)); renderDayNavStrip(false); renderSingleDayItinerary();
+      }
+    };
+
     $('cleanupOrphanImagesBtn').onclick = async () => {
+      await flushPendingCloudPush(); await pullWorkspaceFromCloud(true);
       const usedSet = collectReferencedImageIds();
       const localKeys = Object.keys(imageVault);
       const localOrphans = localKeys.filter(k => !usedSet.has(k));
 
       let cloudOrphans = [];
       try {
-        const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/images.json?shallow=true`, { method: 'GET' }, 1);
+        const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/images.json?shallow=true`, { method: 'GET' }, 1);
         const cloudKeysObj = await res.json();
         if (cloudKeysObj && typeof cloudKeysObj === 'object') {
           cloudOrphans = Object.keys(cloudKeysObj).filter(k => !usedSet.has(k));
@@ -4325,15 +4451,20 @@
         showToast('✨ 目前沒有未使用的冗餘圖片！');
         return;
       }
-      if (!confirm(`偵測到 ${allOrphans.length} 張未被引用的舊圖片/QR Code，確定要從本機快取與雲端資料庫永久清理以釋放空間嗎？`)) return;
+      const now=Date.now(); let marks={}; try{marks=JSON.parse(localStorage.getItem(STORAGE_KEY_ORPHAN_MARKS)||'{}')}catch(e){}
+      const ready=allOrphans.filter(id=>now-(Number(marks[id])||0)>=24*60*60*1000);
+      if(!ready.length){ allOrphans.forEach(id=>marks[id] ||= now); localStorage.setItem(STORAGE_KEY_ORPHAN_MARKS,JSON.stringify(marks)); return showToast(`已標記 ${allOrphans.length} 張圖片；24 小時後再次清理才會永久刪除`); }
+      if (!(await showAppDialog({title:'清理冗餘圖片',message:`${ready.length} 張圖片已標記超過 24 小時，確定永久刪除？`,confirmText:'永久刪除'}))) return;
+      allOrphans.splice(0,allOrphans.length,...ready);
 
       for (const imgId of allOrphans) {
         delete imageVault[imgId];
         await deleteImageFromIDB(imgId);
       }
-      if (cloudOrphans.length) {
+      const cloudReady = cloudOrphans.filter(id => allOrphans.includes(id));
+      if (cloudReady.length) {
         const patchBody = {};
-        cloudOrphans.forEach(k => { patchBody[`workspace/images/${k}`] = null; });
+        cloudReady.forEach(k => { patchBody[`images/${k}`] = null; });
         try {
           await fetchWithRetry(`${FIREBASE_BASE_URL}/.json`, {
             method: 'PATCH',
@@ -4354,7 +4485,7 @@
     function restoreBottomNavBar() {
       document.body.classList.remove('keyboard-open');
       const vp = document.querySelector('meta[name="viewport"]');
-      if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
+      if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1.0, viewport-fit=cover');
     }
 
     function isFocusableFormControl(el) {
@@ -4383,10 +4514,7 @@
         const currentH = window.visualViewport.height;
         if (currentH > baseViewportHeight) baseViewportHeight = currentH;
         const heightDiff = baseViewportHeight - currentH;
-        if (heightDiff < 110 && document.body.classList.contains('keyboard-open')) {
-          if (document.activeElement && isFocusableFormControl(document.activeElement)) document.activeElement.blur();
-          restoreBottomNavBar();
-        }
+        if (heightDiff < 40 && document.body.classList.contains('keyboard-open') && !isFocusableFormControl(document.activeElement)) restoreBottomNavBar();
       });
     }
 
@@ -4399,41 +4527,33 @@
       }
       const exportImages = {};
       neededIds.forEach(id => { if (imageVault[id]) exportImages[id] = imageVault[id]; });
-      const exportPayload = { workspace, images: exportImages };
+      const missingAfter=neededIds.filter(id=>!exportImages[id]); if(missingAfter.length) showToast(`⚠️ ${missingAfter.length} 張圖片未能下載，備份會標示缺圖`);
+      const exportPayload={workspace,images:exportImages,missingImages:missingAfter,exportedAt:new Date().toISOString()};
       const url = URL.createObjectURL(new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' }));
       const a = document.createElement('a');
       a.href = url;
       a.download = `travel-backup-${getTodayIsoString()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      a.style.display='none'; document.body.appendChild(a); a.click();
+      setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},30000);
       showToast(`✅ 已匯出完整備份（含 ${Object.keys(exportImages).length} 張圖片/QR）`);
     };
 
-    $('importBackupBtn').onclick = () => $('importBackupFile').click();
-    $('importBackupFile').onchange = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          const importedWs = parsed?.workspace?.trips ? parsed.workspace : (parsed?.trips ? parsed : null);
-          if (importedWs?.trips?.length) {
-            if (parsed.images && typeof parsed.images === 'object') {
-              Object.assign(imageVault, parsed.images);
-              Object.entries(parsed.images).forEach(([k, v]) => putImageToIDB(k, v));
-            }
-            workspace = importedWs;
-            normalizeAllTripsData();
-            extractInlineBase64FromWorkspace(workspace, true);
-            selectedDayId = pickInitialDayForTrip(getActiveTrip());
-            saveWorkspace('ALL', true);
-            renderActiveViewOnly();
-            showToast('✅ 行程備份已成功匯入並同步至雲端！');
-          } else showToast('⚠️ 備份檔案格式不正確');
-        } catch (err) { showToast('⚠️ 讀取備份檔案失敗'); }
-      };
-      reader.readAsText(file);
+    $('importBackupBtn').onclick=()=>{ const input=$('importBackupFile'); input.value=''; input.click(); };
+    $('importBackupFile').onchange = async (e) => {
+      const file=e.target.files[0]; e.target.value=''; if(!file) return; if(file.size>15*1024*1024) return showToast('⚠️ 備份檔超過 15MB，已拒絕匯入');
+      discardUnsavedDrafts(); if(!(await showAppDialog({title:'匯入備份',message:'匯入會覆蓋目前所有旅程並同步至雲端。確定繼續？',confirmText:'匯入'}))) return;
+      const reader=new FileReader();
+      reader.onload=async ev=>{ try{
+        const parsed=JSON.parse(ev.target.result), importedWs=parsed?.workspace?.trips?parsed.workspace:(parsed?.trips?parsed:null);
+        if(!importedWs?.trips?.length) return showToast('⚠️ 備份檔案格式不正確');
+        const oldIds=new Set((workspace.trips||[]).map(t=>t.id));
+        const validImages=Object.create(null);
+        for(const [k,v] of Object.entries(parsed.images||{})){ if(IMAGE_ID_RE.test(k)&&SAFE_DATA_IMAGE_RE.test(v)){ validImages[k]=v; rememberImage(k,v); await putImageToIDB(k,v); pendingImageUploads.add(k); } }
+        persistImageUploadQueue(); workspace=importedWs; normalizeAllTripsData(); extractInlineBase64FromWorkspace(workspace,true);
+        const newIds=new Set(workspace.trips.map(t=>t.id)); oldIds.forEach(id=>{if(!newIds.has(id))deletedTripIdsQueue.add(id);});
+        selectedDayId=pickInitialDayForTrip(getActiveTrip()); saveWorkspace('ALL',true); await flushImageUploadQueue(); renderActiveViewOnly(); showToast(`✅ 備份已匯入；${Object.keys(validImages).length} 張圖片已排入雲端同步`);
+      }catch(err){showToast('⚠️ 讀取備份檔案失敗');} };
+      reader.onerror=()=>showToast('⚠️ 讀取備份檔案失敗'); reader.readAsText(file);
     };
 
     const themeToggle = $('themeToggle');
@@ -4447,20 +4567,25 @@
       themeToggle.textContent = isDark ? '☀️ 淺色模式' : '🌙 深色模式';
     };
 
-    $('resetDataBtn').onclick = () => {
-      if (confirm('確定要重設回預設的「福岡・釜山 9日冬季之旅」行程嗎？（此動作會同步覆蓋雲端資料）')) {
-        workspace = { updatedAt: Date.now(), activeTripId: INITIAL_TRIPS[0].id, trips: deepClone(INITIAL_TRIPS) };
-        normalizeAllTripsData();
-        selectedDayId = pickInitialDayForTrip(getActiveTrip());
-        saveWorkspace('ALL', true);
-        renderActiveViewOnly();
-        showToast('已重設回預設行程');
+    $('resetDataBtn').onclick = async () => {
+      discardUnsavedDrafts();
+      if(await showAppDialog({title:'重設預設行程',message:'確定重設回預設的「福岡・釜山 9日冬季之旅」？此動作會覆蓋雲端資料。',confirmText:'重設'})){
+        const oldIds=new Set((workspace.trips||[]).map(t=>t.id)); workspace={updatedAt:Date.now(),activeTripId:INITIAL_TRIPS[0].id,trips:deepClone(INITIAL_TRIPS)}; oldIds.forEach(id=>{if(id!==INITIAL_TRIPS[0].id)deletedTripIdsQueue.add(id);}); normalizeAllTripsData(); selectedDayId=pickInitialDayForTrip(getActiveTrip()); saveWorkspace('ALL',true); renderActiveViewOnly(); showToast('已重設回預設行程');
       }
     };
+
+    window.addEventListener('storage', e => {
+      if(e.key!==STORAGE_KEY_WORKSPACE||!e.newValue) return;
+      try{ const next=JSON.parse(e.newValue); if(Number(next.updatedAt)>Number(workspace.updatedAt)&&!hasActiveDraft()){ workspace=next; normalizeAllTripsData(); selectedDayId=pickInitialDayForTrip(getActiveTrip()); renderActiveViewOnly(); } }catch(err){}
+    });
 
     // ================= 15. Instant First Paint Boot =================
     (async function boot() {
       normalizeAllTripsData();
+      if(navigator.storage?.persist) navigator.storage.persist().catch(()=>{});
+      wireFormLabels(document);
+      document.querySelectorAll('.modal-backdrop,.media-lightbox').forEach(el=>{el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');});
+      renderWeatherCityButtons();
       initShopFilterDropdown();
       const firstTrip = getActiveTrip();
       selectedDayId = pickInitialDayForTrip(firstTrip);
