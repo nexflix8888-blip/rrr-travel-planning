@@ -87,17 +87,28 @@
       position: relative;
     }
 
-    /* Top Bar */
+    /* Top Bar - Clean 2-Row Layout so full title is never truncated */
     .compact-topbar {
       position: sticky; top: 0; z-index: 120;
       background: var(--bg-nav); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color); padding: 9px 12px;
+      border-bottom: 1px solid var(--border-color); padding: 8px 12px;
       width: 100%;
     }
-    .topbar-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
-    .topbar-title-area { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; }
-    .topbar-title { font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .topbar-right-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .topbar-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 6px; min-width: 0;
+    }
+    .topbar-title-area {
+      display: flex; align-items: flex-start; gap: 6px; min-width: 0; width: 100%;
+    }
+    .topbar-title {
+      font-size: 15px; font-weight: 800; line-height: 1.3;
+      white-space: normal; word-break: break-word; overflow: visible;
+    }
+    .topbar-right-actions {
+      display: flex; align-items: center; justify-content: flex-end;
+      gap: 6px; width: 100%; flex-wrap: wrap;
+    }
 
     .sync-badge {
       font-size: 10px; font-weight: 700; padding: 4px 7px; border-radius: 99px;
@@ -152,7 +163,6 @@
     .day-scroll-hint.hidden { opacity: 0; pointer-events: none; }
     @keyframes nudgeRight { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
 
-    .jump-today-btn { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; cursor: pointer; white-space: nowrap; }
 
     .day-nav-wrapper { position: relative; margin-bottom: 10px; width: 100%; min-width: 0; overflow: hidden; }
     .day-nav-wrapper::after {
@@ -191,34 +201,37 @@
     .day-subcity { font-size: 14px; font-weight: 600; color: var(--text-sub); word-break: break-word; }
     .day-header-edit-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; }
 
-    /* Unified Horizontal Pill Filter Bar (Used in Itinerary, Shopping & Tickets) */
+    /* Unified Wrap Pill Filter Box (All filter tags visible at a glance, consistent across Itinerary, Shopping & Tickets) */
     .unified-filter-bar {
-      display: flex; align-items: center; gap: 8px;
+      display: flex; flex-direction: column; gap: 8px;
       margin-bottom: 12px; background: var(--bg-card); border: 1px solid var(--border-color);
-      border-radius: 12px; padding: 7px 10px; width: 100%; min-width: 0;
+      border-radius: 12px; padding: 9px 10px; width: 100%; min-width: 0;
+    }
+    .unified-filter-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11.5px; font-weight: 700; color: var(--text-sub);
     }
     .unified-filter-scroll {
-      display: flex; align-items: center; gap: 6px;
-      overflow-x: auto; flex: 1; min-width: 0;
-      scrollbar-width: none; -webkit-overflow-scrolling: touch;
-      padding: 1px 0;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      width: 100%; min-width: 0;
     }
-    .unified-filter-scroll::-webkit-scrollbar { display: none; }
     .unified-pill-btn {
-      flex: 0 0 auto; padding: 5px 11px; border-radius: 99px;
-      font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 5px 10px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; line-height: 1.2;
       border: 1px solid var(--border-color); background: var(--bg-panel);
       color: var(--text-sub); cursor: pointer; white-space: nowrap;
       transition: all 0.15s ease;
     }
+    .unified-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
     .unified-pill-btn.active {
       background: var(--accent); color: #FFF; border-color: var(--accent);
-      box-shadow: 0 2px 6px rgba(224, 122, 95, 0.25);
+      box-shadow: 0 2px 6px rgba(224, 122, 95, 0.22);
     }
     .filter-count-pill {
-      font-size: 11px; font-weight: 700; color: var(--text-sub);
-      background: var(--bg-panel); border: 1px solid var(--border-color);
-      padding: 3px 8px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+      font-size: 11px; font-weight: 700; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid var(--border-color);
+      padding: 2px 8px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
     }
 
     .linked-shop-banner {
@@ -233,7 +246,7 @@
 
     .spot-list, .prep-list { display: flex; flex-direction: column; gap: 11px; width: 100%; min-width: 0; }
 
-    .spot-card, .prep-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 13px 14px; overflow: hidden; width: 100%; min-width: 0; }
+    .spot-card, .prep-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 13px 14px; overflow: hidden; width: 100%; min-width: 0; contain: content; }
     .spot-card.done, .prep-item.done { background: var(--done-bg); opacity: 0.74; border: 1px solid var(--border-color); box-shadow: none; }
     .spot-card.done .spot-title, .prep-item.done .prep-title { text-decoration: line-through; color: var(--done-text); }
 
@@ -301,8 +314,11 @@
 
     .move-day-select {
       background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-sub);
-      font-size: 11px; padding: 5px; border-radius: 6px; cursor: pointer; max-width: 82px;
+      font-size: 12px !important; font-weight: 600; line-height: 1.2;
+      padding: 6px 8px; border-radius: 7px; cursor: pointer;
+      width: auto; min-width: 92px; max-width: none; height: auto; min-height: 0;
     }
+    .move-day-select:hover { border-color: var(--accent); color: var(--accent); }
 
     /* Map Panel */
     .map-sticky-desktop { position: sticky; top: 64px; width: 100%; min-width: 0; }
@@ -415,7 +431,7 @@
       border: 1px solid var(--border-color); border-radius: 9px;
       padding: 9px 11px; font-size: 16px; font-family: inherit;
     }
-    input, select, textarea, .unified-filter-select, .fx-big-select {
+    input:not([type="checkbox"]):not([type="radio"]), textarea, .edit-select, .fx-big-select {
       font-size: 16px !important;
     }
     .edit-select { min-height: 40px; }
@@ -610,10 +626,7 @@
     <!-- 分頁 1：行程及地圖 -->
     <section class="tab-view active" id="view-itinerary">
       <div class="day-scroll-header">
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span id="dayCountLabel">共 9 天行程</span>
-          <button type="button" class="jump-today-btn" id="jumpTodayBtn">📍 回到今天</button>
-        </div>
+        <span id="dayCountLabel">共 9 天行程</span>
         <span class="day-scroll-hint" id="dayScrollHint" title="向右滑動切換日期" aria-label="向右滑動切換日期">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -691,8 +704,11 @@
         </div>
 
         <div class="unified-filter-bar">
+          <div class="unified-filter-header">
+            <span>🔍 篩選條件</span>
+            <span class="filter-count-pill" id="shopFilterCountLabel">0 項</span>
+          </div>
           <div class="unified-filter-scroll" id="shopFilterPills"></div>
-          <span class="filter-count-pill" id="shopFilterCountLabel">0 項</span>
         </div>
 
         <div class="prep-list" id="prepList"></div>
@@ -711,12 +727,15 @@
         </div>
 
         <div class="unified-filter-bar" style="margin-bottom:14px;">
+          <div class="unified-filter-header">
+            <span>🔍 票券狀態篩選</span>
+            <span class="filter-count-pill" id="ticketsTotalBadge">共 0 張</span>
+          </div>
           <div class="unified-filter-scroll" id="ticketStatusFilterPills">
             <button type="button" class="unified-pill-btn active" data-tfilter="ALL">全部票券</button>
             <button type="button" class="unified-pill-btn" data-tfilter="UNUSED">🟢 未使用</button>
             <button type="button" class="unified-pill-btn" data-tfilter="USED">☑️ 已使用</button>
           </div>
-          <span class="filter-count-pill" id="ticketsTotalBadge">共 0 張</span>
         </div>
 
         <div id="ticketsWalletContainer"></div>
@@ -2298,8 +2317,12 @@
             const scale = img.width > MAX_W ? MAX_W / img.width : 1;
             canvas.width = img.width * scale;
             canvas.height = img.height * scale;
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', QUALITY));
+            const ctx = canvas.getContext('2d');
+            if (isQrCode) ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const mime = isQrCode ? 'image/webp' : 'image/jpeg';
+            const outUrl = canvas.toDataURL(mime, QUALITY);
+            resolve(outUrl.startsWith('data:image/webp') ? outUrl : canvas.toDataURL('image/jpeg', QUALITY));
           };
           img.onerror = () => resolve(null);
           img.src = e.target.result;
@@ -2365,33 +2388,12 @@
     }
     $('externalUberBtn').addEventListener('click', () => launchUberWithDestination(currentMapQueryText));
 
-    $('jumpTodayBtn').addEventListener('click', () => {
-      const trip = getActiveTrip();
-      selectedDayId = pickInitialDayForTrip(trip);
-      dayTagFilter = 'ALL';
-      editingSpotId = null;
-      editingDayHeader = false;
-      renderDayNavStrip(true);
-      renderSingleDayItinerary();
-      const activeDay = trip.days.find(d => d.id === selectedDayId) || trip.days[0];
-      if (activeDay) {
-        const nextSpot = activeDay.items.find(s => !s.done) || activeDay.items[0];
-        if (nextSpot) focusMap(nextSpot.mapQuery || nextSpot.title, nextSpot.title, `${activeDay.date} ｜ ${formatSpotTime(nextSpot)}`, activeDay.region);
-        showToast(`已定位至 ${activeDay.badge} (${activeDay.shortDate || activeDay.date})`);
-      }
-    });
+
 
     function renderDayNavStrip(scrollToActive = false) {
       const trip = getActiveTrip();
       $('dayCountLabel').textContent = `共 ${trip.days.length} 天行程`;
-      const jumpBtn = $('jumpTodayBtn');
-      if (jumpBtn) {
-        const todayIso = getTodayIsoString();
-        const firstIso = trip.days[0]?.isoDate || '';
-        jumpBtn.textContent = (firstIso && todayIso < firstIso)
-          ? `📍 跳至出發日 (${trip.days[0].badge})`
-          : '📍 回到今天';
-      }
+
 
       dayNavStripEl.innerHTML = trip.days.map(day => {
         const past = isDayPast(day);
@@ -2495,6 +2497,10 @@
 
       const tagFilterHtml = `
         <div class="unified-filter-bar">
+          <div class="unified-filter-header">
+            <span>🔍 行程分類篩選</span>
+            <span class="filter-count-pill">顯示 ${filteredCount} / ${day.items.length} 項</span>
+          </div>
           <div class="unified-filter-scroll">
             <button type="button" class="unified-pill-btn ${dayTagFilter === 'ALL' ? 'active' : ''}" data-it-action="filter-tag" data-tag="ALL">全部 (${day.items.length})</button>
             ${ITINERARY_TAGS.map(t => {
@@ -2502,7 +2508,6 @@
               return `<button type="button" class="unified-pill-btn ${dayTagFilter === t ? 'active' : ''}" data-it-action="filter-tag" data-tag="${t}">${t}${cnt > 0 ? ` (${cnt})` : ''}</button>`;
             }).join('')}
           </div>
-          <span class="filter-count-pill">${filteredCount} 項</span>
         </div>
       `;
 
@@ -2650,8 +2655,8 @@
                   ${spot.qrs.length ? `<button type="button" class="qr-trigger-btn" data-it-action="view-qrs">📱 QR (${spot.qrs.length})</button>` : ''}
                 </div>
                 <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
-                  <select class="move-day-select" data-it-change="move-day">
-                    <option value="">↪ 移至…</option>${moveDayOptions}
+                  <select class="move-day-select" data-it-change="move-day" aria-label="移動行程至其他天">
+                    <option value="">移至日期…</option>${moveDayOptions}
                   </select>
                   <button type="button" class="mini-btn" ${spotIdx === 0 ? 'disabled' : ''} data-it-action="move-up">↑</button>
                   <button type="button" class="mini-btn" ${spotIdx === day.items.length - 1 ? 'disabled' : ''} data-it-action="move-down">↓</button>
@@ -2789,15 +2794,7 @@
       } else if (action === 'launch-uber' && spot) {
         launchUberWithDestination(spot.mapQuery || spot.title);
       } else if (action === 'view-qrs' && spot) {
-        $('qrViewerTitle').textContent = `📱 ${spot.title}`;
-        $('qrViewerList').innerHTML = spot.qrs.map((qr, i) => `
-          <div class="qr-display-item" style="${qr.used ? 'opacity:0.45; filter:grayscale(85%);' : ''}">
-            <div class="qr-display-label">QR Code ${i + 1}${qr.label ? ` － ${escapeHtml(qr.label)}` : ''} ${qr.used ? '(已使用)' : ''}</div>
-            <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" data-qr-scan="1" data-qr-label="${escapeHtml(qr.label || spot.title)}" style="cursor:pointer;" />
-          </div>
-        `).join('');
-        hydrateLazyImages($('qrViewerList'));
-        $('qrViewerModal').classList.add('open');
+        openQrViewerModal(spot.title, spot.qrs);
       } else if (action === 'move-up' && spotIdx > 0) {
         const [moved] = day.items.splice(spotIdx, 1);
         day.items.splice(spotIdx - 1, 0, moved);
@@ -2837,7 +2834,7 @@
       if (e.target.dataset.itChange === 'toggle-done' && spot) {
         spot.done = e.target.checked;
         saveWorkspace(`DAY:${day.id}`);
-        renderSingleDayItinerary();
+        if (card) card.classList.toggle('done', spot.done);
       } else if (e.target.dataset.itChange === 'move-day' && spot) {
         const targetDayId = e.target.value;
         const toDay = trip.days.find(d => d.id === targetDayId);
@@ -2864,6 +2861,18 @@
         }
       }
     });
+
+    function openQrViewerModal(title, qrs) {
+      $('qrViewerTitle').textContent = `📱 ${title}`;
+      $('qrViewerList').innerHTML = (qrs || []).map((qr, i) => `
+        <div class="qr-display-item" style="${qr.used ? 'opacity:0.45; filter:grayscale(85%);' : ''}">
+          <div class="qr-display-label">QR Code ${i + 1}${qr.label ? ` － ${escapeHtml(qr.label)}` : ''} ${qr.used ? '(已使用)' : ''}</div>
+          <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" data-qr-scan="1" data-qr-label="${escapeHtml(qr.label || title)}" style="cursor:pointer;" />
+        </div>
+      `).join('');
+      hydrateLazyImages($('qrViewerList'));
+      $('qrViewerModal').classList.add('open');
+    }
 
     $('qrViewerList').addEventListener('click', (e) => {
       const img = e.target.closest('img[data-qr-scan]');
@@ -2968,10 +2977,8 @@
       return !t ? '' : (/^https?:\/\//i.test(t) ? t : 'https://' + t);
     }
 
-    function renderPrepList() {
+    function updateShoppingBudgetSummary() {
       const trip = getActiveTrip();
-      const container = $('prepList');
-
       let grossPaidHkd = 0, taxPaidHkd = 0, netPaidHkd = 0, pendingNetHkd = 0, meNetHkd = 0, partnerNetHkd = 0, cardNetHkd = 0, cashNetHkd = 0, proxyTotalHkd = 0, proxyUnpaidHkd = 0;
 
       trip.prep.forEach((item, idx) => {
@@ -3008,6 +3015,12 @@
         proxyNoteEl.style.display = 'block';
         proxyNoteEl.textContent = `🤝 代購總額：HKD ${proxyTotalHkd.toFixed(2)}（尚欠未收款：HKD ${proxyUnpaidHkd.toFixed(2)}）`;
       } else proxyNoteEl.style.display = 'none';
+    }
+
+    function renderPrepList() {
+      const trip = getActiveTrip();
+      const container = $('prepList');
+      updateShoppingBudgetSummary();
 
       let visibleCount = 0;
 
@@ -3337,15 +3350,7 @@
       } else if (action === 'zoom-img') {
         openLightbox(actEl.dataset.imgRef || actEl.src, item.title);
       } else if (action === 'view-qrs') {
-        $('qrViewerTitle').textContent = `📱 ${item.title}`;
-        $('qrViewerList').innerHTML = item.qrs.map((qr, i) => `
-          <div class="qr-display-item" style="${qr.used ? 'opacity:0.45; filter:grayscale(85%);' : ''}">
-            <div class="qr-display-label">QR Code ${i + 1}${qr.label ? ` － ${escapeHtml(qr.label)}` : ''} ${qr.used ? '(已使用)' : ''}</div>
-            <img src="${getImageSrcSync(qr.data)}" data-img-ref="${escapeHtml(qr.data)}" data-qr-scan="1" data-qr-label="${escapeHtml(qr.label || item.title)}" style="cursor:pointer;" />
-          </div>
-        `).join('');
-        hydrateLazyImages($('qrViewerList'));
-        $('qrViewerModal').classList.add('open');
+        openQrViewerModal(item.title, item.qrs);
       } else if (action === 'move-up' && idx > 0) {
         const [moved] = trip.prep.splice(idx, 1);
         trip.prep.splice(idx - 1, 0, moved);
@@ -3382,7 +3387,13 @@
       if (e.target.dataset.prepChange === 'toggle-done') {
         item.done = e.target.checked;
         saveWorkspace(`PREP_ITEM:${item.id}`);
-        renderPrepList();
+        if (card) card.classList.toggle('done', item.done);
+        updateShoppingBudgetSummary();
+        if (shopFilterMode === 'UNDONE' && item.done) {
+          card.style.display = 'none';
+          const vis = container.querySelectorAll('.prep-item:not([style*="display: none"])').length;
+          $('shopFilterCountLabel').textContent = `${vis} 項`;
+        }
       } else if (e.target.dataset.prepChange === 'toggle-proxy') {
         const box = $(`prep-proxy-box-${id}`);
         if (box) box.style.display = e.target.value === '代購' ? 'flex' : 'none';
@@ -3535,28 +3546,52 @@
       showToast(`🧹 已清理 ${allOrphans.length} 張冗餘圖片！`);
     };
 
-    document.addEventListener('focusin', (e) => {
-      const el = e.target;
-      if (!el) return;
+    let baseViewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+
+    function restoreBottomNavBar() {
+      document.body.classList.remove('keyboard-open');
+      const vp = document.querySelector('meta[name="viewport"]');
+      if (vp) {
+        vp.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
+      }
+    }
+
+    function isFocusableFormControl(el) {
+      if (!el) return false;
       const tag = el.tagName;
-      const isTextInput = tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && !['checkbox', 'radio', 'file', 'button', 'submit', 'reset', 'range', 'color'].includes((el.type || '').toLowerCase()));
-      if (isTextInput) document.body.classList.add('keyboard-open');
+      return tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && !['checkbox', 'radio', 'file', 'button', 'submit', 'reset', 'range', 'color'].includes((el.type || '').toLowerCase()));
+    }
+
+    document.addEventListener('focusin', (e) => {
+      if (isFocusableFormControl(e.target)) {
+        if (window.visualViewport && !document.body.classList.contains('keyboard-open')) {
+          baseViewportHeight = Math.max(baseViewportHeight, window.visualViewport.height);
+        }
+        document.body.classList.add('keyboard-open');
+      }
     });
 
     document.addEventListener('focusout', () => {
       setTimeout(() => {
-        const el = document.activeElement;
-        const tag = el?.tagName;
-        const isTextInput = tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && !['checkbox', 'radio', 'file', 'button', 'submit', 'reset', 'range', 'color'].includes((el.type || '').toLowerCase()));
-        if (!isTextInput) {
-          document.body.classList.remove('keyboard-open');
-          const vp = document.querySelector('meta[name="viewport"]');
-          if (vp) {
-            vp.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
-          }
+        if (!isFocusableFormControl(document.activeElement)) {
+          restoreBottomNavBar();
         }
-      }, 120);
+      }, 80);
     });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        const currentH = window.visualViewport.height;
+        if (currentH > baseViewportHeight) baseViewportHeight = currentH;
+        const heightDiff = baseViewportHeight - currentH;
+        if (heightDiff < 110 && document.body.classList.contains('keyboard-open')) {
+          if (document.activeElement && isFocusableFormControl(document.activeElement)) {
+            document.activeElement.blur();
+          }
+          restoreBottomNavBar();
+        }
+      });
+    }
 
     $('exportBackupBtn').onclick = async () => {
       const neededIds = Array.from(collectReferencedImageIds());
