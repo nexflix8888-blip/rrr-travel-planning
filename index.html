@@ -3,128 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>福岡・釜山 9日雙城慢旅｜行程及地圖・購物・門票・氣象・匯率</title>
+  <title>福岡・釜山 9日冬季之旅｜智慧行程工具</title>
   <style>
     :root {
-      --bg-body: #F7F5F0;
+      --bg-body: #FBF9F5;
       --bg-panel: #FFFFFF;
-      --bg-card: #FAF9F6;
-      --bg-nav: rgba(255, 255, 255, 0.96);
+      --bg-card: #FAF7F2;
+      --bg-nav: rgba(255, 255, 255, 0.94);
       --text-main: #2D2D2D;
       --text-sub: #6E6A63;
       --accent: #E07A5F;
-      --accent-hover: #C9664C;
+      --accent-hover: #C86348;
       --accent-soft: #FDF0EC;
-      --border-color: #E6E1D8;
-      --shadow: 0 4px 16px rgba(45, 45, 45, 0.06);
-      --done-bg: #F1EFE9;
-      --done-text: #9E9A93;
-      --past-bg: #ECE9E2;
-      --past-text: #9A958C;
-      --res-bg: #FFFBEB;
+      --border-color: #EAE4DC;
+      --shadow: 0 3px 12px rgba(45, 45, 45, 0.05);
+      --done-bg: #F3F0EA;
+      --done-text: #9E9A92;
+      --past-bg: #EDEAE4;
+      --past-text: #9A958D;
+      --res-bg: #FEF3C7;
+      --res-text: #92400E;
       --res-border: #F59E0B;
-      --res-text: #B45309;
-      --tag-flight-bg: #E6F0FA;    --tag-flight-text: #2B6CB0;
-      --tag-hotel-bg: #EFE9FA;     --tag-hotel-text: #6B46C1;
-      --tag-spot-bg: #E6F6EC;      --tag-spot-text: #2F855A;
-      --tag-breakfast-bg: #FFF5EB; --tag-breakfast-text: #C05621;
-      --tag-lunch-bg: #FEF3C7;     --tag-lunch-text: #B7791F;
-      --tag-dinner-bg: #FDE8E8;    --tag-dinner-text: #C53030;
-      --tag-shop-bg: #FCE7F3;      --tag-shop-text: #B83280;
-      --tag-trans-bg: #EDF2F7;     --tag-trans-text: #4A5568;
+
+      --tag-flight-bg: #E6F0FA; --tag-flight-text: #2B6CB0;
+      --tag-hotel-bg: #EFE9FA;  --tag-hotel-text: #6B46C1;
+      --tag-spot-bg: #E6F6EC;   --tag-spot-text: #2F855A;
+      --tag-breakfast-bg: #FEF5E7; --tag-breakfast-text: #B7791F;
+      --tag-lunch-bg: #FDECE8;  --tag-lunch-text: #C05621;
+      --tag-dinner-bg: #FCE8EC; --tag-dinner-text: #B83280;
+      --tag-shop-bg: #FDF0EC;   --tag-shop-text: #C86348;
+      --tag-trans-bg: #EDF2F7;  --tag-trans-text: #4A5568;
     }
 
     body.dark-mode {
-      --bg-body: #141414;
-      --bg-panel: #1F1F1F;
-      --bg-card: #272727;
-      --bg-nav: rgba(31, 31, 31, 0.96);
+      --bg-body: #171717;
+      --bg-panel: #222222;
+      --bg-card: #2A2A2A;
+      --bg-nav: rgba(34, 34, 34, 0.94);
       --text-main: #EAE6DF;
-      --text-sub: #A39E95;
-      --accent: #E88D72;
-      --accent-hover: #F09C84;
-      --accent-soft: #382520;
-      --border-color: #33312E;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-      --done-bg: #1B1B1B;
-      --done-text: #66635E;
-      --past-bg: #1A1A1A;
-      --past-text: #63605A;
+      --text-sub: #A39E93;
+      --accent: #E88A70;
+      --accent-hover: #F29C84;
+      --accent-soft: #362723;
+      --border-color: #363636;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --done-bg: #1E1E1E;
+      --done-text: #68645E;
+      --past-bg: #1D1D1D;
+      --past-text: #6B6760;
       --res-bg: #3A2E16;
-      --res-border: #D97706;
       --res-text: #FCD34D;
-      --tag-flight-bg: #1E334A;    --tag-flight-text: #90CDF4;
-      --tag-hotel-bg: #2D2242;     --tag-hotel-text: #D6BCFA;
-      --tag-spot-bg: #1D3829;      --tag-spot-text: #9AE6B4;
-      --tag-breakfast-bg: #3D2616; --tag-breakfast-text: #FBD38D;
-      --tag-lunch-bg: #3D3118;     --tag-lunch-text: #F6E05E;
-      --tag-dinner-bg: #422020;    --tag-dinner-text: #FEB2B2;
-      --tag-shop-bg: #3D1E31;      --tag-shop-text: #FBB6CE;
-      --tag-trans-bg: #2D333B;     --tag-trans-text: #CBD5E0;
+      --res-border: #D97706;
+
+      --tag-flight-bg: #1E334A; --tag-flight-text: #90CDF4;
+      --tag-hotel-bg: #2D2242;  --tag-hotel-text: #D6BCFA;
+      --tag-spot-bg: #1D3829;   --tag-spot-text: #9AE6B4;
+      --tag-breakfast-bg: #3B2F1A; --tag-breakfast-text: #FBD38D;
+      --tag-lunch-bg: #3D231C;  --tag-lunch-text: #FBD38D;
+      --tag-dinner-bg: #3D1E2B; --tag-dinner-text: #FBB6CE;
+      --tag-shop-bg: #3B251F;   --tag-shop-text: #FEB2B2;
+      --tag-trans-bg: #2A3038;  --tag-trans-text: #CBD5E0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    html {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: hidden; width: 100%; -webkit-text-size-adjust: 100%; }
     body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Hiragino Sans GB", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-body);
       color: var(--text-main);
-      transition: background-color 0.2s ease, color 0.2s ease;
-      padding-bottom: calc(76px + env(safe-area-inset-bottom));
-      width: 100%;
-      max-width: 100%;
+      line-height: 1.5;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
       overflow-x: hidden;
-      position: relative;
+      width: 100%;
     }
+    body.keyboard-open { padding-bottom: 16px; }
+    button, input, select, textarea { font-family: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
-    /* Top Bar - Full Title Top Row + Action Bar Below */
+    /* Top Header */
     .compact-topbar {
       position: sticky; top: 0; z-index: 120;
-      background: var(--bg-nav); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color); padding: 9px 14px;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
       width: 100%;
     }
-    .topbar-inner {
-      max-width: 1200px; margin: 0 auto;
-      display: flex; flex-direction: column; gap: 7px; min-width: 0;
-    }
-    .topbar-title-area {
-      display: flex; align-items: center; gap: 7px; min-width: 0; width: 100%;
-    }
-    .topbar-title {
-      font-size: 16.5px; font-weight: 800; line-height: 1.35;
-      white-space: normal; word-break: break-word; overflow: visible; color: var(--text-main);
-    }
-    .topbar-actions-bar {
-      display: flex; align-items: center; justify-content: flex-start;
-      gap: 8px; width: 100%; flex-wrap: wrap;
-      padding-top: 6px; border-top: 1px solid var(--border-color);
-    }
+    .topbar-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; }
+    .topbar-title-area { display: flex; align-items: center; gap: 6px; min-width: 0; width: 100%; }
+    .topbar-title { font-size: 16.5px; font-weight: 800; line-height: 1.3; word-break: break-word; }
+    .topbar-actions-bar { display: flex; align-items: center; gap: 6px; width: 100%; flex-wrap: nowrap; }
 
-    .sync-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 700; padding: 6px 11px; min-height: 34px; border-radius: 99px;
-      background: #E6F6EC; color: #2F855A; border: 1px solid #9AE6B4; white-space: nowrap; cursor: pointer;
+    .sync-badge, .info-trigger-btn, .settings-trigger-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      min-height: 34px; padding: 5px 10px;
+      font-size: 12px; font-weight: 700; border-radius: 9px; white-space: nowrap; cursor: pointer;
     }
-    .sync-badge.syncing { background: #FEF3C7; color: #B7791F; border-color: #F6E05E; }
+    .sync-badge {
+      flex: 1; min-width: 0;
+      border: 1px solid #9AE6B4; background: #E6F6EC; color: #2F855A;
+    }
+    .sync-badge.syncing { background: #FEF5E7; color: #B7791F; border-color: #F6E05E; }
     .sync-badge.error { background: #FDE8E8; color: #C53030; border-color: #FEB2B2; }
     body.dark-mode .sync-badge { background: #1D3829; color: #9AE6B4; border-color: #2F855A; }
+    body.dark-mode .sync-badge.syncing { background: #3B2F1A; color: #FBD38D; border-color: #975A16; }
+    body.dark-mode .sync-badge.error { background: #3D1E1E; color: #FEB2B2; border-color: #9B2C2C; }
 
-    .info-trigger-btn, .settings-trigger-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      padding: 6px 12px; min-height: 34px; border-radius: 9px; font-size: 12.5px; cursor: pointer; white-space: nowrap;
-    }
-    .info-trigger-btn { background: #E6F0FA; border: 1px solid #90CDF4; color: #2B6CB0; font-weight: 800; }
+    .info-trigger-btn { background: #E6F0FA; border: 1px solid #90CDF4; color: #2B6CB0; font-weight: 700; }
     body.dark-mode .info-trigger-btn { background: #1E334A; border-color: #2B6CB0; color: #90CDF4; }
     .settings-trigger-btn { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); font-weight: 700; }
     .settings-trigger-btn.open, .settings-trigger-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
@@ -167,7 +151,6 @@
     .day-scroll-hint.hidden { opacity: 0; pointer-events: none; }
     @keyframes nudgeRight { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
 
-
     .day-nav-wrapper { position: relative; margin-bottom: 10px; width: 100%; min-width: 0; overflow: hidden; }
     .day-nav-wrapper::after {
       content: ''; position: absolute; top: 0; right: 0; bottom: 8px; width: 34px;
@@ -205,7 +188,7 @@
     .day-subcity { font-size: 14px; font-weight: 600; color: var(--text-sub); word-break: break-word; }
     .day-header-edit-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; }
 
-    /* Compact Unified Dropdown Filter Bar (Saves vertical space across Itinerary, Shopping & Tickets) */
+    /* Compact Unified Dropdown Filter Bar */
     .compact-filter-bar {
       display: flex; align-items: center; gap: 8px;
       margin-bottom: 12px; background: var(--bg-card); border: 1px solid var(--border-color);
@@ -394,20 +377,23 @@
 
     /* Weather & FX */
     .weather-page-grid, .forecast-list { display: flex; flex-direction: column; gap: 10px; }
-    .weather-city-selector { display: flex; gap: 8px; flex-wrap: wrap; }
+    .weather-city-selector {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%;
+    }
     .filter-chip {
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      padding: 7px 13px; min-height: 36px; border-radius: 99px; font-size: 13px; font-weight: 700;
-      border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-sub); cursor: pointer; white-space: nowrap;
+      padding: 8px 10px; min-height: 38px; width: 100%; min-width: 0;
+      border-radius: 99px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-sub);
+      cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .filter-chip.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
-    .fx-rate-compact-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      padding: 5px 10px; min-height: 32px; border-radius: 8px;
-      font-size: 12px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+    .fx-rate-icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; padding: 0; border-radius: 9px; flex-shrink: 0;
       background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); cursor: pointer;
     }
-    .fx-rate-compact-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .fx-rate-icon-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
     .weather-hero-card { background: linear-gradient(135deg, var(--bg-panel) 0%, var(--accent-soft) 100%); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
     .weather-hero-top { display: flex; justify-content: space-between; align-items: flex-start; }
     .weather-hero-temp { font-size: 44px; font-weight: 800; color: var(--accent); line-height: 1; }
@@ -708,9 +694,6 @@
             <span id="budgetPayBreakdown">💳 信用卡: HKD 0 ｜ 💵 現金: HKD 0</span>
           </div>
           <div id="budgetProxyNote" style="font-size:11.5px; color:#6B46C1; font-weight:700; display:none;"></div>
-          <div style="display:flex; justify-content:flex-end;">
-            <button type="button" class="mini-btn" id="copySettlementBtn">📊 複製結算明細（對數用）</button>
-          </div>
         </div>
 
         <div class="compact-filter-bar">
@@ -752,8 +735,8 @@
     <section class="tab-view" id="view-weather">
       <div class="weather-page-grid">
         <div class="weather-city-selector" id="weatherCityButtons">
-          <button type="button" class="filter-chip active" data-region="fukuoka">🇯🇵 福岡 (日本氣象廳 JMA)</button>
-          <button type="button" class="filter-chip" data-region="busan">🇰🇷 釜山 (韓國氣象廳 KMA)</button>
+          <button type="button" class="filter-chip active" data-region="fukuoka">🇯🇵 福岡 (JMA)</button>
+          <button type="button" class="filter-chip" data-region="busan">🇰🇷 釜山 (KMA)</button>
         </div>
 
         <div class="weather-hero-card">
@@ -783,8 +766,6 @@
               <div class="weather-metric-val" id="wPageWind">-- km/h</div>
             </div>
           </div>
-
-
         </div>
 
         <div class="panel">
@@ -802,7 +783,9 @@
             <h2 style="font-size:17px; font-weight:800;">💱 三幣即時匯率換算</h2>
             <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">輸入任何一種貨幣，即時同步換算其他兩種貨幣</p>
           </div>
-          <button type="button" class="fx-rate-compact-btn" id="openFxRateModalBtn">⚙️ 設定匯率</button>
+          <button type="button" class="fx-rate-icon-btn" id="openFxRateModalBtn" title="設定匯率" aria-label="設定匯率">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </button>
         </div>
 
         <div class="fx-big-input-box">
@@ -1532,6 +1515,12 @@
       return item;
     }
 
+    function sortPrepItemsByDone(trip) {
+      if (!Array.isArray(trip?.prep)) return;
+      trip.prep.sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)));
+      trip.prep.forEach((p, idx) => { p._order = idx; });
+    }
+
     function getActiveTrip() {
       let trip = workspace.trips.find(t => t.id === workspace.activeTripId);
       if (!trip) {
@@ -2099,7 +2088,7 @@
       $('driverFlashcardModal').classList.add('open');
     }
 
-    // ================= 8. Tickets Wallet =================
+    // ================= 8. Tickets Wallet (Auto-Pin Unused Above Used) =================
     $('openAddTicketModalBtn').addEventListener('click', () => {
       $('standaloneTicketLabel').value = '';
       $('standaloneTicketFile').value = '';
@@ -2154,7 +2143,9 @@
       updateTicketsNavBadge();
       const container = $('ticketsWalletContainer');
       const allTickets = collectAllTickets();
-      const filtered = allTickets.filter(t => ticketFilterMode === 'UNUSED' ? !t.used : (ticketFilterMode === 'USED' ? t.used : true));
+      const filtered = allTickets
+        .filter(t => ticketFilterMode === 'UNUSED' ? !t.used : (ticketFilterMode === 'USED' ? t.used : true))
+        .sort((a, b) => Number(Boolean(a.used)) - Number(Boolean(b.used)));
 
       if (!filtered.length) {
         container.innerHTML = `<div style="text-align:center; padding:32px 14px; color:var(--text-sub); font-size:13.5px; line-height:1.6;">${allTickets.length === 0 ? '目前尚未上傳任何門票 QR Code。<br>點擊右上角「+新增門票」即可直接存入！' : '目前篩選條件下沒有符合的票券。'}</div>`;
@@ -2258,7 +2249,6 @@
     $('fxAmountInput').addEventListener('input', updateFxFullPage);
     $('fxFromCurrency').addEventListener('change', updateFxFullPage);
 
-
     function updateModalRatePreviews() {
       const j = parseFloat($('modalJpyRateInput').value) || 0;
       const k = parseFloat($('modalKrwRateInput').value) || 0;
@@ -2322,7 +2312,7 @@
       compressImageToDataUrl(file, isQrCode).then(b64 => { if (b64) callback(b64); });
     }
 
-    // ================= 11. Itinerary & Map (Safe Event Delegation + Anti-Zoom) =================
+    // ================= 11. Itinerary & Map =================
     const dayNavStripEl = $('dayNavStrip');
     const dayNavWrapperEl = $('dayNavWrapper');
     const dayScrollHintEl = $('dayScrollHint');
@@ -2374,12 +2364,9 @@
     }
     $('externalUberBtn').addEventListener('click', () => launchUberWithDestination(currentMapQueryText));
 
-
-
     function renderDayNavStrip(scrollToActive = false) {
       const trip = getActiveTrip();
       $('dayCountLabel').textContent = `共 ${trip.days.length} 天行程`;
-
 
       dayNavStripEl.innerHTML = trip.days.map(day => {
         const past = isDayPast(day);
@@ -2868,7 +2855,7 @@
       if (img) openScannerLightbox(img.dataset.imgRef || img.src, img.dataset.qrLabel);
     });
 
-    // ================= 12. Shopping List (Compact Unified Dropdown Filter + Spacious Payment & QR UI) =================
+    // ================= 12. Shopping List (Auto-Pin Incomplete Above Completed) =================
     function renderShopFilterPills() {
       const sel = $('shopFilterSelect');
       if (!sel) return;
@@ -2909,58 +2896,6 @@
         });
       }
     }
-
-    $('copySettlementBtn').addEventListener('click', () => {
-      const trip = getActiveTrip();
-      let mePersonalPaidHkd = 0, partnerPersonalPaidHkd = 0, totalGrossHkd = 0, totalTaxRefundHkd = 0, totalPaidNetHkd = 0, totalPendingNetHkd = 0, proxyTotalHkd = 0, proxyUnpaidHkd = 0;
-
-      const lines = [`📊 【${trip.name}】購物、退稅與分帳明細`];
-      trip.prep.forEach((item, idx) => {
-        const cur = item.currency || 'HKD';
-        const gross = Number(item.price) || 0;
-        const tax = Number(item.taxRefund) || 0;
-        const net = Math.max(0, gross - tax);
-        const grossHkd = convertToHkd(gross, cur);
-        const taxHkd = convertToHkd(tax, cur);
-        const netHkd = convertToHkd(net, cur);
-        const isProxy = item.category === '代購';
-
-        if (item.done) {
-          totalGrossHkd += grossHkd;
-          totalTaxRefundHkd += taxHkd;
-          totalPaidNetHkd += netHkd;
-          if (isProxy) {
-            proxyTotalHkd += netHkd;
-            if (!item.proxyPaid) proxyUnpaidHkd += netHkd;
-          } else {
-            if (item.payer === '旅伴') partnerPersonalPaidHkd += netHkd;
-            else mePersonalPaidHkd += netHkd;
-          }
-        } else {
-          totalPendingNetHkd += netHkd;
-        }
-
-        const priceStr = gross > 0
-          ? (tax > 0 ? `${gross.toLocaleString()} - 退稅 ${tax.toLocaleString()} = 實付 ${net.toLocaleString()} ${cur} (≈HKD ${netHkd.toFixed(1)})` : (cur === 'HKD' ? `HKD ${net.toFixed(1)}` : `${net.toLocaleString()} ${cur} (≈HKD ${netHkd.toFixed(1)})`))
-          : '未填金額';
-        const proxyTag = isProxy ? `[代購:${item.proxyFor || '朋友'}${item.proxyPaid ? '/已收款' : '/未收款'}]` : '';
-        lines.push(`${idx + 1}. [${item.done ? '✅已購' : '🛒待買'}][${item.category}]${proxyTag} ${item.title} — ${priceStr}（${item.payer || '我'}/${item.payment || '信用卡'}）`);
-      });
-
-      lines.push('------------------------');
-      lines.push(`💳 總消費（扣稅前）：HKD ${totalGrossHkd.toFixed(2)}`);
-      lines.push(`🧾 已退稅總額：- HKD ${totalTaxRefundHkd.toFixed(2)}`);
-      lines.push(`✅ 扣稅後已付淨額：HKD ${totalPaidNetHkd.toFixed(2)}`);
-      lines.push(`🛒 待購買預算（淨額）：HKD ${totalPendingNetHkd.toFixed(2)}`);
-      if (proxyTotalHkd > 0) lines.push(`🤝 代購合計（不計入兩人平分）：HKD ${proxyTotalHkd.toFixed(2)}（尚欠未收款：HKD ${proxyUnpaidHkd.toFixed(2)}）`);
-      lines.push(`👤 我（非代購實付）：HKD ${mePersonalPaidHkd.toFixed(2)}`);
-      lines.push(`👫 旅伴（非代購實付）：HKD ${partnerPersonalPaidHkd.toFixed(2)}`);
-      const diff = mePersonalPaidHkd - (mePersonalPaidHkd + partnerPersonalPaidHkd) / 2;
-      if (Math.abs(diff) > 0.05) {
-        lines.push(diff > 0 ? `💰 兩人平分結算：旅伴需給 我 HKD ${diff.toFixed(2)}` : `💰 兩人平分結算：我需給 旅伴 HKD ${Math.abs(diff).toFixed(2)}`);
-      }
-      copyTextWithToast(lines.join('\n'), '📊 已複製完整結算明細（含退稅與代購分帳）！');
-    });
 
     function isTaxFreeEligible(currency, price, category) {
       if (['現金', '電話卡', '保險', '租車', '門票', '餐廳訂位', '入境登記'].includes(category)) return false;
@@ -3016,6 +2951,9 @@
     function renderPrepList() {
       const trip = getActiveTrip();
       const container = $('prepList');
+      if (!editingPrepId) {
+        sortPrepItemsByDone(trip);
+      }
       renderShopFilterPills();
       updateShoppingBudgetSummary();
 
@@ -3342,7 +3280,8 @@
         delete tempPrepImgDrafts[id];
         delete tempPrepQrDrafts[id];
         editingPrepId = null;
-        saveWorkspace(`PREP_ITEM:${item.id}`);
+        sortPrepItemsByDone(trip);
+        saveWorkspace('PREP');
         renderPrepList();
       } else if (action === 'zoom-img') {
         openLightbox(actEl.dataset.imgRef || actEl.src, item.title);
@@ -3378,20 +3317,15 @@
     $('prepList').addEventListener('change', async (e) => {
       const card = e.target.closest('.prep-item');
       const id = card?.dataset.prepId;
-      const item = id ? getActiveTrip().prep.find(p => p.id === id) : null;
+      const trip = getActiveTrip();
+      const item = id ? trip.prep.find(p => p.id === id) : null;
       if (!item) return;
 
       if (e.target.dataset.prepChange === 'toggle-done') {
         item.done = e.target.checked;
-        saveWorkspace(`PREP_ITEM:${item.id}`);
-        if (card) card.classList.toggle('done', item.done);
-        updateShoppingBudgetSummary();
-        renderShopFilterPills();
-        if (shopFilterMode === 'UNDONE' && item.done) {
-          card.style.display = 'none';
-          const vis = $('prepList').querySelectorAll('.prep-item:not([style*="display: none"])').length;
-          $('shopFilterCountLabel').textContent = `${vis} 項`;
-        }
+        sortPrepItemsByDone(trip);
+        saveWorkspace('PREP');
+        renderPrepList();
       } else if (e.target.dataset.prepChange === 'toggle-proxy') {
         const box = $(`prep-proxy-box-${id}`);
         if (box) box.style.display = e.target.value === '代購' ? 'flex' : 'none';
@@ -3643,57 +3577,41 @@
       document.body.classList.add('dark-mode');
       themeToggle.textContent = '☀️ 淺色模式';
     }
-    themeToggle.addEventListener('click', () => {
+    themeToggle.onclick = () => {
       const isDark = document.body.classList.toggle('dark-mode');
-      themeToggle.textContent = isDark ? '☀️ 淺色模式' : '🌙 深色模式';
       localStorage.setItem('fb_trip_theme', isDark ? 'dark' : 'light');
-    });
+      themeToggle.textContent = isDark ? '☀️ 淺色模式' : '🌙 深色模式';
+    };
 
-    $('resetDataBtn').addEventListener('click', () => {
-      if (confirm('確定要恢復為初始預設內容並同步至雲端嗎？')) {
+    $('resetDataBtn').onclick = () => {
+      if (confirm('確定要重設回預設的「福岡・釜山 9日冬季之旅」行程嗎？（此動作會同步覆蓋雲端資料）')) {
         workspace = { updatedAt: Date.now(), activeTripId: INITIAL_TRIPS[0].id, trips: deepClone(INITIAL_TRIPS) };
-        selectedDayId = pickInitialDayForTrip(workspace.trips[0]);
-        editingPrepId = editingSpotId = null;
-        editingDayHeader = false;
+        selectedDayId = pickInitialDayForTrip(getActiveTrip());
         saveWorkspace('ALL', true);
         renderActiveViewOnly();
+        showToast('已重設回預設行程');
       }
-    });
+    };
 
-    // ================= 14. App Boot (IndexedDB Hydration + Lazy Map Observer) =================
-    (async function initApp() {
-      await hydrateVaultFromIDB();
-      const migrated = extractInlineBase64FromWorkspace(workspace, true);
-      if (migrated) persistWorkspaceLocal();
-
-      const trip = getActiveTrip();
-      selectedDayId = pickInitialDayForTrip(trip);
+    // ================= 14. Instant First Paint Boot =================
+    (async function boot() {
       initShopFilterDropdown();
-      $('activeTripTitle').textContent = trip.name;
-      updateTicketsNavBadge();
+      const firstTrip = getActiveTrip();
+      selectedDayId = pickInitialDayForTrip(firstTrip);
       renderDayNavStrip(true);
       renderSingleDayItinerary();
+      updateTicketsNavBadge();
 
-      const activeDay = trip.days.find(d => d.id === selectedDayId) || trip.days[0];
-      const targetSpot = activeDay?.items.find(s => !s.done) || activeDay?.items[0];
-      const initMapFn = () => {
-        if (!mapInitialized && targetSpot) {
-          focusMap(targetSpot.mapQuery || targetSpot.title, targetSpot.title, `${activeDay.date} ｜ ${formatSpotTime(targetSpot)}`, activeDay.region);
-        }
-      };
-
-      const mapCard = $('mapSectionCard');
-      if ('IntersectionObserver' in window && mapCard) {
-        const io = new IntersectionObserver((entries) => {
-          if (entries.some(en => en.isIntersecting)) {
-            io.disconnect();
-            initMapFn();
-          }
-        }, { rootMargin: '120px' });
-        io.observe(mapCard);
-      } else {
-        setTimeout(initMapFn, 300);
+      const firstDay = firstTrip.days.find(d => d.id === selectedDayId) || firstTrip.days[0];
+      if (firstDay) {
+        const firstSpot = firstDay.items.find(s => !s.done) || firstDay.items[0];
+        if (firstSpot) focusMap(firstSpot.mapQuery || firstSpot.title, firstSpot.title, `${firstDay.date} ｜ ${formatSpotTime(firstSpot)}`, firstDay.region);
       }
+
+      await hydrateVaultFromIDB();
+      const hadInline = extractInlineBase64FromWorkspace(workspace, true);
+      if (hadInline) persistWorkspaceLocal();
+      hydrateLazyImages(document);
 
       pullWorkspaceFromCloud(false);
     })();
