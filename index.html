@@ -461,6 +461,7 @@
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
       width: 100%;
     }
+    body.keyboard-open .bottom-tab-bar { display: none !important; }
     .bottom-tab-inner { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .bottom-nav-btn {
       background: transparent; border: none; border-radius: 10px; padding: 6px 2px;
@@ -556,6 +557,7 @@
           <button type="button" class="icon-btn" id="openFirebaseRuleBtn">🔐 永久雲端規則說明</button>
           <button type="button" class="icon-btn" id="addDayBtn">+ 新增天數</button>
           <button type="button" class="icon-btn" id="themeToggle">🌙 深色模式</button>
+          <button type="button" class="icon-btn" id="cleanupOrphanImagesBtn">🧹 清理冗餘圖片</button>
           <button type="button" class="icon-btn" id="exportBackupBtn">📤 匯出備份</button>
           <button type="button" class="icon-btn" id="importBackupBtn">📥 匯入備份</button>
           <input type="file" id="importBackupFile" accept=".json" style="display:none;" />
@@ -1189,6 +1191,40 @@
       });
     }
 
+    async function deleteImageFromIDB(imgId) {
+      const db = await openImageVaultDB();
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(imgId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) { resolve(); }
+      });
+    }
+
+    function collectReferencedImageIds() {
+      const used = new Set();
+      (workspace.trips || []).forEach(trip => {
+        (trip.standaloneTickets || []).forEach(tk => { if (tk?.data?.startsWith('img_')) used.add(tk.data); });
+        (trip.days || []).forEach(d => (d.items || []).forEach(s => {
+          if (s?.img?.startsWith('img_')) used.add(s.img);
+          (s.qrs || []).forEach(qr => { if (qr?.data?.startsWith('img_')) used.add(qr.data); });
+        }));
+        (trip.prep || []).forEach(p => {
+          if (p?.img?.startsWith('img_')) used.add(p.img);
+          (p.imgs || []).forEach(src => { if (src?.startsWith('img_')) used.add(src); });
+          (p.qrs || []).forEach(qr => { if (qr?.data?.startsWith('img_')) used.add(qr.data); });
+        });
+      });
+      Object.values(tempSpotImgDraft || {}).forEach(v => { if (v?.startsWith('img_')) used.add(v); });
+      Object.values(tempQrDrafts || {}).forEach(arr => (arr || []).forEach(q => { if (q?.data?.startsWith('img_')) used.add(q.data); }));
+      Object.values(tempPrepImgDrafts || {}).forEach(arr => (arr || []).forEach(v => { if (v?.startsWith('img_')) used.add(v); }));
+      Object.values(tempPrepQrDrafts || {}).forEach(arr => (arr || []).forEach(q => { if (q?.data?.startsWith('img_')) used.add(q.data); }));
+      return used;
+    }
+
     function storeImageAsset(dataUrl, pushToCloud = true) {
       if (!dataUrl) return '';
       if (dataUrl.startsWith('img_')) return dataUrl;
@@ -1618,16 +1654,18 @@
         const trip = getActiveTrip();
         const updates = {
           'workspace/updatedAt': workspace.updatedAt,
-          'workspace/activeTripId': workspace.activeTripId,
-          [`workspace/tripsMeta/${trip.id}`]: {
+          'workspace/activeTripId': workspace.activeTripId
+        };
+        if (slices.includes('ALL') || slices.includes('META')) {
+          updates[`workspace/tripsMeta/${trip.id}`] = {
             id: trip.id,
             name: trip.name,
             defaultRegion: trip.defaultRegion || 'fukuoka',
             rates: trip.rates || { JPY: 0.052, KRW: 0.0059 },
             quickInfo: trip.quickInfo || DEFAULT_QUICK_INFO,
             standaloneTickets: trip.standaloneTickets || []
-          }
-        };
+          };
+        }
 
         deletedTrips.forEach(delId => {
           updates[`workspace/tripsMeta/${delId}`] = null;
@@ -1731,17 +1769,26 @@
               }
 
               let mergedDays = cloudDays;
-              if (editingSpotId && localTrip) {
+              if ((editingSpotId || editingDayHeader) && localTrip) {
                 mergedDays = mergedDays.map(cDay => {
                   const lDay = localTrip.days.find(d => d.id === cDay.id);
-                  const lSpot = lDay?.items.find(s => s.id === editingSpotId);
-                  if (!lSpot) return cDay;
-                  return {
-                    ...cDay,
-                    items: cDay.items.some(s => s.id === editingSpotId)
-                      ? cDay.items.map(s => s.id === editingSpotId ? lSpot : s)
-                      : [...cDay.items, lSpot]
-                  };
+                  if (!lDay) return cDay;
+                  let nextDay = { ...cDay };
+                  if (editingDayHeader && cDay.id === selectedDayId) {
+                    nextDay.date = lDay.date;
+                    nextDay.shortDate = lDay.shortDate;
+                    nextDay.city = lDay.city;
+                    nextDay.region = lDay.region;
+                  }
+                  if (editingSpotId) {
+                    const lSpot = lDay.items.find(s => s.id === editingSpotId);
+                    if (lSpot) {
+                      nextDay.items = nextDay.items.some(s => s.id === editingSpotId)
+                        ? nextDay.items.map(s => s.id === editingSpotId ? lSpot : s)
+                        : [...nextDay.items, lSpot];
+                    }
+                  }
+                  return nextDay;
                 });
               }
 
@@ -2268,6 +2315,14 @@
     function renderDayNavStrip(scrollToActive = false) {
       const trip = getActiveTrip();
       $('dayCountLabel').textContent = `共 ${trip.days.length} 天行程`;
+      const jumpBtn = $('jumpTodayBtn');
+      if (jumpBtn) {
+        const todayIso = getTodayIsoString();
+        const firstIso = trip.days[0]?.isoDate || '';
+        jumpBtn.textContent = (firstIso && todayIso < firstIso)
+          ? `📍 跳至出發日 (${trip.days[0].badge})`
+          : '📍 回到今天';
+      }
 
       dayNavStripEl.innerHTML = trip.days.map(day => {
         const past = isDayPast(day);
@@ -2614,8 +2669,11 @@
       } else if (action === 'add-spot-qr' && spot) {
         const fileInput = $(`new-qr-file-${spot.id}`);
         if (!fileInput?.files?.[0]) return showToast('⚠️ 請先選擇一張 QR Code 圖片');
-        const label = $(`new-qr-label-${spot.id}`).value.trim();
+        const labelInput = $(`new-qr-label-${spot.id}`);
+        const label = labelInput ? labelInput.value.trim() : '';
         const b64 = await compressImageToDataUrl(fileInput.files[0], true);
+        fileInput.value = '';
+        if (labelInput) labelInput.value = '';
         if (b64) {
           const ref = storeImageAsset(b64, true);
           (tempQrDrafts[spot.id] ||= []).push({ label, data: ref, used: false });
@@ -2848,8 +2906,9 @@
         if (item.category === '代購') {
           proxyTotalHkd += netHkd;
           if (!item.proxyPaid) proxyUnpaidHkd += netHkd;
+        } else {
+          if (item.payer === '旅伴') partnerNetHkd += netHkd; else meNetHkd += netHkd;
         }
-        if (item.payer === '旅伴') partnerNetHkd += netHkd; else meNetHkd += netHkd;
         if (item.payment === '現金') cashNetHkd += netHkd; else cardNetHkd += netHkd;
       });
 
@@ -3120,7 +3179,9 @@
       } else if (action === 'add-imgs') {
         const input = $(`prep-multi-img-${id}`);
         if (!input?.files?.length) return showToast('⚠️ 請先選擇至少一張圖片');
-        const b64Arr = await Promise.all(Array.from(input.files).map(f => compressImageToDataUrl(f, false)));
+        const files = Array.from(input.files);
+        input.value = '';
+        const b64Arr = await Promise.all(files.map(f => compressImageToDataUrl(f, false)));
         const refs = b64Arr.filter(Boolean).map(b => storeImageAsset(b, true));
         (tempPrepImgDrafts[id] ||= []).push(...refs);
         renderPrepList();
@@ -3133,8 +3194,11 @@
       } else if (action === 'add-qr') {
         const fileInput = $(`new-prep-qr-file-${id}`);
         if (!fileInput?.files?.[0]) return showToast('⚠️ 請先選擇一張 QR Code 圖片');
-        const label = $(`new-prep-qr-label-${id}`).value.trim();
+        const labelInput = $(`new-prep-qr-label-${id}`);
+        const label = labelInput ? labelInput.value.trim() : '';
         const b64 = await compressImageToDataUrl(fileInput.files[0], true);
+        fileInput.value = '';
+        if (labelInput) labelInput.value = '';
         if (b64) {
           (tempPrepQrDrafts[id] ||= []).push({ label, data: storeImageAsset(b64, true), used: false });
           renderPrepList();
@@ -3342,6 +3406,66 @@
       saveWorkspace(`DAY:${newDay.id}`);
       switchBottomTab('view-itinerary');
     };
+
+    $('cleanupOrphanImagesBtn').onclick = async () => {
+      const usedSet = collectReferencedImageIds();
+      const localKeys = Object.keys(imageVault);
+      const localOrphans = localKeys.filter(k => !usedSet.has(k));
+
+      let cloudOrphans = [];
+      try {
+        const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/images.json?shallow=true`, { method: 'GET' }, 1);
+        const cloudKeysObj = await res.json();
+        if (cloudKeysObj && typeof cloudKeysObj === 'object') {
+          cloudOrphans = Object.keys(cloudKeysObj).filter(k => !usedSet.has(k));
+        }
+      } catch (e) {}
+
+      const allOrphans = Array.from(new Set([...localOrphans, ...cloudOrphans]));
+      if (!allOrphans.length) {
+        showToast('✨ 目前沒有未使用的冗餘圖片！');
+        return;
+      }
+      if (!confirm(`偵測到 ${allOrphans.length} 張未被引用的舊圖片/QR Code，確定要從本機快取與雲端資料庫永久清理以釋放空間嗎？`)) return;
+
+      for (const imgId of allOrphans) {
+        delete imageVault[imgId];
+        await deleteImageFromIDB(imgId);
+      }
+      if (cloudOrphans.length) {
+        const patchBody = {};
+        cloudOrphans.forEach(k => { patchBody[`workspace/images/${k}`] = null; });
+        try {
+          await fetchWithRetry(`${FIREBASE_BASE_URL}/.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(patchBody)
+          }, 2);
+        } catch (e) {}
+      }
+      try {
+        const kb = (new Blob([JSON.stringify(workspace)]).size / 1024).toFixed(1);
+        $('storageSizeLabel').textContent = `文字資料 ${kb} KB｜已快取 ${Object.keys(imageVault).length} 張圖片 (IndexedDB)`;
+      } catch (e) {}
+      showToast(`🧹 已清理 ${allOrphans.length} 張冗餘圖片！`);
+    };
+
+    document.addEventListener('focusin', (e) => {
+      const el = e.target;
+      if (!el) return;
+      const tag = el.tagName;
+      const isTextInput = tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && !['checkbox', 'radio', 'file', 'button', 'submit', 'reset', 'range', 'color'].includes((el.type || '').toLowerCase()));
+      if (isTextInput) document.body.classList.add('keyboard-open');
+    });
+
+    document.addEventListener('focusout', () => {
+      setTimeout(() => {
+        const el = document.activeElement;
+        const tag = el?.tagName;
+        const isTextInput = tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && !['checkbox', 'radio', 'file', 'button', 'submit', 'reset', 'range', 'color'].includes((el.type || '').toLowerCase()));
+        if (!isTextInput) document.body.classList.remove('keyboard-open');
+      }, 120);
+    });
 
     $('exportBackupBtn').onclick = () => {
       const exportPayload = { workspace, images: imageVault };
