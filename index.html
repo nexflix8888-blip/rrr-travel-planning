@@ -12,7 +12,7 @@
     :root {
       --bg-page: #F9F8F6;
       --bg-card: #FFFFFF;
-      --bg-panel: #F3F1ED;
+      --bg-panel: #FFFFFF;
       --text-main: #2D2D2D;
       --text-sub: #73706B;
       --accent: #B84D32;
@@ -1233,6 +1233,17 @@
       font-size: 16px;
       font-family: inherit;
     }
+    body:not(.dark-mode) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    body:not(.dark-mode) select,
+    body:not(.dark-mode) textarea {
+      background-color: #FFFFFF;
+      opacity: 1;
+      filter: none;
+    }
+    body:not(.dark-mode) button:not(:disabled) {
+      opacity: 1;
+      filter: none;
+    }
     .edit-textarea { resize: vertical; min-height: 68px; }
     .edit-textarea.large-note { min-height: 92px; }
     .edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
@@ -1523,6 +1534,18 @@
       .itinerary-map-grid { grid-template-columns: 1fr; }
       .map-sticky-desktop { position: static; }
       .map-frame-wrap { height: 240px; }
+    }
+    @media (max-width: 600px) {
+      .edit-grid-2col { grid-template-columns: minmax(0, 1fr); }
+      .edit-input, .edit-select, .edit-textarea {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+      input[type="date"].edit-input {
+        -webkit-appearance: none;
+        appearance: none;
+      }
     }
   </style>
 </head>
