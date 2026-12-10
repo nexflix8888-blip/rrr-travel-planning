@@ -1,2095 +1,3 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#F5F3EE" />
-  <title>福岡・釜山 9日冬季之旅</title>
-  <style>
-    :root {
-      --bg-page: #F5F3EE;
-      --bg-page-fade: rgba(245, 243, 238, 0);
-      --bg-panel: #EBE6DC;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F7F5F0;
-      --bg-btn: #F6F3EC;
-      --bg-btn-hover: #ECE6DA;
-      --text-main: #262421;
-      --text-sub: #6B665E;
-      --accent: #B84A2E;
-      --accent-hover: #9E3D24;
-      --accent-fg: #FFFFFF;
-      --accent-soft: #FCECE7;
-      --border-color: #DDD6C9;
-      --border-strong: #CEC5B4;
-      --shadow-soft: 0 3px 10px rgba(38, 36, 33, 0.06);
-      --shadow-card: 0 2px 8px rgba(38, 36, 33, 0.05), 0 1px 2px rgba(38, 36, 33, 0.04);
-      --radius: 14px;
-      --bottom-nav-h: 64px;
-
-      --tag-flight-bg: #EBF4FF; --tag-flight-fg: #2B6CB0;
-      --tag-hotel-bg: #F3E8FF;  --tag-hotel-fg: #6B46C1;
-      --tag-spot-bg: #E6FFFA;   --tag-spot-fg: #236B6C;
-      --tag-food-bg: #FEF5D4;   --tag-food-fg: #7A4D00;
-      --tag-shop-bg: #FFF0F5;   --tag-shop-fg: #A82870;
-      --tag-trans-bg: #E9EEF4;  --tag-trans-fg: #3F4A5A;
-    }
-
-    body.dark-mode {
-      --bg-page: #151413;
-      --bg-page-fade: rgba(21, 20, 19, 0);
-      --bg-panel: #1F1E1C;
-      --bg-card: #2A2825;
-      --bg-subtle: #23211E;
-      --bg-btn: #34312D;
-      --bg-btn-hover: #3F3C37;
-      --text-main: #EFECE6;
-      --text-sub: #A8A299;
-      --accent: #F0967A;
-      --accent-hover: #F5A991;
-      --accent-fg: #1C120E;
-      --accent-soft: #3D2821;
-      --border-color: #3B3833;
-      --border-strong: #4D4942;
-      --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.32);
-      --shadow-card: 0 3px 10px rgba(0, 0, 0, 0.28);
-
-      --tag-flight-bg: #1E334D; --tag-flight-fg: #90CDF4;
-      --tag-hotel-bg: #322447;  --tag-hotel-fg: #D6BCFA;
-      --tag-spot-bg: #1D3B3B;   --tag-spot-fg: #81E6D9;
-      --tag-food-bg: #3D3117;   --tag-food-fg: #F6E05E;
-      --tag-shop-bg: #422132;   --tag-shop-fg: #FBB6CE;
-      --tag-trans-bg: #2D323A;  --tag-trans-fg: #CBD5E0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans TC", "PingFang TC", sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.5;
-      padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 18px);
-      transition: background-color 0.22s ease, color 0.22s ease;
-    }
-
-    body.keyboard-open .bottom-tab-bar {
-      display: none !important;
-    }
-
-    button, input, select, textarea, a {
-      touch-action: manipulation;
-    }
-
-    /* ================= 緊湊單行頂部標題列 ================= */
-    .compact-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(245, 243, 238, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-color);
-      padding: 9px 14px;
-    }
-    body.dark-mode .compact-topbar {
-      background: rgba(21, 20, 19, 0.96);
-    }
-    body.dark-mode .sync-badge.syncing { color: #F6E05E; }
-    body.dark-mode .sync-badge.error { color: #FC8181; }
-    body.dark-mode .external-map-link.naver,
-    body.dark-mode .naver-ext-btn {
-      color: #8FE3B2;
-      border-color: rgba(143, 227, 178, 0.55);
-      background: rgba(0, 122, 56, 0.24);
-    }
-    body.dark-mode .mini-btn.del:hover {
-      color: #FC8181;
-      border-color: #FC8181;
-    }
-    body.dark-mode .reserved-badge {
-      background: #423315;
-      color: #FCD34D;
-      border-color: #B45309;
-    }
-    body.dark-mode .qr-trigger-btn {
-      background: #1E334D;
-      color: #90CDF4;
-      border-color: #2B6CB0;
-    }
-    body.dark-mode .tax-free-badge {
-      background: #1D3B3B;
-      color: #81E6D9;
-      border-color: #2C7A7B;
-    }
-    body.dark-mode .tax-co-btn,
-    body.dark-mode .prep-tax-deduct {
-      background: #1E334D;
-      color: #90CDF4;
-      border-color: #2B6CB0;
-    }
-    body.dark-mode .proxy-badge {
-      background: #322447;
-      color: #D6BCFA;
-    }
-
-    .topbar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .topbar-title-area {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .topbar-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-actions-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .info-trigger-btn,
-    .settings-trigger-btn {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      white-space: nowrap;
-    }
-    .settings-trigger-btn.open {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-color: var(--accent);
-    }
-
-    .sync-badge {
-      font-size: 11px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      color: #276749;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    body.dark-mode .sync-badge { color: #68D391; }
-    .sync-badge.syncing { color: #7A4D00; }
-    .sync-badge.error { color: #B42318; }
-
-    /* 收合設定面板 */
-    .settings-drawer {
-      display: none;
-      max-width: 1200px;
-      margin: 10px auto 2px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 13px;
-      box-shadow: var(--shadow-soft);
-      flex-direction: column;
-      gap: 11px;
-    }
-    .settings-drawer.open { display: flex; }
-
-    .settings-section-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-    }
-
-    .settings-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .trip-tab {
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--bg-btn);
-      color: var(--text-sub);
-      border: 1px solid var(--border-strong);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .trip-tab.active {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-color: var(--accent);
-    }
-
-    .icon-btn {
-      background: var(--bg-btn);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .icon-btn:hover { background: var(--bg-btn-hover); }
-    .icon-btn.accent-outline {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    /* ================= 主內容與分頁切換 ================= */
-    .page-container {
-      max-width: 1200px;
-      margin: 12px auto 0;
-      padding: 0 14px;
-    }
-
-    .tab-view { display: none; }
-    .tab-view.active { display: block; animation: fadeInView 0.16s ease; }
-
-    @keyframes fadeInView {
-      from { opacity: 0.78; transform: translateY(3px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ================= 底部固定導航列 ================= */
-    .bottom-tab-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 60;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border-strong);
-      padding-bottom: env(safe-area-inset-bottom);
-      box-shadow: 0 -2px 12px rgba(38, 36, 33, 0.06);
-    }
-    body.dark-mode .bottom-tab-bar {
-      background: rgba(31, 30, 28, 0.97);
-    }
-
-    .bottom-tab-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      height: var(--bottom-nav-h);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-    }
-
-    .bottom-nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-sub);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      height: 100%;
-      cursor: pointer;
-      position: relative;
-      transition: color 0.18s ease;
-    }
-    .bottom-nav-btn.active {
-      color: var(--accent);
-      font-weight: 800;
-    }
-    .bottom-nav-btn.active::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      width: 28px;
-      height: 3px;
-      border-radius: 0 0 4px 4px;
-      background: var(--accent);
-    }
-    .nav-ico { font-size: 20px; line-height: 1.1; }
-    .nav-lbl { font-size: 11px; letter-spacing: 0.01em; white-space: nowrap; }
-
-    /* ================= 橫向滑動日期導覽列 ================= */
-    .day-scroll-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      color: var(--text-sub);
-      font-weight: 600;
-      margin-bottom: 6px;
-      padding: 0 2px;
-    }
-
-    .day-scroll-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      color: var(--accent);
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(184, 74, 46, 0.25);
-      animation: swipeNudge 1.8s ease-in-out infinite;
-    }
-    .day-scroll-hint.hidden { display: none; }
-
-    @keyframes swipeNudge {
-      0%, 100% { transform: translateX(0); opacity: 0.9; }
-      50% { transform: translateX(4px); opacity: 1; }
-    }
-
-    .day-nav-wrapper {
-      position: relative;
-      margin-bottom: 12px;
-    }
-    .day-nav-wrapper::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 6px;
-      width: 30px;
-      background: linear-gradient(to right, var(--bg-page-fade), var(--bg-page));
-      pointer-events: none;
-      transition: opacity 0.2s;
-    }
-    .day-nav-wrapper.at-end::after { opacity: 0; }
-
-    .day-nav-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 24px 6px 2px;
-      scrollbar-width: none;
-    }
-    .day-nav-strip::-webkit-scrollbar { display: none; }
-
-    .day-pill-card {
-      flex: 0 0 auto;
-      min-width: 146px;
-      max-width: 185px;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 8px 11px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      box-shadow: var(--shadow-card);
-      transition: all 0.18s ease;
-      position: relative;
-    }
-    .day-pill-card.past-day { opacity: 0.62; }
-    .day-pill-card.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-fg);
-      opacity: 1;
-      box-shadow: 0 4px 12px rgba(184, 74, 46, 0.28);
-    }
-
-    .day-pill-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 800;
-      opacity: 0.92;
-    }
-    .day-pill-date { font-size: 13.5px; font-weight: 800; }
-    .day-pill-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      opacity: 0.9;
-    }
-    .day-pill-city-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 125px;
-    }
-
-    /* ================= 面板與行程卡片（三層日系質感區隔） ================= */
-    .itinerary-map-grid {
-      display: grid;
-      grid-template-columns: 1fr 370px;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--bg-panel);
-      border-radius: var(--radius);
-      padding: 14px;
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-soft);
-      min-width: 0;
-    }
-
-    .day-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 11px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-strong);
-    }
-    .day-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .day-badge {
-      background: var(--accent);
-      color: var(--accent-fg);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .day-heading { font-size: 16px; font-weight: 800; }
-    .day-subcity { font-size: 13.5px; color: var(--text-sub); font-weight: 600; }
-
-    .add-btn {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border: none;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(184, 74, 46, 0.24);
-    }
-    .add-btn:hover { background: var(--accent-hover); }
-
-    /* 統一精簡下拉篩選列 */
-    .compact-filter-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 11px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 11px;
-      padding: 7px 11px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-    }
-    .compact-filter-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-sub);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .compact-filter-select {
-      flex: 1;
-      min-width: 0;
-      min-height: 36px;
-      background: var(--bg-btn);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      font-family: inherit;
-    }
-    .filter-count-pill {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .filter-chip {
-      font-size: 12.5px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1.5px solid var(--border-strong);
-      cursor: pointer;
-      white-space: nowrap;
-      font-weight: 700;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-      transition: all 0.15s ease;
-    }
-    .filter-chip.active {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-color: var(--accent);
-    }
-
-    .linked-shop-banner {
-      background: var(--accent-soft);
-      border: 1px solid rgba(184, 74, 46, 0.45);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 11px;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .spot-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .spot-card {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid var(--border-color);
-      transition: opacity 0.2s, transform 0.15s;
-      min-width: 0;
-      contain: content;
-    }
-    .spot-card.done { opacity: 0.58; }
-    .spot-card.done .spot-title { text-decoration: line-through; color: var(--text-sub); }
-
-    .spot-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-    .spot-meta-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .spot-time {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .tag-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .tag-航班 { background: var(--tag-flight-bg); color: var(--tag-flight-fg); }
-    .tag-酒店 { background: var(--tag-hotel-bg);  color: var(--tag-hotel-fg); }
-    .tag-景點 { background: var(--tag-spot-bg);   color: var(--tag-spot-fg); }
-    .tag-早餐, .tag-午餐, .tag-晚餐 { background: var(--tag-food-bg); color: var(--tag-food-fg); }
-    .tag-商店 { background: var(--tag-shop-bg);   color: var(--tag-shop-fg); }
-    .tag-交通 { background: var(--tag-trans-bg);  color: var(--tag-trans-fg); }
-
-    .reserved-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #FEF3C7;
-      color: #92400E;
-      border: 1px solid #F59E0B;
-    }
-
-    .spot-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      word-break: break-word;
-    }
-    .spot-address-line {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 4px;
-      word-break: break-all;
-    }
-    .spot-mapcode-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--bg-btn);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      padding: 3px 9px;
-      border-radius: 7px;
-      margin-bottom: 5px;
-      cursor: pointer;
-    }
-    .spot-note {
-      font-size: 13px;
-      color: var(--text-sub);
-      white-space: pre-line;
-      word-break: break-word;
-    }
-
-    .spot-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 11px;
-      padding-top: 9px;
-      border-top: 1px dashed var(--border-strong);
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .action-btns-left,
-    .action-btns-right {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .map-trigger-btn {
-      font-size: 12px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(184, 74, 46, 0.35);
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 800;
-    }
-    .naver-ext-btn {
-      font-size: 12px;
-      color: #006B31;
-      background: rgba(3, 199, 90, 0.14);
-      border: 1px solid rgba(0, 122, 56, 0.45);
-      padding: 5px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .naver-n-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 15px;
-      height: 15px;
-      border-radius: 3px;
-      background: #007A38;
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 900;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .uber-ext-btn {
-      font-size: 12px;
-      color: #FFFFFF;
-      background: #1A1A1A;
-      border: 1px solid #1A1A1A;
-      padding: 5px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .driver-card-btn {
-      font-size: 12px;
-      color: var(--text-main);
-      background: var(--bg-btn);
-      border: 1px solid var(--border-strong);
-      padding: 5px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .driver-card-btn:hover { background: var(--bg-btn-hover); }
-
-    .qr-trigger-btn {
-      font-size: 12px;
-      color: #1E4E8C;
-      background: #EBF8FF;
-      border: 1px solid #90CDF4;
-      padding: 5px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .mini-btn {
-      background: var(--bg-btn);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      font-size: 12px;
-      padding: 5px 9px;
-      min-height: 30px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .mini-btn:hover:not(:disabled) { background: var(--bg-btn-hover); }
-    .mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .mini-btn.del { color: #B42318; }
-    body.dark-mode .mini-btn.del { color: #FCA5A5; }
-    .mini-btn.del:hover:not(:disabled) { color: #B42318; border-color: #B42318; background: #FEF2F2; }
-    body.dark-mode .mini-btn.del:hover:not(:disabled) { background: #3F1D1D; }
-
-    .move-day-select {
-      font-size: 11.5px;
-      min-height: 30px;
-      padding: 3px 6px;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-btn);
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    /* ================= 內嵌地圖區塊 ================= */
-    .map-sticky-desktop { position: sticky; top: 62px; }
-    .map-engine-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .map-info-bar {
-      background: var(--bg-card);
-      border-radius: 10px;
-      padding: 9px 11px;
-      border: 1px solid var(--border-strong);
-      margin-bottom: 10px;
-      font-size: 12.5px;
-    }
-    .map-loc-name { font-weight: 800; color: var(--accent); margin-bottom: 2px; }
-    .map-frame-wrap {
-      width: 100%;
-      height: 310px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subtle);
-      position: relative;
-    }
-    .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
-    .map-offline-box {
-      display: none;
-      width: 100%;
-      height: 100%;
-      padding: 20px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 8px;
-      color: var(--text-sub);
-      font-size: 13px;
-    }
-    .map-frame-wrap.offline-mode iframe { display: none; }
-    .map-frame-wrap.offline-mode .map-offline-box { display: flex; }
-
-    .map-external-links {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 9px;
-    }
-    .external-map-link {
-      display: block;
-      text-align: center;
-      padding: 9px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .external-map-link.naver { background: rgba(0, 122, 56, 0.14); color: #006B31; border-color: rgba(0, 122, 56, 0.5); }
-    .external-map-link.uber { background: #1A1A1A; color: #FFFFFF; border-color: #1A1A1A; }
-
-    /* ================= 購物清單與退稅計算 ================= */
-    .budget-summary-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 13px;
-      margin-bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      box-shadow: var(--shadow-card);
-    }
-    .budget-split-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--border-strong);
-    }
-    .budget-stat-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 9px;
-      padding: 8px 10px;
-    }
-    .budget-stat-label { font-size: 11px; color: var(--text-sub); margin-bottom: 2px; }
-    .budget-stat-num { font-size: 15px; font-weight: 800; }
-    .budget-stat-num.paid { color: #276749; }
-    body.dark-mode .budget-stat-num.paid { color: #68D391; }
-    .budget-stat-num.tax { color: #2B6CB0; }
-    body.dark-mode .budget-stat-num.tax { color: #90CDF4; }
-    .budget-stat-num.pending { color: var(--accent); }
-
-    .prep-list { display: flex; flex-direction: column; gap: 11px; }
-    .prep-item {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      padding: 14px;
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-card);
-      contain: content;
-    }
-    .prep-item.done { opacity: 0.6; }
-    .prep-item.done .prep-title { text-decoration: line-through; color: var(--text-sub); }
-    .prep-row { display: flex; align-items: flex-start; gap: 10px; }
-    .prep-check {
-      margin-top: 3px;
-      width: 20px;
-      height: 20px;
-      accent-color: var(--accent);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .prep-content { flex: 1; min-width: 0; }
-    .prep-top-badges {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 5px;
-    }
-    .prep-cat {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 800;
-    }
-    .pay-badge {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--bg-btn);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      font-weight: 600;
-    }
-    .proxy-badge {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #F3E8FF;
-      color: #6B46C1;
-      font-weight: 700;
-    }
-    .tax-free-badge {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #E6FFFA;
-      color: #234E52;
-      border: 1px solid #81E6D9;
-      font-weight: 700;
-    }
-    .date-badge {
-      font-size: 11px;
-      color: var(--text-sub);
-    }
-    .prep-title { font-size: 15px; font-weight: 800; word-break: break-word; }
-
-    .prep-price-box {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      padding: 6px 9px;
-      border-radius: 8px;
-    }
-    .prep-orig-price { font-size: 13.5px; font-weight: 800; }
-    .prep-tax-deduct {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #2B6CB0;
-      background: #EBF8FF;
-      padding: 1px 6px;
-      border-radius: 5px;
-    }
-    .prep-hkd-conv {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .prep-note {
-      font-size: 12.5px;
-      color: var(--text-sub);
-      margin-top: 6px;
-      white-space: pre-line;
-      word-break: break-word;
-    }
-
-    .prep-links-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 7px;
-    }
-    .ext-url-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
-      border-radius: 7px;
-      background: var(--bg-btn);
-      border: 1px solid var(--border-strong);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .tax-co-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
-      border-radius: 7px;
-      background: #EBF8FF;
-      border: 1px solid #90CDF4;
-      color: #1E4E8C;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .multi-img-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .multi-img-grid img {
-      width: 100%;
-      height: 115px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      cursor: zoom-in;
-      background: var(--bg-subtle);
-    }
-    .multi-img-grid.single-large { grid-template-columns: 1fr; }
-    .multi-img-grid.single-large img { max-height: 220px; height: auto; }
-
-    .card-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 9px;
-      border-top: 1px dashed var(--border-strong);
-    }
-
-    /* ================= 門票 QR 集中錢包分頁 ================= */
-    .ticket-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-    }
-    .ticket-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      transition: opacity 0.2s, filter 0.2s;
-    }
-    .ticket-card.used-dimmed {
-      opacity: 0.48;
-      filter: grayscale(85%);
-      border-style: dashed;
-    }
-    .ticket-source-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-sub);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-block;
-    }
-    .ticket-qr-box {
-      background: #FFFFFF;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1.5px solid #CBD5E1;
-      text-align: center;
-      cursor: pointer;
-    }
-    .ticket-qr-box img {
-      width: 100%;
-      max-width: 190px;
-      height: auto;
-      margin: 0 auto;
-      display: block;
-    }
-    .ticket-used-btn {
-      width: 100%;
-      padding: 9px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-btn);
-      color: var(--text-main);
-    }
-    .ticket-used-btn.is-used {
-      background: #276749;
-      color: #FFFFFF;
-      border-color: #276749;
-    }
-
-    /* ================= 獨立天氣報告分頁 ================= */
-    .weather-page-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .weather-city-selector {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .weather-city-selector .filter-chip {
-      width: 100%;
-      text-align: center;
-      padding: 9px 8px;
-      font-size: 13px;
-    }
-    .weather-hero-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow-card);
-    }
-    .weather-hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .weather-hero-temp {
-      font-size: 42px;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .weather-metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .weather-metric-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-    .weather-metric-label { font-size: 11px; color: var(--text-sub); margin-bottom: 3px; }
-    .weather-metric-val { font-size: 15px; font-weight: 800; }
-
-    .forecast-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .forecast-row {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 10px 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13.5px;
-    }
-
-    /* ================= 獨立匯率換算分頁 ================= */
-    .fx-page-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: var(--shadow-soft);
-    }
-    .fx-big-input-box {
-      background: var(--bg-card);
-      border: 1.5px solid var(--accent);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .fx-big-input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      background: transparent;
-      color: var(--text-main);
-      font-size: 26px;
-      font-weight: 800;
-      outline: none;
-    }
-    .fx-big-select {
-      font-size: 16px;
-      font-weight: 800;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: none;
-      padding: 8px 12px;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-    .fx-results-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    .fx-res-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 11px;
-      padding: 13px 15px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: var(--shadow-card);
-    }
-    .fx-res-box.highlight {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .fx-rate-icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* ================= 編輯表單 ================= */
-    .edit-form { display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; }
-    .edit-row { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; }
-    .edit-grid-2col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      width: 100%;
-    }
-    .form-field-group { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
-    .form-sublabel { font-size: 12px; font-weight: 700; color: var(--text-sub); }
-    .math-preview-hint { font-size: 11.5px; font-weight: 700; color: var(--accent); min-height: 16px; }
-    .edit-input, .edit-select, .edit-textarea {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      min-height: 40px;
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 16px;
-      font-family: inherit;
-    }
-    body:not(.dark-mode) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-    body:not(.dark-mode) select,
-    body:not(.dark-mode) textarea {
-      background-color: #FFFFFF;
-      opacity: 1;
-      filter: none;
-    }
-    body:not(.dark-mode) button:not(:disabled) {
-      opacity: 1;
-      filter: none;
-    }
-    .edit-textarea { resize: vertical; min-height: 68px; }
-    .edit-textarea.large-note { min-height: 92px; }
-    .edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
-    .btn-confirm {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border: none;
-      padding: 9px 18px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-cancel {
-      background: var(--bg-btn);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .qr-edit-list { display: flex; flex-direction: column; gap: 10px; background: var(--bg-subtle); padding: 11px; border-radius: 10px; border: 1px solid var(--border-strong); width: 100%; }
-    .qr-edit-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: 100%;
-    }
-    .qr-edit-card-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-    }
-    .qr-edit-card-top img {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      flex-shrink: 0;
-    }
-    .qr-edit-card-info {
-      flex: 1;
-      min-width: 0;
-      font-size: 12.5px;
-      line-height: 1.45;
-      word-break: break-word;
-    }
-    .qr-edit-card-actions {
-      display: flex;
-      gap: 8px;
-      width: 100%;
-    }
-    .qr-edit-card-actions .mini-btn {
-      flex: 1;
-      text-align: center;
-      padding: 7px 10px;
-      font-size: 12.5px;
-    }
-    .qr-add-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--bg-card);
-      border: 1px dashed var(--border-strong);
-      border-radius: 9px;
-      padding: 10px;
-      width: 100%;
-    }
-    .file-picker-input {
-      width: 100%;
-      max-width: 100%;
-      font-size: 14px;
-      padding: 8px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      color: var(--text-main);
-    }
-    .qr-add-full-btn {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .day-header-edit-box {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-      width: 100%;
-    }
-
-    /* ================= 彈窗與純白 QR 掃碼視窗 ================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.58);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 120;
-      padding: 14px;
-      overflow-y: auto;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 480px;
-      max-height: 86dvh;
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--border-strong);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-sizing: border-box;
-    }
-    .modal-card *,
-    .modal-card *::before,
-    .modal-card *::after {
-      box-sizing: border-box;
-      max-width: 100%;
-    }
-
-    .modal-sticky-header {
-      position: sticky;
-      top: -16px;
-      z-index: 5;
-      background: var(--bg-card);
-      margin: -16px -16px 0 -16px;
-      padding: 14px 16px 10px 16px;
-      border-bottom: 1px solid var(--border-strong);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .modal-sticky-header h3 {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .media-lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      color: #F5F3EE;
-      z-index: 200;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      gap: 14px;
-      text-align: center;
-    }
-    .media-lightbox.open { display: flex; }
-    .media-lightbox-caption {
-      font-size: 16px;
-      font-weight: 800;
-      color: #F5F3EE;
-    }
-    .media-lightbox.qr-mode {
-      background: #FFFFFF;
-      color: #111111;
-    }
-    .media-lightbox.qr-mode .media-lightbox-caption {
-      color: #9A3412;
-    }
-    .media-lightbox img {
-      max-width: 92vw;
-      max-height: 70dvh;
-      object-fit: contain;
-      border-radius: 12px;
-    }
-    .media-lightbox.qr-mode img {
-      width: min(84vw, 340px);
-      height: auto;
-      border: 2px solid #E2E8F0;
-      padding: 12px;
-      background: #FFFFFF;
-      image-rendering: auto;
-    }
-
-    .quick-info-block {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      border-radius: 11px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: 100%;
-      min-width: 0;
-    }
-    .quick-info-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      width: 100%;
-    }
-    .quick-info-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--accent);
-      flex: 1;
-      min-width: 0;
-      word-break: break-word;
-    }
-    .quick-info-body {
-      font-size: 12.5px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-
-    .driver-flashcard {
-      background: #FFFFFF;
-      color: #111111;
-      border-radius: 18px;
-      width: 100%;
-      max-width: 520px;
-      padding: 26px 20px;
-      text-align: center;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .driver-greeting { font-size: 15px; font-weight: 700; color: #555; }
-    .driver-big-dest { font-size: 30px; font-weight: 900; line-height: 1.28; color: #000; word-break: break-word; }
-    .driver-sub-addr { font-size: 15px; color: #444; word-break: break-word; }
-
-    .qr-display-item {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-    .qr-display-label { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
-    .qr-display-item img { max-width: 100%; max-height: 240px; border-radius: 8px; background: #fff; padding: 6px; }
-
-    .toast-banner {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-24px);
-      background: #262421;
-      color: #fff;
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 300;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      max-width: 92vw;
-    }
-    .toast-banner.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
-    .toast-undo-btn {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border: none;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
-      .compact-topbar, .bottom-tab-bar { backdrop-filter: none; -webkit-backdrop-filter: none; }
-    }
-    @media (max-width: 960px) {
-      .itinerary-map-grid { grid-template-columns: 1fr; }
-      .map-sticky-desktop { position: static; }
-      .map-frame-wrap { height: 240px; }
-    }
-    @media (max-width: 600px) {
-      .edit-grid-2col { grid-template-columns: minmax(0, 1fr); }
-      .edit-input, .edit-select, .edit-textarea {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-      }
-      input[type="date"].edit-input {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        -webkit-appearance: none;
-        appearance: none;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" aria-atomic="true">
-    <span id="toastText">已複製到剪貼簿</span>
-    <button type="button" class="toast-undo-btn" id="toastUndoBtn" style="display:none;">↩ 復原</button>
-  </div>
-
-  <header class="compact-topbar">
-    <div class="topbar-inner">
-      <div class="topbar-title-area">
-        <span style="font-size:17px; flex-shrink:0;">✈️</span>
-        <h1 class="topbar-title" id="activeTripTitle">福岡・釜山 9日冬季之旅</h1>
-      </div>
-      <div class="topbar-actions-bar">
-        <button type="button" class="info-trigger-btn" id="openQuickInfoBtn">📋 資料</button>
-        <button type="button" class="sync-badge syncing" id="cloudSyncStatus" title="點擊立即與旅伴同步" aria-label="立即同步雲端資料">🔄 連線中</button>
-        <button type="button" class="settings-trigger-btn" id="settingsToggleBtn">⚙️ 設定</button>
-      </div>
-    </div>
-
-    <div class="settings-drawer" id="settingsDrawer">
-      <div>
-        <div class="settings-section-title">📂 切換或新增旅程分頁</div>
-        <div class="settings-row" id="tripTabsList"></div>
-        <div class="settings-row" style="margin-top:7px;">
-          <button type="button" class="icon-btn accent-outline" id="openNewTripModalBtn">+ 新增旅程分頁</button>
-          <button type="button" class="icon-btn" id="renameTripBtn">✎ 改名目前旅程</button>
-          <button type="button" class="icon-btn" id="deleteTripBtn">🗑 刪除此分頁</button>
-        </div>
-      </div>
-
-      <div>
-        <div class="settings-section-title">☁️ 雙人即時協作與備份（<span id="storageSizeLabel">資料體積計算中...</span>）</div>
-        <div class="settings-row">
-          <button type="button" class="icon-btn" id="forcePullCloudBtn">☁️ 立即從雲端同步</button>
-          <button type="button" class="icon-btn" id="forcePushCloudBtn">⬆️ 強制上傳本機至雲端</button>
-          <button type="button" class="icon-btn" id="openFirebaseRuleBtn">🔐 永久雲端規則說明</button>
-          <button type="button" class="icon-btn" id="addDayBtn">+ 新增天數</button>
-          <button type="button" class="icon-btn" id="deleteDayBtn">− 刪除目前天數</button>
-          <button type="button" class="icon-btn" id="themeToggle">🌙 深色模式</button>
-          <button type="button" class="icon-btn" id="cleanupOrphanImagesBtn">🧹 清理冗餘圖片</button>
-          <button type="button" class="icon-btn" id="exportBackupBtn">📤 匯出備份</button>
-          <button type="button" class="icon-btn" id="importBackupBtn">📥 匯入備份</button>
-          <input type="file" id="importBackupFile" accept=".json" style="display:none;" />
-          <button type="button" class="icon-btn" id="resetDataBtn">↺ 重設預設</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="page-container">
-
-    <!-- 分頁 1：行程及地圖 -->
-    <section class="tab-view active" id="view-itinerary">
-      <div class="day-scroll-header">
-        <span id="dayCountLabel">共 9 天行程</span>
-        <span class="day-scroll-hint" id="dayScrollHint" title="向右滑動切換日期" aria-label="向右滑動切換日期">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </span>
-      </div>
-      <div class="day-nav-wrapper" id="dayNavWrapper">
-        <nav class="day-nav-strip" id="dayNavStrip"></nav>
-      </div>
-
-      <div class="itinerary-map-grid">
-        <div id="itineraryContainer"></div>
-
-        <aside class="panel map-sticky-desktop" id="mapSectionCard">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border-strong);">
-            <span style="font-size:15px; font-weight:800;">📍 即時地圖</span>
-            <span class="map-engine-badge" id="mapEngineBadge">Google Maps 預覽</span>
-          </div>
-          <div class="map-info-bar">
-            <div class="map-loc-name" id="mapLocTitle">目前行程地點</div>
-            <div style="color: var(--text-sub); font-size: 11.5px;" id="mapLocSub">點擊行程「📍 地圖」即時查看位置</div>
-          </div>
-          <div class="map-frame-wrap" id="mapFrameWrap">
-            <iframe id="liveMapFrame" loading="lazy" title="行程地點 Google Maps 預覽" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
-            <div class="map-offline-box">
-              <span style="font-size:28px;">📡</span>
-              <strong>目前處於離線狀態</strong>
-              <span>恢復網路連線後將自動載入地圖預覽，仍可使用「🗣️ 給司機看」與複製地址。</span>
-            </div>
-          </div>
-          <div class="map-external-links">
-            <a class="external-map-link" id="externalGoogleMapLink" href="https://www.google.com/maps" target="_blank" rel="noopener">
-              ↗ 在 Google Maps App 開啟導航
-            </a>
-            <a class="external-map-link naver" id="externalNaverMapLink" style="display:none;" href="https://map.naver.com/" target="_blank" rel="noopener">
-              <span class="naver-n-badge" style="vertical-align:middle; margin-right:4px;">N</span>開啟 Naver Map 韓國精準導航
-            </a>
-            <button type="button" class="external-map-link uber" id="externalUberBtn" style="display:none;">
-              🚕 複製目的地並開啟 Uber 叫車
-            </button>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 分頁 2：購物清單 -->
-    <section class="tab-view" id="view-shopping">
-      <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h2 style="font-size:17px; font-weight:800;">🛍️ 購物清單與退稅分帳</h2>
-          <button type="button" class="add-btn" id="addPrepBtn">+ 新增項目</button>
-        </div>
-
-        <div class="budget-summary-card">
-          <div class="budget-split-grid">
-            <div class="budget-stat-box">
-              <div class="budget-stat-label">💳 總消費（扣稅前）</div>
-              <div class="budget-stat-num" id="budgetGrossHkd">HKD 0.00</div>
-            </div>
-            <div class="budget-stat-box">
-              <div class="budget-stat-label">🧾 退稅總額合計</div>
-              <div class="budget-stat-num tax" id="budgetTaxRefundHkd">- HKD 0.00</div>
-            </div>
-            <div class="budget-stat-box">
-              <div class="budget-stat-label">✅ 扣稅後已付淨額</div>
-              <div class="budget-stat-num paid" id="budgetPaidNetHkd">HKD 0.00</div>
-            </div>
-            <div class="budget-stat-box">
-              <div class="budget-stat-label">🛒 待購買預算（淨額）</div>
-              <div class="budget-stat-num pending" id="budgetPendingHkd">HKD 0.00</div>
-            </div>
-          </div>
-          <div style="font-size:12px; color:var(--text-sub); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;">
-            <span id="budgetPayerSplit">👤 我: HKD 0 ｜ 👫 旅伴: HKD 0</span>
-            <span id="budgetPayBreakdown">💳 信用卡: HKD 0 ｜ 💵 現金: HKD 0</span>
-          </div>
-          <div id="budgetProxyNote" style="font-size:11.5px; color:#6B46C1; font-weight:700; display:none;"></div>
-        </div>
-
-        <div class="compact-filter-bar">
-          <label for="shopFilterSelect" class="compact-filter-label">🔍 篩選</label>
-          <select class="compact-filter-select" id="shopFilterSelect" aria-label="購物清單篩選條件"></select>
-          <span class="filter-count-pill" id="shopFilterCountLabel">0 項</span>
-        </div>
-
-        <div class="prep-list" id="prepList"></div>
-      </div>
-    </section>
-
-    <!-- 分頁 3：門票 -->
-    <section class="tab-view" id="view-tickets">
-      <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <div>
-            <h2 style="font-size:17px; font-weight:800;">🎟️ 電子門票與憑證 QR Code</h2>
-            <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">點擊 QR Code 開啟純白最大對比視窗（支援時會保持螢幕常亮）</p>
-          </div>
-          <button type="button" class="add-btn" id="openAddTicketModalBtn">+ 新增門票</button>
-        </div>
-
-        <div class="compact-filter-bar" style="margin-bottom:14px;">
-          <label for="ticketFilterSelect" class="compact-filter-label">🔍 狀態</label>
-          <select class="compact-filter-select" id="ticketFilterSelect" aria-label="門票狀態篩選">
-            <option value="ALL">全部票券</option>
-            <option value="UNUSED">🟢 未使用</option>
-            <option value="USED">☑️ 已使用</option>
-          </select>
-          <span class="filter-count-pill" id="ticketsTotalBadge">共 0 張</span>
-        </div>
-
-        <div id="ticketsWalletContainer"></div>
-      </div>
-    </section>
-
-    <!-- 分頁 4：天氣報告 -->
-    <section class="tab-view" id="view-weather">
-      <div class="weather-page-grid">
-        <div class="weather-city-selector" id="weatherCityButtons"></div>
-
-        <div class="weather-hero-card">
-          <div class="weather-hero-top">
-            <div>
-              <span class="map-engine-badge" id="wPageSource" style="margin-bottom:6px; display:inline-block;">🇯🇵 日本氣象廳 JMA</span>
-              <h2 style="font-size:24px; font-weight:800;" id="wPageCityName">福岡市</h2>
-              <div style="font-size:13.5px; color:var(--text-sub); margin-top:2px;" id="wPageDesc">載入即時氣象中...</div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:36px;" id="wPageIcon">⛅</div>
-              <div class="weather-hero-temp" id="wPageTemp">--°C</div>
-            </div>
-          </div>
-
-          <div class="weather-metrics-grid">
-            <div class="weather-metric-box">
-              <div class="weather-metric-label">體感溫度</div>
-              <div class="weather-metric-val" id="wPageApparent">--°C</div>
-            </div>
-            <div class="weather-metric-box">
-              <div class="weather-metric-label">相對濕度</div>
-              <div class="weather-metric-val" id="wPageHumidity">--%</div>
-            </div>
-            <div class="weather-metric-box">
-              <div class="weather-metric-label">風速</div>
-              <div class="weather-metric-val" id="wPageWind">-- km/h</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3 style="font-size:15px; font-weight:800; margin-bottom:10px;">📆 未來 7 日逐日氣象預報</h3>
-          <div class="forecast-list" id="wPageForecastList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 分頁 5：匯率換算 -->
-    <section class="tab-view" id="view-fx">
-      <div class="fx-page-card">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-          <div style="min-width:0;">
-            <h2 style="font-size:17px; font-weight:800;">💱 三幣即時匯率換算</h2>
-            <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">輸入任何一種貨幣，即時同步換算其他兩種貨幣</p>
-          </div>
-          <button type="button" class="fx-rate-icon-btn" id="openFxRateModalBtn" title="設定匯率" aria-label="設定匯率">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-          </button>
-        </div>
-
-        <div class="fx-big-input-box">
-          <input type="number" inputmode="decimal" class="fx-big-input" id="fxAmountInput" value="1000" min="0" max="1000000000" step="any" placeholder="0" />
-          <select class="fx-big-select" id="fxFromCurrency">
-            <option value="JPY">🇯🇵 JPY 日圓</option>
-            <option value="KRW">🇰🇷 KRW 韓元</option>
-            <option value="HKD">🇭🇰 HKD 港幣</option>
-          </select>
-        </div>
-
-        <div class="fx-results-grid" id="fxResultsGrid"></div>
-
-        <div style="background:var(--bg-card); border:1px solid var(--border-strong); border-radius:10px; padding:11px 13px; font-size:12.5px; color:var(--text-sub); line-height:1.6;" id="fxRateInfoCard"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <nav class="bottom-tab-bar" aria-label="主功能分頁切換">
-    <div class="bottom-tab-inner">
-      <button type="button" class="bottom-nav-btn active" data-target="view-itinerary">
-        <span class="nav-ico">📅</span>
-        <span class="nav-lbl">行程及地圖</span>
-      </button>
-      <button type="button" class="bottom-nav-btn" data-target="view-shopping">
-        <span class="nav-ico">🛍️</span>
-        <span class="nav-lbl">購物清單</span>
-      </button>
-      <button type="button" class="bottom-nav-btn" data-target="view-tickets">
-        <span class="nav-ico">🎟️</span>
-        <span class="nav-lbl">門票<span id="navTicketCount"></span></span>
-      </button>
-      <button type="button" class="bottom-nav-btn" data-target="view-weather">
-        <span class="nav-ico">⛅</span>
-        <span class="nav-lbl">天氣報告</span>
-      </button>
-      <button type="button" class="bottom-nav-btn" data-target="view-fx">
-        <span class="nav-ico">💱</span>
-        <span class="nav-lbl">匯率換算</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- 獨立新增門票彈窗 -->
-  <div class="modal-backdrop" id="addTicketModal" role="dialog" aria-modal="true" aria-labelledby="addTicketModalTitle" tabindex="-1">
-    <div class="modal-card">
-      <div class="modal-sticky-header">
-        <h3 id="addTicketModalTitle">🎟️ 新增門票 / 憑證 QR Code</h3>
-        <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="addTicketModal">✕</button>
-      </div>
-      <div class="form-field-group">
-        <label class="form-sublabel" for="standaloneTicketLabel">票券名稱 / 場次備註</label>
-        <input class="edit-input" id="standaloneTicketLabel" placeholder="例如：JR 特急指定席車票 / 優惠券" />
-      </div>
-      <div class="form-field-group">
-        <label class="form-sublabel" for="standaloneTicketFile">選擇 QR Code 截圖或圖片</label>
-        <input type="file" accept="image/*" id="standaloneTicketFile" class="file-picker-input" />
-      </div>
-      <div class="edit-actions">
-        <button type="button" class="btn-cancel" data-close-modal="addTicketModal">取消</button>
-        <button type="button" class="btn-confirm" id="confirmAddStandaloneTicketBtn">💾 儲存門票</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 給司機看超大字卡彈窗 -->
-  <div class="modal-backdrop" id="driverFlashcardModal" role="dialog" aria-modal="true" aria-labelledby="driverFlashcardTitle" tabindex="-1">
-    <div class="driver-flashcard"><h3 id="driverFlashcardTitle" class="sr-only">司機目的地字卡</h3>
-      <div class="driver-greeting" id="driverGreetingText"></div>
-      <div class="driver-big-dest" id="driverBigDestText"></div>
-      <div class="driver-sub-addr" id="driverSubAddrText"></div>
-      <div style="display:flex; gap:8px; justify-content:center; margin-top:4px;">
-        <button type="button" class="mini-btn" style="font-size:13px; padding:8px 14px;" id="driverCopyBtn">📋 複製地址</button>
-        <button type="button" class="btn-confirm" data-close-modal="driverFlashcardModal">✕ 關閉字卡</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 設定匯率彈窗 -->
-  <div class="modal-backdrop" id="fxRateModal" role="dialog" aria-modal="true" aria-labelledby="fxRateModalTitle" tabindex="-1">
-    <div class="modal-card">
-      <div class="modal-sticky-header">
-        <h3 id="fxRateModalTitle">⚙️ 設定自訂匯率（對港幣 HKD）</h3>
-        <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="fxRateModal">✕</button>
-      </div>
-      <p style="font-size:12px; color:var(--text-sub); line-height:1.5;">
-        可同時設定日圓與韓元的兌換率，儲存後會即時套用到匯率計算器與「購物清單」港幣總額（並同步給旅伴）。
-      </p>
-      <div class="form-field-group">
-        <label class="form-sublabel" for="modalJpyRateInput">🇯🇵 1 日圓 (JPY) = 多少港幣 (HKD)</label>
-        <input type="number" inputmode="decimal" step="any" class="edit-input" style="font-size:16px; font-weight:700;" id="modalJpyRateInput" />
-        <span style="font-size:11.5px; color:var(--text-sub);" id="modalJpyPreview"></span>
-      </div>
-      <div class="form-field-group">
-        <label class="form-sublabel" for="modalKrwRateInput">🇰🇷 1 韓元 (KRW) = 多少港幣 (HKD)</label>
-        <input type="number" inputmode="decimal" step="any" class="edit-input" style="font-size:16px; font-weight:700;" id="modalKrwRateInput" />
-        <span style="font-size:11.5px; color:var(--text-sub);" id="modalKrwPreview"></span>
-      </div>
-      <div class="edit-actions">
-        <button type="button" class="btn-cancel" data-close-modal="fxRateModal">取消</button>
-        <button type="button" class="btn-confirm" id="saveFxRateModalBtn">💾 儲存匯率</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 新增旅程分頁彈窗 -->
-  <div class="modal-backdrop" id="newTripModal" role="dialog" aria-modal="true" aria-labelledby="newTripModalTitle" tabindex="-1">
-    <div class="modal-card">
-      <div class="modal-sticky-header">
-        <h3 id="newTripModalTitle">建立新的旅遊行程分頁</h3>
-        <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="newTripModal">✕</button>
-      </div>
-      <div class="form-field-group">
-        <label class="form-sublabel" for="newTripNameInput">旅程名稱</label>
-        <input class="edit-input" id="newTripNameInput" placeholder="例如：2027 東京五日自由行" />
-      </div>
-      <div class="edit-grid-2col">
-        <div class="form-field-group">
-          <label class="form-sublabel" for="newTripRegionSelect">主要地區</label>
-          <select class="edit-select" id="newTripRegionSelect">
-            <option value="fukuoka">日本・福岡（Open-Meteo / JMA）</option>
-            <option value="tokyo">日本・東京（Open-Meteo / JMA）</option>
-            <option value="osaka">日本・大阪（Open-Meteo / JMA）</option>
-            <option value="busan">韓國・釜山（Open-Meteo / best match）</option>
-            <option value="seoul">韓國・首爾（Open-Meteo / best match）</option>
-            <option value="hongkong">香港（Open-Meteo / best match）</option>
-          </select>
-        </div>
-        <div class="form-field-group">
-          <label class="form-sublabel" for="newTripDaysCount">天數</label>
-          <input type="number" min="1" max="21" value="5" class="edit-input" id="newTripDaysCount" />
-        </div>
-      </div>
-      <div class="edit-actions">
-        <button type="button" class="btn-cancel" data-close-modal="newTripModal">取消</button>
-        <button type="button" class="btn-confirm" id="createTripConfirmBtn">建立分頁</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 常用資料彈窗 -->
-  <div class="modal-backdrop" id="quickInfoModal" role="dialog" aria-modal="true" aria-labelledby="quickInfoModalTitle" tabindex="-1">
-    <div class="modal-card">
-      <div class="modal-sticky-header">
-        <h3 id="quickInfoModalTitle">📋 過關・住宿・租車速查</h3>
-        <div style="display:flex; gap:6px; flex-shrink:0;">
-          <button type="button" class="mini-btn" id="toggleEditQuickInfoBtn">✎ 編輯</button>
-          <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="quickInfoModal">✕</button>
-        </div>
-      </div>
-      <div id="quickInfoBodyContainer" style="display:flex; flex-direction:column; gap:10px; min-width:0;"></div>
-    </div>
-  </div>
-
-  <!-- QR 檢視彈窗 -->
-  <div class="modal-backdrop" id="qrViewerModal" role="dialog" aria-modal="true" aria-labelledby="qrViewerTitle" tabindex="-1">
-    <div class="modal-card">
-      <div class="modal-sticky-header">
-        <h3 id="qrViewerTitle">📱 電子票券 QR Code</h3>
-        <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="qrViewerModal">✕</button>
-      </div>
-      <div id="qrViewerList" style="display:flex; flex-direction:column; gap:12px;"></div>
-    </div>
-  </div>
-
-  <!-- Firebase 規則彈窗 -->
-  <div class="modal-backdrop" id="firebaseRuleModal" role="dialog" aria-modal="true" aria-labelledby="firebaseRuleModalTitle" tabindex="-1">
-    <div class="modal-card">
-      <div class="modal-sticky-header">
-        <h3 id="firebaseRuleModalTitle">🔐 延長 Firebase 雲端資料庫有效期限</h3>
-        <button type="button" class="btn-cancel" style="padding:5px 10px;" data-close-modal="firebaseRuleModal">✕</button>
-      </div>
-      <p style="font-size:12.5px; color:var(--text-sub); line-height:1.55;">
-        預設測試模式會在建立 30 天後過期。請登入 Firebase 控制台 → <strong>Realtime Database</strong> → <strong>規則 (Rules)</strong> 分頁，貼上以下規則並點擊「發布」即可永久有效：
-      </p>
-      <pre id="firebaseRuleCode" style="background:var(--bg-subtle); border:1px solid var(--border-strong); border-radius:8px; padding:10px; font-size:12px; overflow-x:auto;">{
-  "rules": {
-    ".read": true,
-    ".write": true
-  }
-}</pre>
-      <button type="button" class="btn-confirm" id="copyFirebaseRuleBtn">📋 一鍵複製規則代碼</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="appDialogModal" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle" tabindex="-1">
-    <div class="modal-card" style="max-width:460px;">
-      <div class="modal-sticky-header"><h3 id="appDialogTitle">確認</h3></div>
-      <p id="appDialogMessage" style="font-size:13.5px; line-height:1.6; white-space:pre-wrap;"></p>
-      <input id="appDialogInput" class="edit-input" style="display:none;" />
-      <div class="edit-actions">
-        <button type="button" class="btn-cancel" id="appDialogCancelBtn">取消</button>
-        <button type="button" class="btn-confirm" id="appDialogConfirmBtn">確定</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 共用燈箱置於所有彈窗之後，確保鍵盤 Esc / Tab 永遠優先捕捉最上層 -->
-  <div class="media-lightbox" id="mediaLightbox" role="dialog" aria-modal="true" aria-labelledby="mediaLightboxCaption" tabindex="-1">
-    <div class="media-lightbox-caption" id="mediaLightboxCaption">預覽圖片</div>
-    <img id="mediaLightboxImg" src="" alt="放大預覽" />
-    <div id="mediaLightboxHint" style="font-size:12px; color:#555; display:none;">💡 正在嘗試保持螢幕常亮；點擊任意空白處關閉</div>
-    <button type="button" class="btn-confirm" id="closeMediaLightboxBtn" style="padding:10px 24px; font-size:14px;">✕ 關閉視窗</button>
-  </div>
 <script>
     (() => {
       'use strict';
@@ -2100,7 +8,9 @@
       const STORAGE_KEY_THEME = 'trip_planner_theme_v4';
       const SESSION_UI_KEY = 'trip_planner_session_ui_v4';
       const IDB_NAME = 'trip_planner_images_db_v2';
+      const LEGACY_IDB_NAMES = ['trip_planner_images_db_v1', 'trip_planner_images_db'];
       const IDB_STORE = 'images';
+      const DEFAULT_SEED_TS = 1735000000000;
       const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
       const $ = (id) => document.getElementById(id);
@@ -2119,7 +29,7 @@
 
       function createDefaultWorkspace() {
         return {
-          updatedAt: 1735000000000,
+          updatedAt: DEFAULT_SEED_TS,
           activeTripId: 'trip-fb-2026',
           rates: { JPY_HKD: 0.0515, KRW_HKD: 0.00585 },
           trips: {
@@ -2252,16 +162,132 @@
         return d.getTime() < today.getTime();
       }
 
+      // ================= 舊版資料自動偵測與還原引擎 =================
+      function hasUserCustomizedData(ws) {
+        if (!ws || !ws.trips) return false;
+        if (Number(ws.updatedAt) > DEFAULT_SEED_TS) return true;
+        const trips = Object.values(ws.trips);
+        if (trips.length > 1) return true;
+        for (const t of trips) {
+          if ((t.prepItems && t.prepItems.length > 0) || (t.standaloneTickets && t.standaloneTickets.length > 0)) return true;
+          for (const d of (t.days || [])) {
+            for (const it of (d.items || [])) {
+              if ((it.qrCodes && it.qrCodes.length > 0) || (it.images && it.images.length > 0) || it.done) return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      function convertLegacyPayloadToWorkspace(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+
+        // 情況 A：標準 workspace 結構（含 trips 物件）
+        if (raw.trips && typeof raw.trips === 'object' && Object.keys(raw.trips).length > 0) {
+          return raw;
+        }
+
+        // 情況 B：舊版 trips_shared_workspace_v2（可能直接在第一層放各旅程 ID，或包在 data 內）
+        if (raw.data && typeof raw.data === 'object') {
+          return convertLegacyPayloadToWorkspace(raw.data);
+        }
+
+        // 情況 C：單一旅程物件（例如舊版根節點 trip-fb-2026，直接含有 days 或 prepItems）
+        if (raw.days || raw.prepItems || raw.itinerary) {
+          const tripId = raw.id || 'trip-fb-2026';
+          return {
+            updatedAt: Number(raw.updatedAt) || Date.now(),
+            activeTripId: tripId,
+            rates: raw.rates || { JPY_HKD: 0.0515, KRW_HKD: 0.00585 },
+            trips: {
+              [tripId]: {
+                ...raw,
+                id: tripId,
+                days: raw.days || raw.itinerary || [],
+                prepItems: raw.prepItems || raw.shoppingList || [],
+                standaloneTickets: raw.standaloneTickets || raw.tickets || []
+              }
+            }
+          };
+        }
+
+        // 情況 D：多旅程 Map（鍵名如 trip-fb-2026, trip-xxx）
+        const possibleTrips = {};
+        let foundTrip = false;
+        for (const [k, v] of Object.entries(raw)) {
+          if (v && typeof v === 'object' && (v.days || v.prepItems || v.itinerary)) {
+            possibleTrips[k] = {
+              ...v,
+              id: v.id || k,
+              days: v.days || v.itinerary || [],
+              prepItems: v.prepItems || v.shoppingList || [],
+              standaloneTickets: v.standaloneTickets || v.tickets || []
+            };
+            foundTrip = true;
+          }
+        }
+        if (foundTrip) {
+          const firstId = Object.keys(possibleTrips)[0];
+          return {
+            updatedAt: Number(raw.updatedAt) || Date.now(),
+            activeTripId: raw.activeTripId && possibleTrips[raw.activeTripId] ? raw.activeTripId : firstId,
+            rates: raw.rates || { JPY_HKD: 0.0515, KRW_HKD: 0.00585 },
+            trips: possibleTrips
+          };
+        }
+        return null;
+      }
+
+      function scanLegacyLocalStorage() {
+        try {
+          const candidates = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k || k === STORAGE_KEY_WORKSPACE || k === STORAGE_KEY_SYNC || k === STORAGE_KEY_THEME) continue;
+            if (!/(trip|travel|workspace|itinerary|fukuoka)/i.test(k)) continue;
+            const rawStr = localStorage.getItem(k);
+            if (!rawStr || rawStr.length < 30) continue;
+            try {
+              const parsed = JSON.parse(rawStr);
+              const converted = convertLegacyPayloadToWorkspace(parsed);
+              if (converted) candidates.push(converted);
+            } catch {}
+          }
+          if (candidates.length === 0) return null;
+          candidates.sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+          return candidates[0];
+        } catch { return null; }
+      }
+
+      async function fetchLegacyFirebaseData() {
+        const legacyPaths = [
+          '/trips_shared_workspace_v2.json',
+          '/trip-fb-2026.json'
+        ];
+        for (const p of legacyPaths) {
+          try {
+            const res = await fetch(`${FIREBASE_BASE_URL}${p}`);
+            if (!res.ok) continue;
+            const data = await res.json();
+            const converted = convertLegacyPayloadToWorkspace(data);
+            if (converted && hasUserCustomizedData(converted)) {
+              return converted;
+            }
+          } catch {}
+        }
+        return null;
+      }
+
       // ================= IndexedDB + 雲端圖片庫 =================
       const memoryImageCache = new Map();
       const imageFailureUntil = new Map();
       let dbPromise = null;
 
-      function openImageDB() {
-        if (dbPromise) return dbPromise;
-        dbPromise = new Promise((resolve) => {
+      function openImageDB(dbName = IDB_NAME) {
+        if (dbName === IDB_NAME && dbPromise) return dbPromise;
+        const p = new Promise((resolve) => {
           if (!window.indexedDB) return resolve(null);
-          const req = indexedDB.open(IDB_NAME, 1);
+          const req = indexedDB.open(dbName, 1);
           req.onupgradeneeded = () => {
             const db = req.result;
             if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
@@ -2269,11 +295,12 @@
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => resolve(null);
         });
-        return dbPromise;
+        if (dbName === IDB_NAME) dbPromise = p;
+        return p;
       }
 
-      async function idbGet(key) {
-        const db = await openImageDB();
+      async function idbGetFromDb(dbName, key) {
+        const db = await openImageDB(dbName);
         if (!db) return null;
         return new Promise((resolve) => {
           try {
@@ -2285,9 +312,22 @@
         });
       }
 
+      async function idbGet(key) {
+        const cur = await idbGetFromDb(IDB_NAME, key);
+        if (cur) return cur;
+        for (const legacyDb of LEGACY_IDB_NAMES) {
+          const oldVal = await idbGetFromDb(legacyDb, key);
+          if (oldVal) {
+            await idbSet(key, oldVal);
+            return oldVal;
+          }
+        }
+        return null;
+      }
+
       async function idbSet(key, val) {
         memoryImageCache.set(key, val);
-        const db = await openImageDB();
+        const db = await openImageDB(IDB_NAME);
         if (!db) return;
         return new Promise((resolve) => {
           try {
@@ -2300,7 +340,7 @@
       }
 
       async function idbAllKeys() {
-        const db = await openImageDB();
+        const db = await openImageDB(IDB_NAME);
         if (!db) return Array.from(memoryImageCache.keys());
         return new Promise((resolve) => {
           try {
@@ -2314,7 +354,7 @@
 
       async function idbDelete(key) {
         memoryImageCache.delete(key);
-        const db = await openImageDB();
+        const db = await openImageDB(IDB_NAME);
         if (!db) return;
         return new Promise((resolve) => {
           try {
@@ -2345,7 +385,6 @@
               canvas.width = w;
               canvas.height = h;
               const ctx = canvas.getContext('2d');
-              // 先鋪滿純白底色，避免透明 PNG 轉 JPEG 變全黑
               ctx.fillStyle = '#FFFFFF';
               ctx.fillRect(0, 0, w, h);
               ctx.drawImage(img, 0, 0, w, h);
@@ -2488,7 +527,6 @@
         } catch {}
       }
 
-      // 強制將物件或陣列正規化為無重複 ID 的乾淨陣列
       function toDeduplicatedArray(rawList, idPrefix = 'item') {
         if (!rawList) return [];
         const rawArr = Array.isArray(rawList) ? rawList : Object.values(rawList);
@@ -2653,11 +691,22 @@
         return map;
       }
 
+      // Firebase PATCH 父子路徑去重，避免快速連按時回傳 400 Bad Request
       function queueCloudSlice(path, payload) {
         if (path === 'ALL') {
           pendingSyncSlices.clear();
           pendingSyncSlices.set('ALL', true);
         } else if (!pendingSyncSlices.has('ALL')) {
+          for (const existingPath of Array.from(pendingSyncSlices.keys())) {
+            if (existingPath.startsWith(`${path}/`)) {
+              pendingSyncSlices.delete(existingPath);
+            } else if (path.startsWith(`${existingPath}/`)) {
+              saveSyncQueue();
+              clearTimeout(cloudPushTimer);
+              cloudPushTimer = setTimeout(() => { flushPendingCloudPush(); }, 450);
+              return;
+            }
+          }
           pendingSyncSlices.set(path, payload);
         }
         saveSyncQueue();
@@ -2775,8 +824,24 @@
           if (!res.ok) throw new Error('Fetch failed');
           const cloudData = await res.json();
 
+          // 若 /workspace 為空或僅為初始範本，嘗試從舊版 Firebase 節點還原資料
+          if (!cloudData || !cloudData.trips || !hasUserCustomizedData(cloudData)) {
+            const legacyCloud = await fetchLegacyFirebaseData();
+            if (legacyCloud) {
+              await extractInlineBase64InWorkspace(legacyCloud);
+              workspace = normalizeWorkspaceData(legacyCloud);
+              workspace.updatedAt = Date.now();
+              initialPullDone = true;
+              isSyncingNow = false;
+              persistLocalWorkspace();
+              renderAll();
+              await flushPendingCloudPush(true);
+              showToast('🎉 已從雲端舊節點自動還原你的行程與購物資料');
+              return;
+            }
+          }
+
           if (!cloudData || !cloudData.trips) {
-            // 雲端為空時推送本機初始資料
             initialPullDone = true;
             isSyncingNow = false;
             await flushPendingCloudPush(true);
@@ -2919,7 +984,6 @@
         });
       });
 
-      // 依視覺層級（z-index 最高者優先）處理 Esc 關閉
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         if ($('mediaLightbox').classList.contains('open')) {
@@ -2930,11 +994,8 @@
         if (openModals.length > 0) {
           openModals.sort((a, b) => (Number(getComputedStyle(b).zIndex) || 0) - (Number(getComputedStyle(a).zIndex) || 0));
           const top = openModals[0];
-          if (top.id === 'appDialogModal') {
-            $('appDialogCancelBtn').click();
-          } else {
-            closeModal(top.id);
-          }
+          if (top.id === 'appDialogModal') $('appDialogCancelBtn').click();
+          else closeModal(top.id);
         }
       });
 
@@ -2964,7 +1025,7 @@
         });
       }
 
-      // ================= 圖片懶載入（不移除 data-img-ref 防止重繪閃爍） =================
+      // ================= 圖片懶載入 =================
       const lazyImgObserver = ('IntersectionObserver' in window)
         ? new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -3074,6 +1135,7 @@
             selectedWeatherRegion = nextTrip.defaultRegion || 'fukuoka';
             editingSpotId = null;
             editingPrepId = null;
+            isNewDraftCard = false;
             saveSessionUiState();
             commitChange('activeTripId', workspace.activeTripId);
             renderAll();
@@ -3200,7 +1262,6 @@
           visibleItems = day.items.filter((it) => it.tag === itineraryTagFilter);
         }
 
-        // 當日關聯購物提醒
         const dayShopCount = trip.prepItems.filter((p) => !p.done && (p.targetDayId === day.id)).length;
         const linkedBannerHtml = dayShopCount > 0 ? `
           <div class="linked-shop-banner" id="jumpLinkedShopBtn">
@@ -3451,7 +1512,11 @@
         const addSpotBtn = $('addSpotBtn');
         if (addSpotBtn) {
           addSpotBtn.addEventListener('click', () => {
-            // 僅建立暫存草稿物件，未按儲存前不寫入資料庫，防止重新整理產生殭屍空白卡
+            if (editingSpotId) {
+              showToast('⚠️ 請先儲存或取消目前的編輯表單');
+              $('spEditTitle')?.focus();
+              return;
+            }
             const draft = {
               id: uid('spot'),
               time: '',
@@ -3475,13 +1540,11 @@
           });
         }
 
-        // 若正在編輯既有行程
         if (editingSpotId && !isNewDraftCard) {
           const existing = day.items.find((x) => x.id === editingSpotId);
           if (existing) wireSpotEditorForm(day, existing);
         }
 
-        // 卡片列表事件委派
         $('spotListContainer')?.addEventListener('click', (e) => {
           const mapcodeBtn = e.target.closest('[data-copy-mapcode]');
           if (mapcodeBtn) {
@@ -3580,7 +1643,6 @@
 
           const [moved] = day.items.splice(idx, 1);
           targetDay.items.push(moved);
-          // 整包覆寫兩天的 items Map，徹底消除雲端殘留舊索引導致「復活」
           commitChange(`trips/${trip.id}/days/${day.id}/items`, buildIndexedMap(day.items));
           commitChange(`trips/${trip.id}/days/${targetDay.id}/items`, buildIndexedMap(targetDay.items));
           renderDayNav();
@@ -3592,12 +1654,10 @@
       function wireSpotEditorForm(day, itemObj) {
         const trip = getActiveTrip();
 
-        // 僅重繪 QR 列表區域，不重建整個表單，避免遺失其他欄位輸入內容
         const refreshQrArea = () => {
           const area = $('spotQrDraftArea');
           if (!area) return;
-          const oldCards = area.querySelectorAll('.qr-edit-card');
-          oldCards.forEach((c) => c.remove());
+          area.querySelectorAll('.qr-edit-card').forEach((c) => c.remove());
           const addPanel = area.querySelector('.qr-add-panel');
           const html = draftSpotQrs.map((q, idx) => `
             <div class="qr-edit-card" data-key="${esc(q.id)}">
@@ -3673,7 +1733,6 @@
 
           if (isNewDraftCard) {
             day.items.push(itemObj);
-            // 若有填寫時間，依時間先後自動安插至合適位置
             if (normTime) {
               day.items.sort((a, b) => {
                 if (!a.time && !b.time) return 0;
@@ -3787,7 +1846,7 @@
         $('shopFilterCountLabel').textContent = `${filtered.length} 項`;
 
         const listEl = $('prepList');
-        listEl.innerHTML = filtered.map((item, visIdx) => {
+        listEl.innerHTML = filtered.map((item) => {
           if (editingPrepId === item.id) return renderPrepEditorCard(item);
           const price = Math.max(0, Number(item.price) || 0);
           const refund = Math.min(price, Math.max(0, Number(item.taxRefund) || 0));
@@ -3857,6 +1916,11 @@
         }).join('') || `<div style="text-align:center; padding:26px 12px; color:var(--text-sub); font-size:13.5px;">目前沒有購物項目，點擊右上角「+ 新增項目」開始記錄。</div>`;
 
         hydrateLazyImages(listEl);
+
+        if (editingPrepId && !isNewDraftCard) {
+          const existing = trip.prepItems.find((x) => x.id === editingPrepId);
+          if (existing) wirePrepEditorForm(existing);
+        }
       }
 
       function renderPrepEditorCard(item) {
@@ -3947,7 +2011,6 @@
                 <textarea class="edit-textarea" id="prEditNote" placeholder="輸入規格或購買地點">${esc(item.note || '')}</textarea>
               </div>
 
-              <!-- 商品參考圖片區 -->
               <div class="qr-edit-list" id="prepImgDraftArea">
                 <div class="form-sublabel">🖼️ 商品參考照片（可上傳多張）</div>
                 <div id="prepImgCardsWrap" style="display:flex; flex-direction:column; gap:8px;">
@@ -3965,7 +2028,6 @@
                 <button type="button" class="qr-add-full-btn" id="btnAddPrepImg">+ 加入參考照片</button>
               </div>
 
-              <!-- 優惠券 / 退稅 QR 區 -->
               <div class="qr-edit-list" id="prepQrDraftArea">
                 <div class="form-sublabel">📱 折扣優惠券 / 退稅憑證 QR Code</div>
                 <div id="prepQrCardsWrap" style="display:flex; flex-direction:column; gap:8px;">
@@ -4000,6 +2062,11 @@
       });
 
       $('addPrepBtn').addEventListener('click', () => {
+        if (editingPrepId) {
+          showToast('⚠️ 請先儲存或取消目前的編輯表單');
+          $('prEditTitle')?.focus();
+          return;
+        }
         const draft = {
           id: uid('prep'),
           title: '',
@@ -4196,7 +2263,6 @@
           draftPrepImages = [...(item.images || [])];
           draftPrepQrs = (item.qrCodes || []).map((q) => ({ ...q }));
           renderPrepList();
-          wirePrepEditorForm(item);
         } else if (act === 'delete') {
           const deleted = { ...item };
           const delIdx = idx;
@@ -4298,7 +2364,6 @@
             tIdx
           });
         });
-        // 未使用置頂，已使用排至下方
         list.sort((a, b) => (a.used === b.used ? 0 : (a.used ? 1 : -1)));
         return list;
       }
@@ -4414,7 +2479,7 @@
         } catch { showToast('⚠️ 圖片處理失敗'); }
       });
 
-      // ================= 獨立天氣報告分頁（尊重使用者手動選擇的城市） =================
+      // ================= 獨立天氣報告分頁 =================
       const weatherCache = new Map();
       function weatherCodeInfo(code) {
         if (code === 0) return { icon: '☀️', text: '晴朗無雲' };
@@ -4428,10 +2493,11 @@
 
       async function renderWeatherTab() {
         const trip = getActiveTrip();
-        const regionsInTrip = Array.from(new Set([trip.defaultRegion, ...trip.days.map((d) => d.region), 'fukuoka', 'busan'])).filter((r) => REGION_CONFIG[r]).slice(0, 3);
+        const regionsInTrip = Array.from(new Set([trip.defaultRegion, ...trip.days.map((d) => d.region), 'fukuoka', 'busan'])).filter((r) => REGION_CONFIG[r]);
         if (!REGION_CONFIG[selectedWeatherRegion]) selectedWeatherRegion = regionsInTrip[0] || 'fukuoka';
 
         const btnWrap = $('weatherCityButtons');
+        btnWrap.style.gridTemplateColumns = `repeat(${Math.min(3, Math.max(1, regionsInTrip.length))}, 1fr)`;
         btnWrap.innerHTML = regionsInTrip.map((rk) => `
           <button type="button" class="filter-chip ${rk === selectedWeatherRegion ? 'active' : ''}" data-w-reg="${rk}">${REGION_CONFIG[rk].label}</button>
         `).join('');
@@ -4563,7 +2629,7 @@
         showToast('✅ 已更新匯率並同步至購物清單');
       });
 
-      // ================= 速查資料彈窗（含取消按鈕） =================
+      // ================= 速查資料彈窗 =================
       function renderQuickInfoModal() {
         const trip = getActiveTrip();
         const wrap = $('quickInfoBodyContainer');
@@ -4641,7 +2707,7 @@
         renderQuickInfoModal();
       });
 
-      // ================= 設定選單操作（旅程管理、天數、深色模式、備份） =================
+      // ================= 設定選單操作 =================
       $('cloudSyncStatus').addEventListener('click', () => pullWorkspaceFromCloud(true));
       $('forcePullCloudBtn').addEventListener('click', () => pullWorkspaceFromCloud(true));
       $('forcePushCloudBtn').addEventListener('click', () => flushPendingCloudPush(true));
@@ -4829,20 +2895,20 @@
         if (!file) return;
         try {
           const text = await file.text();
-          const imported = JSON.parse(text);
-          // 先寫入內嵌圖片本體並優先上傳，再推送文字資料，避免旅伴端抓圖失敗
-          if (imported._embeddedImages && typeof imported._embeddedImages === 'object') {
-            for (const [ref, dataUrl] of Object.entries(imported._embeddedImages)) {
+          const importedRaw = JSON.parse(text);
+          if (importedRaw._embeddedImages && typeof importedRaw._embeddedImages === 'object') {
+            for (const [ref, dataUrl] of Object.entries(importedRaw._embeddedImages)) {
               if (typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
                 await idbSet(ref, dataUrl);
                 queueImageUpload(ref);
               }
             }
-            delete imported._embeddedImages;
+            delete importedRaw._embeddedImages;
           }
-          await extractInlineBase64InWorkspace(imported);
+          const converted = convertLegacyPayloadToWorkspace(importedRaw) || importedRaw;
+          await extractInlineBase64InWorkspace(converted);
           await flushImageUploadQueue();
-          workspace = normalizeWorkspaceData(imported);
+          workspace = normalizeWorkspaceData(converted);
           selectedDayId = pickInitialDayForTrip(getActiveTrip());
           saveSessionUiState();
           commitChange('ALL');
@@ -4866,7 +2932,7 @@
         showToast('↺ 已重設為預設行程');
       });
 
-      // ================= iOS 鍵盤收合穩定處理（防輸入框切換時導航列閃爍） =================
+      // ================= iOS 鍵盤收合穩定處理 =================
       let kbTimer = null;
       document.addEventListener('focusin', (e) => {
         if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !['checkbox', 'radio', 'file'].includes(e.target.type)) {
@@ -4901,9 +2967,24 @@
         } catch {}
 
         loadSyncQueue();
+        let restoredFromLegacyLocal = false;
         try {
           const raw = localStorage.getItem(STORAGE_KEY_WORKSPACE);
-          if (raw) workspace = normalizeWorkspaceData(JSON.parse(raw));
+          if (raw) {
+            workspace = normalizeWorkspaceData(JSON.parse(raw));
+          }
+          // 若新版快取沒有自訂資料，自動從瀏覽器舊版 localStorage 還原
+          if (!hasUserCustomizedData(workspace)) {
+            const legacyLocal = scanLegacyLocalStorage();
+            if (legacyLocal) {
+              await extractInlineBase64InWorkspace(legacyLocal);
+              workspace = normalizeWorkspaceData(legacyLocal);
+              workspace.updatedAt = Date.now();
+              persistLocalWorkspace();
+              queueCloudSlice('ALL', true);
+              restoredFromLegacyLocal = true;
+            }
+          }
         } catch {}
 
         const hadSessionUi = restoreSessionUiState();
@@ -4915,6 +2996,9 @@
 
         renderAll();
         switchMainTab(currentTabId);
+        if (restoredFromLegacyLocal) {
+          showToast('🎉 已從瀏覽器舊快取自動還原你的行程與清單');
+        }
 
         window.addEventListener('online', () => {
           updateMapPreview(currentMapTarget.title, currentMapTarget.address, currentMapTarget.region, true);
