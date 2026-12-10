@@ -87,31 +87,33 @@
       position: relative;
     }
 
-    /* Top Bar - Clean 2-Row Layout so full title is never truncated */
+    /* Top Bar - Full Title Top Row + Action Bar Below */
     .compact-topbar {
       position: sticky; top: 0; z-index: 120;
       background: var(--bg-nav); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color); padding: 8px 12px;
+      border-bottom: 1px solid var(--border-color); padding: 9px 14px;
       width: 100%;
     }
     .topbar-inner {
       max-width: 1200px; margin: 0 auto;
-      display: flex; flex-direction: column; gap: 6px; min-width: 0;
+      display: flex; flex-direction: column; gap: 7px; min-width: 0;
     }
     .topbar-title-area {
-      display: flex; align-items: flex-start; gap: 6px; min-width: 0; width: 100%;
+      display: flex; align-items: center; gap: 7px; min-width: 0; width: 100%;
     }
     .topbar-title {
-      font-size: 15px; font-weight: 800; line-height: 1.3;
-      white-space: normal; word-break: break-word; overflow: visible;
+      font-size: 16.5px; font-weight: 800; line-height: 1.35;
+      white-space: normal; word-break: break-word; overflow: visible; color: var(--text-main);
     }
-    .topbar-right-actions {
-      display: flex; align-items: center; justify-content: flex-end;
-      gap: 6px; width: 100%; flex-wrap: wrap;
+    .topbar-actions-bar {
+      display: flex; align-items: center; justify-content: flex-start;
+      gap: 8px; width: 100%; flex-wrap: wrap;
+      padding-top: 6px; border-top: 1px solid var(--border-color);
     }
 
     .sync-badge {
-      font-size: 10px; font-weight: 700; padding: 4px 7px; border-radius: 99px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; padding: 6px 11px; min-height: 34px; border-radius: 99px;
       background: #E6F6EC; color: #2F855A; border: 1px solid #9AE6B4; white-space: nowrap; cursor: pointer;
     }
     .sync-badge.syncing { background: #FEF3C7; color: #B7791F; border-color: #F6E05E; }
@@ -119,7 +121,8 @@
     body.dark-mode .sync-badge { background: #1D3829; color: #9AE6B4; border-color: #2F855A; }
 
     .info-trigger-btn, .settings-trigger-btn {
-      padding: 4px 8px; border-radius: 8px; font-size: 11.5px; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 6px 12px; min-height: 34px; border-radius: 9px; font-size: 12.5px; cursor: pointer; white-space: nowrap;
     }
     .info-trigger-btn { background: #E6F0FA; border: 1px solid #90CDF4; color: #2B6CB0; font-weight: 800; }
     body.dark-mode .info-trigger-btn { background: #1E334A; border-color: #2B6CB0; color: #90CDF4; }
@@ -137,8 +140,9 @@
     .settings-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
     .trip-tab, .icon-btn {
-      display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px;
-      border-radius: 8px; font-size: 12.5px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 12px; min-height: 36px;
+      border-radius: 9px; font-size: 13px; cursor: pointer;
       border: 1px solid var(--border-color); background: var(--bg-panel);
     }
     .trip-tab { font-weight: 700; color: var(--text-sub); }
@@ -201,37 +205,29 @@
     .day-subcity { font-size: 14px; font-weight: 600; color: var(--text-sub); word-break: break-word; }
     .day-header-edit-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; }
 
-    /* Unified Wrap Pill Filter Box (All filter tags visible at a glance, consistent across Itinerary, Shopping & Tickets) */
-    .unified-filter-bar {
-      display: flex; flex-direction: column; gap: 8px;
+    /* Compact Unified Dropdown Filter Bar (Saves vertical space across Itinerary, Shopping & Tickets) */
+    .compact-filter-bar {
+      display: flex; align-items: center; gap: 8px;
       margin-bottom: 12px; background: var(--bg-card); border: 1px solid var(--border-color);
-      border-radius: 12px; padding: 9px 10px; width: 100%; min-width: 0;
+      border-radius: 10px; padding: 7px 10px; width: 100%; min-width: 0;
     }
-    .unified-filter-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 11.5px; font-weight: 700; color: var(--text-sub);
+    .compact-filter-label {
+      font-size: 12.5px; font-weight: 700; color: var(--text-sub);
+      white-space: nowrap; flex-shrink: 0;
     }
-    .unified-filter-scroll {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      width: 100%; min-width: 0;
+    .compact-filter-select {
+      flex: 1; min-width: 0; width: 100%;
+      background: var(--bg-panel); color: var(--text-main);
+      border: 1px solid var(--border-color); border-radius: 8px;
+      padding: 6px 10px; min-height: 36px;
+      font-size: 16px !important; font-weight: 700; font-family: inherit;
+      cursor: pointer;
     }
-    .unified-pill-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 5px 10px; border-radius: 8px;
-      font-size: 12px; font-weight: 700; line-height: 1.2;
-      border: 1px solid var(--border-color); background: var(--bg-panel);
-      color: var(--text-sub); cursor: pointer; white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .unified-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .unified-pill-btn.active {
-      background: var(--accent); color: #FFF; border-color: var(--accent);
-      box-shadow: 0 2px 6px rgba(224, 122, 95, 0.22);
-    }
+    .compact-filter-select:focus { border-color: var(--accent); outline: none; }
     .filter-count-pill {
-      font-size: 11px; font-weight: 700; color: var(--accent);
+      font-size: 11.5px; font-weight: 700; color: var(--accent);
       background: var(--accent-soft); border: 1px solid var(--border-color);
-      padding: 2px 8px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+      padding: 4px 9px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
     }
 
     .linked-shop-banner {
@@ -240,9 +236,12 @@
       align-items: center; gap: 8px; font-size: 12.5px; cursor: pointer; word-break: break-word;
     }
 
-    .add-btn, .btn-confirm { background: var(--accent); color: #FFF; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .add-btn { padding: 6px 11px; font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
-    .btn-confirm { padding: 8px 16px; font-size: 13.5px; }
+    .add-btn, .btn-confirm {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      background: var(--accent); color: #FFF; border: none; border-radius: 9px; font-weight: 700; cursor: pointer;
+    }
+    .add-btn { padding: 7px 13px; min-height: 36px; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
+    .btn-confirm { padding: 9px 16px; min-height: 40px; font-size: 14px; }
 
     .spot-list, .prep-list { display: flex; flex-direction: column; gap: 11px; width: 100%; min-width: 0; }
 
@@ -286,8 +285,9 @@
     .action-btns-left { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .map-trigger-btn, .driver-card-btn, .naver-ext-btn, .uber-ext-btn, .qr-trigger-btn {
-      display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700;
-      padding: 5px 9px; border-radius: 8px; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      font-size: 12.5px; font-weight: 700;
+      padding: 7px 11px; min-height: 36px; border-radius: 9px; cursor: pointer; text-decoration: none;
     }
     .map-trigger-btn { background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-main); font-weight: 600; }
     .map-trigger-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -303,8 +303,9 @@
     .qr-trigger-btn { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
 
     .mini-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-sub);
-      font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+      font-size: 12.5px; font-weight: 600; padding: 6px 11px; min-height: 34px; border-radius: 8px; cursor: pointer; white-space: nowrap;
     }
     .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
     .mini-btn.del { color: #C53030; border-color: #FEB2B2; }
@@ -314,14 +315,14 @@
 
     .move-day-select {
       background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-sub);
-      font-size: 12px !important; font-weight: 600; line-height: 1.2;
-      padding: 6px 8px; border-radius: 7px; cursor: pointer;
-      width: auto; min-width: 92px; max-width: none; height: auto; min-height: 0;
+      font-size: 12.5px !important; font-weight: 600; line-height: 1.2;
+      padding: 6px 9px; min-height: 34px; border-radius: 8px; cursor: pointer;
+      width: auto; min-width: 96px; max-width: none; height: auto;
     }
     .move-day-select:hover { border-color: var(--accent); color: var(--accent); }
 
     /* Map Panel */
-    .map-sticky-desktop { position: sticky; top: 64px; width: 100%; min-width: 0; }
+    .map-sticky-desktop { position: sticky; top: 92px; width: 100%; min-width: 0; }
     @media (max-width: 960px) { .map-sticky-desktop { position: static; } }
     .map-engine-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #E6F0FA; color: #2B6CB0; }
     .map-info-bar { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; font-size: 12.5px; word-break: break-word; }
@@ -394,8 +395,19 @@
     /* Weather & FX */
     .weather-page-grid, .forecast-list { display: flex; flex-direction: column; gap: 10px; }
     .weather-city-selector { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filter-chip { padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-sub); cursor: pointer; white-space: nowrap; }
+    .filter-chip {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 7px 13px; min-height: 36px; border-radius: 99px; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-sub); cursor: pointer; white-space: nowrap;
+    }
     .filter-chip.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .fx-rate-compact-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 5px 10px; min-height: 32px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); cursor: pointer;
+    }
+    .fx-rate-compact-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
     .weather-hero-card { background: linear-gradient(135deg, var(--bg-panel) 0%, var(--accent-soft) 100%); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
     .weather-hero-top { display: flex; justify-content: space-between; align-items: flex-start; }
     .weather-hero-temp { font-size: 44px; font-weight: 800; color: var(--accent); line-height: 1; }
@@ -410,9 +422,7 @@
     .fx-big-input-box:focus-within { border-color: var(--accent); }
     .fx-big-input { flex: 1; width: 100%; min-width: 0; border: none; background: transparent; color: var(--text-main); font-size: 26px; font-weight: 800; outline: none; }
     .fx-big-select { background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 10px; font-size: 16px; font-weight: 700; }
-    .fx-quick-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-    .fx-quick-btn { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .fx-quick-btn:hover { border-color: var(--accent); color: var(--accent); }
+
     .fx-results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 600px) { .fx-results-grid { grid-template-columns: 1fr; } }
     .fx-res-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 13px 14px; display: flex; justify-content: space-between; align-items: center; }
@@ -484,7 +494,7 @@
     .qr-add-full-btn:hover { background: var(--accent-hover); }
 
     .edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
-    .btn-cancel { background: transparent; color: var(--text-sub); border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 8px; font-size: 13.5px; cursor: pointer; }
+    .btn-cancel { display: inline-flex; align-items: center; justify-content: center; background: transparent; color: var(--text-sub); border: 1px solid var(--border-color); padding: 9px 14px; min-height: 40px; border-radius: 9px; font-size: 13.5px; cursor: pointer; }
 
     /* Quick Info & Bottom Nav */
     .quick-info-block { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100%; overflow: hidden; }
@@ -559,7 +569,7 @@
     .driver-sub-addr { font-size: 16px; font-weight: 700; color: #4A5568; line-height: 1.4; }
 
     .toast-banner {
-      position: fixed; top: 62px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      position: fixed; top: 88px; left: 50%; transform: translateX(-50%) translateY(-16px);
       background: #2D2D2D; color: #FFF; font-size: 12.5px; font-weight: 700;
       padding: 8px 14px; border-radius: 99px; box-shadow: 0 6px 20px rgba(0,0,0,0.22);
       z-index: 1200; opacity: 0; pointer-events: none; transition: all 0.25s ease;
@@ -582,10 +592,10 @@
   <header class="compact-topbar">
     <div class="topbar-inner">
       <div class="topbar-title-area">
-        <span style="font-size:16px;">✈️</span>
+        <span style="font-size:17px; flex-shrink:0;">✈️</span>
         <h1 class="topbar-title" id="activeTripTitle">福岡・釜山 9日冬季之旅</h1>
       </div>
-      <div class="topbar-right-actions">
+      <div class="topbar-actions-bar">
         <button type="button" class="info-trigger-btn" id="openQuickInfoBtn">📋 資料</button>
         <span class="sync-badge syncing" id="cloudSyncStatus" title="點擊立即與旅伴同步">🔄 連線中</span>
         <button type="button" class="settings-trigger-btn" id="settingsToggleBtn">⚙️ 設定</button>
@@ -703,12 +713,10 @@
           </div>
         </div>
 
-        <div class="unified-filter-bar">
-          <div class="unified-filter-header">
-            <span>🔍 篩選條件</span>
-            <span class="filter-count-pill" id="shopFilterCountLabel">0 項</span>
-          </div>
-          <div class="unified-filter-scroll" id="shopFilterPills"></div>
+        <div class="compact-filter-bar">
+          <label for="shopFilterSelect" class="compact-filter-label">🔍 篩選</label>
+          <select class="compact-filter-select" id="shopFilterSelect" aria-label="購物清單篩選條件"></select>
+          <span class="filter-count-pill" id="shopFilterCountLabel">0 項</span>
         </div>
 
         <div class="prep-list" id="prepList"></div>
@@ -726,16 +734,14 @@
           <button type="button" class="add-btn" id="openAddTicketModalBtn">+新增門票</button>
         </div>
 
-        <div class="unified-filter-bar" style="margin-bottom:14px;">
-          <div class="unified-filter-header">
-            <span>🔍 票券狀態篩選</span>
-            <span class="filter-count-pill" id="ticketsTotalBadge">共 0 張</span>
-          </div>
-          <div class="unified-filter-scroll" id="ticketStatusFilterPills">
-            <button type="button" class="unified-pill-btn active" data-tfilter="ALL">全部票券</button>
-            <button type="button" class="unified-pill-btn" data-tfilter="UNUSED">🟢 未使用</button>
-            <button type="button" class="unified-pill-btn" data-tfilter="USED">☑️ 已使用</button>
-          </div>
+        <div class="compact-filter-bar" style="margin-bottom:14px;">
+          <label for="ticketFilterSelect" class="compact-filter-label">🔍 狀態</label>
+          <select class="compact-filter-select" id="ticketFilterSelect" aria-label="門票狀態篩選">
+            <option value="ALL">全部票券</option>
+            <option value="UNUSED">🟢 未使用</option>
+            <option value="USED">☑️ 已使用</option>
+          </select>
+          <span class="filter-count-pill" id="ticketsTotalBadge">共 0 張</span>
         </div>
 
         <div id="ticketsWalletContainer"></div>
@@ -748,7 +754,6 @@
         <div class="weather-city-selector" id="weatherCityButtons">
           <button type="button" class="filter-chip active" data-region="fukuoka">🇯🇵 福岡 (日本氣象廳 JMA)</button>
           <button type="button" class="filter-chip" data-region="busan">🇰🇷 釜山 (韓國氣象廳 KMA)</button>
-          <button type="button" class="filter-chip" data-region="hongkong">🇭🇰 香港 (對照參考)</button>
         </div>
 
         <div class="weather-hero-card">
@@ -779,9 +784,7 @@
             </div>
           </div>
 
-          <div style="background:var(--bg-panel); border:1px solid var(--border-color); border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.5; color:var(--text-sub);">
-            🧥 冬季穿搭提示：海港與沿海地區（門司港、糸島、海雲台、廣安里）風勢較大，建議內搭發熱衣或衛衣，外加防風抓絨外套或輕羽絨，並配戴手套與耳罩。
-          </div>
+
         </div>
 
         <div class="panel">
@@ -794,12 +797,12 @@
     <!-- 分頁 5：匯率換算 -->
     <section class="tab-view" id="view-fx">
       <div class="fx-page-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <h2 style="font-size:18px; font-weight:800;">💱 三幣即時匯率換算</h2>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div style="min-width:0;">
+            <h2 style="font-size:17px; font-weight:800;">💱 三幣即時匯率換算</h2>
             <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">輸入任何一種貨幣，即時同步換算其他兩種貨幣</p>
           </div>
-          <button type="button" class="icon-btn" id="openFxRateModalBtn">⚙️ 設定匯率</button>
+          <button type="button" class="fx-rate-compact-btn" id="openFxRateModalBtn">⚙️ 設定匯率</button>
         </div>
 
         <div class="fx-big-input-box">
@@ -809,20 +812,6 @@
             <option value="KRW">🇰🇷 KRW 韓元</option>
             <option value="HKD">🇭🇰 HKD 港幣</option>
           </select>
-        </div>
-
-        <div>
-          <div class="form-sublabel" style="margin-bottom:6px;">⚡ 常用金額一鍵代入：</div>
-          <div class="fx-quick-chips" id="fxQuickChips">
-            <button type="button" class="fx-quick-btn" data-val="500">500</button>
-            <button type="button" class="fx-quick-btn" data-val="1000">1,000</button>
-            <button type="button" class="fx-quick-btn" data-val="3000">3,000</button>
-            <button type="button" class="fx-quick-btn" data-val="5000">5,000</button>
-            <button type="button" class="fx-quick-btn" data-val="10000">10,000</button>
-            <button type="button" class="fx-quick-btn" data-val="30000">30,000</button>
-            <button type="button" class="fx-quick-btn" data-val="50000">50,000</button>
-            <button type="button" class="fx-quick-btn" data-val="100000">100,000</button>
-          </div>
         </div>
 
         <div class="fx-results-grid" id="fxResultsGrid"></div>
@@ -2012,7 +2001,8 @@
         renderTicketsPage();
       } else if (currentTabId === 'view-weather') {
         const activeDay = trip.days.find(d => d.id === selectedDayId) || trip.days[0];
-        renderWeatherPage(activeDay?.region || selectedWeatherRegion);
+        const targetReg = activeDay?.region || selectedWeatherRegion;
+        renderWeatherPage(targetReg === 'hongkong' ? 'fukuoka' : targetReg);
       } else if (currentTabId === 'view-fx') {
         updateFxFullPage();
       }
@@ -2154,15 +2144,13 @@
       if (topBadge) topBadge.textContent = `共 ${all.length} 張（${unusedCount} 張未使用）`;
     }
 
-    document.querySelectorAll('#ticketStatusFilterPills .unified-pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        ticketFilterMode = btn.dataset.tfilter;
-        document.querySelectorAll('#ticketStatusFilterPills .unified-pill-btn').forEach(b => b.classList.toggle('active', b.dataset.tfilter === ticketFilterMode));
-        renderTicketsPage();
-      });
+    $('ticketFilterSelect')?.addEventListener('change', (e) => {
+      ticketFilterMode = e.target.value;
+      renderTicketsPage();
     });
 
     function renderTicketsPage() {
+      if ($('ticketFilterSelect')) $('ticketFilterSelect').value = ticketFilterMode;
       updateTicketsNavBadge();
       const container = $('ticketsWalletContainer');
       const allTickets = collectAllTickets();
@@ -2269,9 +2257,7 @@
 
     $('fxAmountInput').addEventListener('input', updateFxFullPage);
     $('fxFromCurrency').addEventListener('change', updateFxFullPage);
-    document.querySelectorAll('#fxQuickChips .fx-quick-btn').forEach(btn => {
-      btn.addEventListener('click', () => { $('fxAmountInput').value = btn.dataset.val; updateFxFullPage(); });
-    });
+
 
     function updateModalRatePreviews() {
       const j = parseFloat($('modalJpyRateInput').value) || 0;
@@ -2496,18 +2482,16 @@
         : day.items.filter(s => s.tag === dayTagFilter).length;
 
       const tagFilterHtml = `
-        <div class="unified-filter-bar">
-          <div class="unified-filter-header">
-            <span>🔍 行程分類篩選</span>
-            <span class="filter-count-pill">顯示 ${filteredCount} / ${day.items.length} 項</span>
-          </div>
-          <div class="unified-filter-scroll">
-            <button type="button" class="unified-pill-btn ${dayTagFilter === 'ALL' ? 'active' : ''}" data-it-action="filter-tag" data-tag="ALL">全部 (${day.items.length})</button>
+        <div class="compact-filter-bar">
+          <label for="itTagFilterSelect" class="compact-filter-label">🔍 篩選</label>
+          <select class="compact-filter-select" id="itTagFilterSelect" data-it-change="filter-tag" aria-label="行程分類篩選">
+            <option value="ALL" ${dayTagFilter === 'ALL' ? 'selected' : ''}>全部分類 (${day.items.length})</option>
             ${ITINERARY_TAGS.map(t => {
               const cnt = day.items.filter(s => s.tag === t).length;
-              return `<button type="button" class="unified-pill-btn ${dayTagFilter === t ? 'active' : ''}" data-it-action="filter-tag" data-tag="${t}">${t}${cnt > 0 ? ` (${cnt})` : ''}</button>`;
+              return `<option value="${t}" ${dayTagFilter === t ? 'selected' : ''}>${t} (${cnt})</option>`;
             }).join('')}
-          </div>
+          </select>
+          <span class="filter-count-pill">${filteredCount} / ${day.items.length} 項</span>
         </div>
       `;
 
@@ -2691,8 +2675,7 @@
       const spotIdx = Number(card?.dataset.spotIdx);
       const spot = spotId ? day.items.find(s => s.id === spotId) : null;
 
-      if (action === 'filter-tag') { dayTagFilter = actEl.dataset.tag || 'ALL'; renderSingleDayItinerary(); return; }
-      else if (action === 'edit-header') { editingDayHeader = true; renderSingleDayItinerary(); }
+      if (action === 'edit-header') { editingDayHeader = true; renderSingleDayItinerary(); }
       else if (action === 'cancel-header') { editingDayHeader = false; renderSingleDayItinerary(); }
       else if (action === 'save-header') {
         const newDate = $('edit-day-date-input').value.trim();
@@ -2831,6 +2814,12 @@
       const spotId = card?.dataset.spotId;
       const spot = spotId ? day.items.find(s => s.id === spotId) : null;
 
+      if (e.target.dataset.itChange === 'filter-tag') {
+        dayTagFilter = e.target.value || 'ALL';
+        renderSingleDayItinerary();
+        return;
+      }
+
       if (e.target.dataset.itChange === 'toggle-done' && spot) {
         spot.done = e.target.checked;
         saveWorkspace(`DAY:${day.id}`);
@@ -2879,36 +2868,43 @@
       if (img) openScannerLightbox(img.dataset.imgRef || img.src, img.dataset.qrLabel);
     });
 
-    // ================= 12. Shopping List (Unified Pill Filter + Spacious Payment & QR UI) =================
+    // ================= 12. Shopping List (Compact Unified Dropdown Filter + Spacious Payment & QR UI) =================
     function renderShopFilterPills() {
-      const wrap = $('shopFilterPills');
-      if (!wrap) return;
+      const sel = $('shopFilterSelect');
+      if (!sel) return;
+      const trip = getActiveTrip();
+      const items = trip.prep || [];
       const presets = [
-        { val: 'ALL', label: '全部' },
-        { val: 'UNDONE', label: '🛒 待買' },
-        { val: 'TAX_REFUND', label: '🧾 退稅' },
-        { val: 'PROXY_UNPAID', label: '🤝 代購未收' },
-        { val: 'ME', label: '👤 我付' },
-        { val: 'PARTNER', label: '👫 旅伴付' },
-        { val: 'CARD', label: '💳 信用卡' },
-        { val: 'CASH', label: '💵 現金' }
+        { val: 'ALL', label: `全部項目 (${items.length})` },
+        { val: 'UNDONE', label: `🛒 待買項目 (${items.filter(i => !i.done).length})` },
+        { val: 'TAX_REFUND', label: `🧾 退稅項目 (${items.filter(i => Number(i.taxRefund) > 0 || i.taxCompany).length})` },
+        { val: 'PROXY_UNPAID', label: `🤝 代購未收 (${items.filter(i => i.category === '代購' && !i.proxyPaid).length})` },
+        { val: 'ME', label: `👤 我付 (${items.filter(i => i.payer !== '旅伴').length})` },
+        { val: 'PARTNER', label: `👫 旅伴付 (${items.filter(i => i.payer === '旅伴').length})` },
+        { val: 'CARD', label: `💳 信用卡 (${items.filter(i => i.payment !== '現金').length})` },
+        { val: 'CASH', label: `💵 現金 (${items.filter(i => i.payment === '現金').length})` }
       ];
-      const tagPills = SHOPPING_TAGS.map(tag => ({ val: `TAG:${tag}`, label: tag }));
-      const allPills = [...presets, ...tagPills];
-      wrap.innerHTML = allPills.map(p =>
-        `<button type="button" class="unified-pill-btn ${shopFilterMode === p.val ? 'active' : ''}" data-shop-filter="${escapeHtml(p.val)}">${escapeHtml(p.label)}</button>`
-      ).join('');
+      const tagOptions = SHOPPING_TAGS.map(tag => {
+        const cnt = items.filter(i => i.category === tag).length;
+        return `<option value="TAG:${escapeHtml(tag)}" ${shopFilterMode === `TAG:${tag}` ? 'selected' : ''}>🏷️ ${escapeHtml(tag)} (${cnt})</option>`;
+      }).join('');
+
+      sel.innerHTML = `
+        <optgroup label="常用狀態與分帳篩選">
+          ${presets.map(p => `<option value="${escapeHtml(p.val)}" ${shopFilterMode === p.val ? 'selected' : ''}>${escapeHtml(p.label)}</option>`).join('')}
+        </optgroup>
+        <optgroup label="依分類標籤篩選">
+          ${tagOptions}
+        </optgroup>
+      `;
     }
 
     function initShopFilterDropdown() {
       renderShopFilterPills();
-      const wrap = $('shopFilterPills');
-      if (wrap) {
-        wrap.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-shop-filter]');
-          if (!btn) return;
-          shopFilterMode = btn.dataset.shopFilter;
-          renderShopFilterPills();
+      const sel = $('shopFilterSelect');
+      if (sel) {
+        sel.addEventListener('change', (e) => {
+          shopFilterMode = e.target.value;
           renderPrepList();
         });
       }
@@ -3020,6 +3016,7 @@
     function renderPrepList() {
       const trip = getActiveTrip();
       const container = $('prepList');
+      renderShopFilterPills();
       updateShoppingBudgetSummary();
 
       let visibleCount = 0;
@@ -3389,9 +3386,10 @@
         saveWorkspace(`PREP_ITEM:${item.id}`);
         if (card) card.classList.toggle('done', item.done);
         updateShoppingBudgetSummary();
+        renderShopFilterPills();
         if (shopFilterMode === 'UNDONE' && item.done) {
           card.style.display = 'none';
-          const vis = container.querySelectorAll('.prep-item:not([style*="display: none"])').length;
+          const vis = $('prepList').querySelectorAll('.prep-item:not([style*="display: none"])').length;
           $('shopFilterCountLabel').textContent = `${vis} 項`;
         }
       } else if (e.target.dataset.prepChange === 'toggle-proxy') {
