@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VlbCYJnCtdYGMxrpsh8c9P+p43YOzfzht+jliw2cXwA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QSrSb7ZqiGp1NX6U3NaUJ3qS36TW0GNDVAcFCRhmUjE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F9F8F6" />
@@ -2010,7 +2010,7 @@
             <option value="osaka">日本・大阪（Open-Meteo / JMA）</option>
             <option value="busan">韓國・釜山（Open-Meteo / best match）</option>
             <option value="seoul">韓國・首爾（Open-Meteo / best match）</option>
-            <option value="hongkong">香港（Open-Meteo / best match）</option>
+            <option value="jeju">韓國・濟州（Open-Meteo / best match）</option>
           </select>
         </div>
         <div class="form-field-group">
@@ -2115,7 +2115,7 @@
       tokyo:    { name: '東京都', short: '東京', lat: 35.6762, lon: 139.6503, source: 'Open-Meteo（模型：JMA）', model: 'jma_seamless', locale: 'ja' },
       osaka:    { name: '大阪市', short: '大阪', lat: 34.6937, lon: 135.5023, source: 'Open-Meteo（模型：JMA）', model: 'jma_seamless', locale: 'ja' },
       seoul:    { name: '首爾特別市', short: '首爾', lat: 37.5665, lon: 126.9780, source: 'Open-Meteo（模型：KMA/best match）', model: 'best_match', locale: 'ko' },
-      hongkong: { name: '香港', short: '香港', lat: 22.3193, lon: 114.1694, source: 'Open-Meteo（模型：best match）', model: 'best_match', locale: 'zh' }
+      jeju:     { name: '濟州特別自治道', short: '濟州', lat: 33.4996, lon: 126.5312, source: 'Open-Meteo（模型：KMA/best match）', model: 'best_match', locale: 'ko' }
     };
 
     const SHOPPING_TAGS = ['手信', '藥妝', '衣服', '波鞋', '代購', '玩具', '保險', '飾品', '電話卡', '現金', '機票', '酒店', '門票', '租車', '餐廳訂位', '入境Visa'];
@@ -2601,6 +2601,7 @@
     const STORAGE_KEY_WEATHER_REGION = 'travel_weather_region_v1';
       const STORAGE_KEY_FX_CURRENCY = 'travel_fx_currency_v1';
       let userPickedWeatherRegion = (() => { try { const v = localStorage.getItem(STORAGE_KEY_WEATHER_REGION); return v || ''; } catch (e) { return ''; } })();
+      if (userPickedWeatherRegion === 'hongkong') { userPickedWeatherRegion = ''; try { localStorage.removeItem(STORAGE_KEY_WEATHER_REGION); } catch (e) {} }
       let selectedWeatherRegion = userPickedWeatherRegion || 'fukuoka';
     let currentMapQueryText = '';
     let wakeLockSentinel = null;
@@ -2994,7 +2995,8 @@
     }
 
     function renderWeatherCityButtons() {
-      $('weatherCityButtons').innerHTML=Object.entries(CITY_COORDS).map(([key,cfg])=>`<button type="button" class="filter-chip ${key===selectedWeatherRegion?'active':''}" data-region="${key}">${cfg.locale==='ko'?'🇰🇷':(cfg.locale==='ja'?'🇯🇵':'🌏')} ${escapeHtml(cfg.short)}</button>`).join('');
+      const WEATHER_BUTTON_ORDER=['tokyo','seoul','osaka','busan','fukuoka','jeju'];
+        $('weatherCityButtons').innerHTML=WEATHER_BUTTON_ORDER.filter(k=>CITY_COORDS[k]).map(key=>[key,CITY_COORDS[key]]).map(([key,cfg])=>`<button type="button" class="filter-chip ${key===selectedWeatherRegion?'active':''}" data-region="${key}">${cfg.locale==='ko'?'🇰🇷':(cfg.locale==='ja'?'🇯🇵':'🌏')} ${escapeHtml(cfg.short)}</button>`).join('');
     }
     $('weatherCityButtons').addEventListener('click', e=>{const btn=e.target.closest('[data-region]');if(!btn)return; userPickedWeatherRegion=btn.dataset.region; try{localStorage.setItem(STORAGE_KEY_WEATHER_REGION,userPickedWeatherRegion);}catch(err){} renderWeatherPage(btn.dataset.region);});
 
@@ -3933,7 +3935,7 @@
               <option value="tokyo" ${day.region === 'tokyo' ? 'selected' : ''}>🇯🇵 東京</option>
               <option value="osaka" ${day.region === 'osaka' ? 'selected' : ''}>🇯🇵 大阪</option>
               <option value="seoul" ${day.region === 'seoul' ? 'selected' : ''}>🇰🇷 首爾</option>
-              <option value="hongkong" ${day.region === 'hongkong' ? 'selected' : ''}>🇭🇰 香港</option>
+              <option value="jeju" ${day.region === 'jeju' ? 'selected' : ''}>🇰🇷 濟州</option>
             </select>
             <button type="button" class="btn-cancel" data-it-action="cancel-header">取消</button>
             <button type="button" class="btn-confirm" data-it-action="save-header">確定</button>
