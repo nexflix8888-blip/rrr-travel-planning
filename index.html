@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QSrSb7ZqiGp1NX6U3NaUJ3qS36TW0GNDVAcFCRhmUjE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tEJoGN5zyKXTfaGJHcr6AdgZH1BUXDd/peRqZ3Ag0NI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F9F8F6" />
@@ -1668,7 +1668,7 @@
     <div class="topbar-inner">
       <div class="topbar-title-area">
         <span style="font-size:17px; flex-shrink:0;">✈️</span>
-        <h1 class="topbar-title" id="activeTripTitle">福岡・釜山 9日冬季之旅</h1>
+        <h1 class="topbar-title" id="activeTripTitle">福岡・釜山 9日冬季之旅 (12/25–1/2)</h1>
       </div>
       <div class="topbar-actions-bar">
         <button type="button" class="sync-badge syncing" id="cloudSyncStatus" title="點擊立即與旅伴同步" aria-label="立即同步雲端資料">🔄 連線中</button>
@@ -5038,7 +5038,8 @@
       renderWeatherCityButtons();
       initShopFilterDropdown();
       const firstTrip = getActiveTrip();
-        selectedDayId = getRememberedDayForTrip(firstTrip);
+          $('activeTripTitle').textContent = firstTrip.name;
+          selectedDayId = getRememberedDayForTrip(firstTrip);
         let savedTab = '';
         try { savedTab = sessionStorage.getItem(STORAGE_KEY_CURRENT_TAB) || ''; } catch (e) {}
         if (savedTab && $(savedTab)?.classList.contains('tab-view')) {
