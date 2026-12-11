@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xD+VVzxQIvS/TZX1CNv2sOAQwsT67zOowfPiY/1DFuo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0L7/ozvFFfP+mkNODPEXJLkWnvSlC7utodDgIW54o0k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F9F8F6" />
@@ -99,7 +99,7 @@
     }
     body.dark-mode .sync-badge.syncing { color:#F6E05E; }
     body.dark-mode .sync-badge.error { color:#FC8181; }
-    body.dark-mode .external-map-link.naver { color:#8FE3B2; border-color:rgba(143,227,178,.55); background:rgba(0,122,56,.2); }
+    body.dark-mode .external-map-link.naver, body.dark-mode .naver-ext-btn { color:#8FE3B2; border-color:rgba(143,227,178,.55); background:rgba(0,122,56,.2); }
     body.dark-mode .mini-btn.del:hover { color:#FC8181; border-color:#FC8181; }
 
     .topbar-inner {
@@ -379,6 +379,7 @@
       scrollbar-width: none;
     }
     .day-nav-strip::-webkit-scrollbar { display: none; }
+      @media (hover: hover) and (pointer: fine) { .day-nav-strip { cursor: grab; } .day-nav-strip.is-dragging { cursor: grabbing; user-select: none; } .day-nav-strip.is-dragging .day-pill-card { pointer-events: none; } }
 
     .day-pill-card {
       flex: 0 0 auto;
@@ -672,115 +673,73 @@
       flex-wrap: wrap;
     }
 
-    /* 行程卡片操作按鈕：統一圓角、漸層、陰影及互動質感 */
-    .map-trigger-btn,
-    .naver-ext-btn,
-    .uber-ext-btn,
-    .driver-card-btn,
-    .qr-trigger-btn {
-      min-height: 32px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--action-border);
-      color: var(--action-fg);
-      background: linear-gradient(145deg, var(--action-bg-top), var(--action-bg-bottom));
-      box-shadow: 0 3px 8px var(--action-shadow), inset 0 1px 0 rgba(255,255,255,.55);
-      font: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1;
-      text-decoration: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      white-space: nowrap;
-      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
-    }
-    .map-trigger-btn:hover,
-    .naver-ext-btn:hover,
-    .uber-ext-btn:hover,
-    .driver-card-btn:hover,
-    .qr-trigger-btn:hover {
-      transform: translateY(-1px);
-      filter: saturate(1.08);
-      box-shadow: 0 5px 12px var(--action-shadow), inset 0 1px 0 rgba(255,255,255,.65);
-    }
-    .map-trigger-btn:active,
-    .naver-ext-btn:active,
-    .uber-ext-btn:active,
-    .driver-card-btn:active,
-    .qr-trigger-btn:active {
-      transform: translateY(1px);
-      box-shadow: 0 1px 4px var(--action-shadow), inset 0 1px 2px rgba(0,0,0,.12);
-    }
-    .map-trigger-btn:focus-visible,
-    .naver-ext-btn:focus-visible,
-    .uber-ext-btn:focus-visible,
-    .driver-card-btn:focus-visible,
-    .qr-trigger-btn:focus-visible {
-      outline: 3px solid color-mix(in srgb, var(--action-border) 45%, transparent);
-      outline-offset: 2px;
-    }
     .map-trigger-btn {
-      --action-fg: #9F3D27;
-      --action-bg-top: #FFF8F4;
-      --action-bg-bottom: #F8DED5;
-      --action-border: #E7A28E;
-      --action-shadow: rgba(184,77,50,.20);
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
     }
     .naver-ext-btn {
-      --action-fg: #006B31;
-      --action-bg-top: #F0FFF6;
-      --action-bg-bottom: #D5F6E3;
-      --action-border: #75C999;
-      --action-shadow: rgba(3,199,90,.18);
+      font-size: 12px;
+      color: #007A38;
+      background: rgba(3, 199, 90, 0.12);
+      border: 1px solid rgba(3, 199, 90, 0.35);
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .naver-n-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 16px;
-      height: 16px;
-      border-radius: 4px;
-      background: #03C75A;
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      background: #007A38;
       color: #FFFFFF;
       font-size: 10px;
       font-weight: 900;
       line-height: 1;
       flex-shrink: 0;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
     }
     .uber-ext-btn {
-      --action-fg: #FFFFFF;
-      --action-bg-top: #343434;
-      --action-bg-bottom: #111111;
-      --action-border: #090909;
-      --action-shadow: rgba(0,0,0,.28);
+      font-size: 12px;
+      color: #FFFFFF;
+      background: #1A1A1A;
+      border: 1px solid #1A1A1A;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
     }
     .driver-card-btn {
-      --action-fg: var(--text-main);
-      --action-bg-top: var(--bg-card);
-      --action-bg-bottom: var(--bg-panel);
-      --action-border: var(--border-color);
-      --action-shadow: rgba(45,45,45,.13);
+      font-size: 12px;
+      color: var(--text-main);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
     }
     .qr-trigger-btn {
-      --action-fg: #245B9B;
-      --action-bg-top: #F4FAFF;
-      --action-bg-bottom: #DDEEFF;
-      --action-border: #8DB9E8;
-      --action-shadow: rgba(43,108,176,.18);
-    }
-    body.dark-mode .map-trigger-btn {
-      --action-fg: #FFD5C8; --action-bg-top: #543126; --action-bg-bottom: #38241E; --action-border: #A96550; --action-shadow: rgba(0,0,0,.28);
-    }
-    body.dark-mode .naver-ext-btn {
-      --action-fg: #A4F0C2; --action-bg-top: #12462A; --action-bg-bottom: #0B321E; --action-border: #348C58; --action-shadow: rgba(0,0,0,.28);
-    }
-    body.dark-mode .qr-trigger-btn {
-      --action-fg: #B8D9FF; --action-bg-top: #243D5B; --action-bg-bottom: #1B304A; --action-border: #537DAA; --action-shadow: rgba(0,0,0,.28);
+      font-size: 12px;
+      color: #2B6CB0;
+      background: #EBF8FF;
+      border: 1px solid #BEE3F8;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
     }
 
     .mini-btn {
@@ -1578,7 +1537,11 @@
       .map-frame-wrap { height: 240px; }
     }
     @media (max-width: 600px) {
-      .edit-grid-2col { grid-template-columns: minmax(0, 1fr); }
+        .prep-item .multi-img-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+        .prep-item .multi-img-grid img { height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+        .prep-item .multi-img-grid.single-large { grid-template-columns: minmax(0, 200px); }
+        .prep-item .multi-img-grid.single-large img { width: 100%; max-height: none; aspect-ratio: 4 / 3; object-fit: cover; }
+        .edit-grid-2col { grid-template-columns: minmax(0, 1fr); }
       .edit-input, .edit-select, .edit-textarea {
         width: 100%;
         max-width: 100%;
@@ -1666,7 +1629,7 @@
           </div>
           <div class="map-info-bar">
             <div class="map-loc-name" id="mapLocTitle">目前行程地點</div>
-            <div style="color: var(--text-sub); font-size: 11.5px;" id="mapLocSub">點擊行程「📍 Google Map」即時查看位置</div>
+            <div style="color: var(--text-sub); font-size: 11.5px;" id="mapLocSub">點擊行程「📍 地圖」即時查看位置</div>
           </div>
           <div class="map-frame-wrap">
             <iframe id="liveMapFrame" loading="eager" title="行程地點 Google Maps 預覽" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
@@ -1837,7 +1800,7 @@
       </button>
       <button type="button" class="bottom-nav-btn" data-target="view-shopping">
         <span class="nav-ico">🛍️</span>
-        <span class="nav-lbl">購物清單</span>
+        <span class="nav-lbl">購物清單<span id="navShopCount"></span></span>
       </button>
       <button type="button" class="bottom-nav-btn" data-target="view-tickets">
         <span class="nav-ico">🎟️</span>
@@ -2719,7 +2682,17 @@
       return upcoming ? upcoming.id : (trip.days[0]?.id || null);
     }
 
-    function normalizePrepItem(item, idx = 0) {
+    const STORAGE_KEY_SELECTED_DAY = 'travel_selected_day_v1';
+      const STORAGE_KEY_CURRENT_TAB = 'travel_current_tab_v1';
+      function readSelectedDayMap() { try { const v = JSON.parse(localStorage.getItem(STORAGE_KEY_SELECTED_DAY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+      function rememberSelectedDay() {
+        try { const trip = getActiveTrip(); if (!trip || !selectedDayId || !trip.days.some(d => d.id === selectedDayId)) return; const map = readSelectedDayMap(); if (map[trip.id] === selectedDayId) return; map[trip.id] = selectedDayId; localStorage.setItem(STORAGE_KEY_SELECTED_DAY, JSON.stringify(map)); } catch (e) {}
+      }
+      function getRememberedDayForTrip(trip) {
+        const saved = readSelectedDayMap()[trip?.id];
+        return trip?.days?.some(d => d.id === saved) ? saved : pickInitialDayForTrip(trip);
+      }
+      function normalizePrepItem(item, idx = 0) {
       if (!Array.isArray(item.imgs)) item.imgs = item.img ? [item.img] : [];
       if (item.category === '入境登記') item.category = '入境Visa';
       if (!Array.isArray(item.qrs)) item.qrs = [];
@@ -3330,7 +3303,8 @@
     function switchBottomTab(targetId) {
       discardUnsavedDrafts();
       currentTabId = targetId;
-      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === targetId));
+        try { sessionStorage.setItem(STORAGE_KEY_CURRENT_TAB, targetId); } catch (e) {}
+        document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === targetId));
       document.querySelectorAll('.bottom-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === targetId));
       window.scrollTo({ top: 0, behavior: 'smooth' });
       renderActiveViewOnly();
@@ -3498,7 +3472,9 @@
       const unusedCount = all.filter(t => !t.used).length;
       const navBadge = $('navTicketCount');
       if (navBadge) navBadge.textContent = unusedCount > 0 ? `(${unusedCount})` : '';
-      const topBadge = $('ticketsTotalBadge');
+      const shopBadge = $('navShopCount');
+        if (shopBadge) { const pendingShop = (getActiveTrip().prep || []).filter(p => !p.done).length; shopBadge.textContent = pendingShop > 0 ? `(${pendingShop})` : ''; }
+        const topBadge = $('ticketsTotalBadge');
       if (topBadge) topBadge.textContent = `共 ${all.length} 張（${unusedCount} 張未使用）`;
     }
 
@@ -3693,6 +3669,29 @@
       dayNavWrapperEl.classList.toggle('at-end', hide);
     }
     dayNavStripEl.addEventListener('scroll', updateDayScrollHint, { passive: true });
+      (() => {
+        let drag = null, suppressClick = false;
+        dayNavStripEl.addEventListener('mousedown', e => {
+          if (e.button !== 0) return;
+          drag = { x: e.clientX, left: dayNavStripEl.scrollLeft, moved: false };
+        });
+        window.addEventListener('mousemove', e => {
+          if (!drag) return;
+          const dx = e.clientX - drag.x;
+          if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; dayNavStripEl.classList.add('is-dragging'); }
+          if (drag.moved) { e.preventDefault(); dayNavStripEl.scrollLeft = drag.left - dx; }
+        });
+        window.addEventListener('mouseup', () => {
+          if (!drag) return;
+          if (drag.moved) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); }
+          dayNavStripEl.classList.remove('is-dragging'); drag = null;
+        });
+        dayNavStripEl.addEventListener('click', e => { if (suppressClick) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+        dayNavStripEl.addEventListener('dragstart', e => e.preventDefault());
+        dayNavStripEl.addEventListener('wheel', e => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && dayNavStripEl.scrollWidth > dayNavStripEl.clientWidth) { dayNavStripEl.scrollLeft += e.deltaY; e.preventDefault(); }
+        }, { passive: false });
+      })();
     window.addEventListener('resize', updateDayScrollHint);
 
     function focusMap(query, title, subText, regionOverride) {
@@ -3720,7 +3719,7 @@
       } else {
         $('mapEngineBadge').textContent = `Google Maps 預覽（${CITY_COORDS[region]?.short || '日本'}）`;
         nLink.style.display = 'none';
-        uBtn.style.display = 'block';
+        uBtn.style.display = 'none';
       }
 
       $('mapLocTitle').textContent = title || searchTerm;
@@ -3737,7 +3736,9 @@
 
     function renderDayNavStrip(scrollToActive = false) {
       const trip = getActiveTrip();
-      $('dayCountLabel').textContent = `共 ${trip.days.length} 天行程`;
+        if (!trip.days.some(d => d.id === selectedDayId)) selectedDayId = getRememberedDayForTrip(trip);
+        rememberSelectedDay();
+        $('dayCountLabel').textContent = `共 ${trip.days.length} 天行程`;
 
       patchContainerHtml(dayNavStripEl, trip.days.map(day => {
         const past = isDayPast(day);
@@ -3975,11 +3976,13 @@
               ${spot.img ? `<div class="multi-img-grid single-large"><img src="${escapeHtml(getImageSrcSync(spot.img))}" data-img-ref="${escapeHtml(spot.img)}" data-it-action="zoom-img" alt="參考圖" loading="lazy" decoding="async" /></div>` : ''}
               <div class="spot-footer">
                 <div class="action-btns-left">
-                  <button type="button" class="map-trigger-btn" data-it-action="focus-map">📍 Google Map</button>
-                  ${isKorea ? `<a class="naver-ext-btn" href="https://map.naver.com/p/search/${encodeURIComponent(destQuery)}" target="_blank" rel="noopener"><span class="naver-n-badge">N</span> Naver Map</a>` : ''}
-                  <button type="button" class="uber-ext-btn" data-it-action="launch-uber">🚕 Uber</button>
+                  <button type="button" class="map-trigger-btn" data-it-action="focus-map">📍 地圖</button>
+                  ${isKorea ? `
+                    <a class="naver-ext-btn" href="https://map.naver.com/p/search/${encodeURIComponent(destQuery)}" target="_blank" rel="noopener"><span class="naver-n-badge">N</span> Naver</a>
+                    <button type="button" class="uber-ext-btn" data-it-action="launch-uber">🚕 Uber</button>
+                  ` : ''}
                   <button type="button" class="driver-card-btn" data-it-action="driver-card">🗣️ 給司機看</button>
-                  ${spot.qrs.length ? `<button type="button" class="qr-trigger-btn" data-it-action="view-qrs">📱 QR Code (${spot.qrs.length})</button>` : ''}
+                  ${spot.qrs.length ? `<button type="button" class="qr-trigger-btn" data-it-action="view-qrs">📱 QR (${spot.qrs.length})</button>` : ''}
                 </div>
                 <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
                   <select class="move-day-select" data-it-change="move-day" aria-label="移動行程至其他天">
@@ -4321,10 +4324,11 @@
       const trip = getActiveTrip();
       const container = $('prepList');
       const formSnapshot = captureFormState(container);
-      renderShopFilterPills();
-      updateShoppingBudgetSummary();
-
-      let visibleCount = 0;
+      if (!editingPrepId) sortPrepItemsByDone(trip);
+        renderShopFilterPills();
+        updateShoppingBudgetSummary();
+        updateTicketsNavBadge();
+        let visibleCount = 0;
       const visiblePrepIds = trip.prep.filter(item => editingPrepId === item.id || matchesShopFilter(item)).map(item => item.id);
 
       patchContainerHtml(container, trip.prep.map((item, idx) => {
@@ -4654,8 +4658,9 @@
 
       if (e.target.dataset.prepChange === 'toggle-done') {
         item.done = e.target.checked;
-        saveWorkspace(`PREP_ITEM:${id}`);
-        renderPrepList();
+          sortPrepItemsByDone(trip);
+          saveWorkspace(trip.prep.map(p => `PREP_ITEM:${p.id}`));
+          renderPrepList();
       } else if (e.target.dataset.prepChange === 'toggle-proxy') {
         const box = $(`prep-proxy-box-${id}`);
         if (box) box.style.display = e.target.value === '代購' ? 'flex' : 'none';
@@ -4699,7 +4704,7 @@
       discardUnsavedDrafts();
       await flushPendingCloudPush();
       workspace.activeTripId = btn.dataset.tripId;
-      selectedDayId = pickInitialDayForTrip(getActiveTrip());
+        selectedDayId = getRememberedDayForTrip(getActiveTrip());
       persistWorkspaceLocal();
       localStorage.setItem(STORAGE_KEY_ACTIVE_TRIP, workspace.activeTripId);
       renderTripTabs();
@@ -4910,7 +4915,7 @@
         if(Number(next.updatedAt)>Number(workspace.updatedAt)&&!hasActiveDraft()){
           const currentTripId=workspace.activeTripId, currentDayId=selectedDayId; workspace=next; normalizeAllTripsData();
           if(workspace.trips.some(t=>t.id===currentTripId)) workspace.activeTripId=currentTripId;
-          const active=getActiveTrip(); selectedDayId=active.days.some(d=>d.id===currentDayId)?currentDayId:pickInitialDayForTrip(active); renderActiveViewOnly();
+          const active=getActiveTrip(); selectedDayId=active.days.some(d=>d.id===currentDayId)?currentDayId:getRememberedDayForTrip(active); renderActiveViewOnly();
         }
       }catch(err){}
     });
@@ -4924,9 +4929,19 @@
       renderWeatherCityButtons();
       initShopFilterDropdown();
       const firstTrip = getActiveTrip();
-      selectedDayId = pickInitialDayForTrip(firstTrip);
-      renderDayNavStrip(true);
-      renderSingleDayItinerary();
+        selectedDayId = getRememberedDayForTrip(firstTrip);
+        let savedTab = '';
+        try { savedTab = sessionStorage.getItem(STORAGE_KEY_CURRENT_TAB) || ''; } catch (e) {}
+        if (savedTab && $(savedTab)?.classList.contains('tab-view')) {
+          currentTabId = savedTab;
+          document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === savedTab));
+          document.querySelectorAll('.bottom-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === savedTab));
+        }
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        renderDayNavStrip(false);
+        renderSingleDayItinerary();
+        if (currentTabId !== 'view-itinerary') renderActiveViewOnly();
+        requestAnimationFrame(() => { const a = dayNavStripEl.querySelector('.day-pill-card.active'); if (a) dayNavStripEl.scrollLeft = Math.max(0, a.offsetLeft - (dayNavStripEl.clientWidth - a.offsetWidth) / 2); updateDayScrollHint(); });
       updateTicketsNavBadge();
 
       const firstDay = firstTrip.days.find(d => d.id === selectedDayId) || firstTrip.days[0];
