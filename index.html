@@ -1655,6 +1655,14 @@
         .map-trigger-btn, .naver-ext-btn, .uber-ext-btn, .driver-card-btn, .qr-trigger-btn { padding: 4px 8px; font-size: 11.5px; }
         .info-trigger-btn, .sync-badge, .settings-trigger-btn { padding: 4px 8px; font-size: 11.5px; }
       }
+    
+      /* ================= 電腦版購物清單圖片：固定縮圖尺寸，點擊放大 ================= */
+      @media (min-width: 601px) {
+        .prep-item .multi-img-grid,
+        .prep-item .multi-img-grid.single-large { grid-template-columns: repeat(auto-fill, 160px); gap: 8px; }
+        .prep-item .multi-img-grid img,
+        .prep-item .multi-img-grid.single-large img { width: 160px; height: 120px; max-height: none; object-fit: cover; cursor: zoom-in; }
+      }
     </style>
 </head>
 <body>
