@@ -1663,6 +1663,16 @@
         .prep-item .multi-img-grid img,
         .prep-item .multi-img-grid.single-large img { width: 160px; height: 120px; max-height: none; object-fit: cover; cursor: zoom-in; }
       }
+    
+        /* ================= 電腦版購物清單：信用卡/現金放在「待購買預算」正下方 ================= */
+        @media (min-width: 601px) {
+          .budget-summary-card { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 8px; row-gap: 8px; }
+          .budget-summary-card .budget-split-grid,
+          .budget-summary-card .budget-breakdown-row { display: contents !important; }
+          .budget-summary-card #budgetPayerSplit,
+          .budget-summary-card #budgetPayBreakdown { padding: 0 10px; margin-top: -2px; font-size: 12px; color: var(--text-sub); }
+          .budget-summary-card #budgetProxyNote { grid-column: 1 / -1; }
+        }
     </style>
 </head>
 <body>
@@ -1787,7 +1797,7 @@
               <div class="budget-stat-num pending" id="budgetPendingHkd">HKD 0.00</div>
             </div>
           </div>
-          <div style="font-size:12px; color:var(--text-sub); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;">
+          <div class="budget-breakdown-row" style="font-size:12px; color:var(--text-sub); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;">
             <span id="budgetPayerSplit">👤 我: HKD 0 ｜ 👫 旅伴: HKD 0</span>
             <span id="budgetPayBreakdown">💳 信用卡: HKD 0 ｜ 💵 現金: HKD 0</span>
           </div>
