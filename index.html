@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0L7/ozvFFfP+mkNODPEXJLkWnvSlC7utodDgIW54o0k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+kFTGOPHCYpJDOpPBGawdYDdcaIrOGODN7cWFzSvUDY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F9F8F6" />
@@ -1552,7 +1552,93 @@
         appearance: none;
       }
     }
-  </style>
+  /* ================= 統一按鈕設計系統（全站） ================= */
+      :root {
+        --btn-radius: 999px;
+        --btn-font: 12.5px;
+        --btn-neutral-top: #FFFFFF; --btn-neutral-bottom: #F3EEE7; --btn-neutral-border: #DDD4C8; --btn-neutral-fg: #3A3631;
+        --btn-accent-top: #C9603F; --btn-accent-bottom: #A8442B; --btn-accent-border: #95391F;
+        --btn-soft-top: #FFF6F1; --btn-soft-bottom: #F8DFD5; --btn-soft-border: #E7A28E;
+        --btn-shadow: 0 2px 6px rgba(70, 50, 35, .12), inset 0 1px 0 rgba(255,255,255,.7);
+        --btn-shadow-hover: 0 5px 12px rgba(70, 50, 35, .18), inset 0 1px 0 rgba(255,255,255,.75);
+        --btn-shadow-press: 0 1px 2px rgba(70, 50, 35, .16), inset 0 1px 3px rgba(0,0,0,.12);
+      }
+      body.dark-mode {
+        --btn-neutral-top: #3A3833; --btn-neutral-bottom: #2C2A26; --btn-neutral-border: #4A4740; --btn-neutral-fg: #ECEAE5;
+        --btn-accent-top: #E2856A; --btn-accent-bottom: #C4654A; --btn-accent-border: #B05A41;
+        --btn-soft-top: #4A3129; --btn-soft-bottom: #3A261F; --btn-soft-border: #8A5443;
+        --btn-shadow: 0 2px 6px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+        --btn-shadow-hover: 0 5px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+        --btn-shadow-press: 0 1px 2px rgba(0,0,0,.4), inset 0 1px 3px rgba(0,0,0,.35);
+      }
+      .info-trigger-btn, .sync-badge, .settings-trigger-btn, .trip-tab, .icon-btn, .add-btn, .filter-chip,
+      .map-trigger-btn, .naver-ext-btn, .uber-ext-btn, .driver-card-btn, .qr-trigger-btn, .mini-btn,
+      .ext-url-btn, .tax-co-btn, .ticket-used-btn, .btn-confirm, .btn-cancel, .qr-add-full-btn,
+      .external-map-link, .fx-rate-icon-btn, .spot-mapcode-pill, .toast-undo-btn {
+        --b-top: var(--btn-neutral-top); --b-bottom: var(--btn-neutral-bottom); --b-border: var(--btn-neutral-border); --b-fg: var(--btn-neutral-fg);
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        min-height: 34px; padding: 7px 13px;
+        border-radius: var(--btn-radius);
+        border: 1px solid var(--b-border);
+        background: linear-gradient(180deg, var(--b-top), var(--b-bottom));
+        color: var(--b-fg);
+        box-shadow: var(--btn-shadow);
+        font-family: inherit; font-size: var(--btn-font); font-weight: 750; line-height: 1.1;
+        text-decoration: none; white-space: nowrap; cursor: pointer;
+        transition: transform .15s ease, box-shadow .15s ease, filter .15s ease, background .15s ease;
+        -webkit-user-select: none; user-select: none;
+      }
+      .info-trigger-btn:hover, .settings-trigger-btn:hover, .trip-tab:hover, .icon-btn:hover, .add-btn:hover, .filter-chip:hover,
+      .map-trigger-btn:hover, .naver-ext-btn:hover, .uber-ext-btn:hover, .driver-card-btn:hover, .qr-trigger-btn:hover, .mini-btn:not(:disabled):hover,
+      .ext-url-btn:hover, .tax-co-btn:hover, .ticket-used-btn:hover, .btn-confirm:hover, .btn-cancel:hover, .qr-add-full-btn:hover,
+      .external-map-link:hover, .fx-rate-icon-btn:hover, .spot-mapcode-pill:hover, .sync-badge:hover, .toast-undo-btn:hover {
+        transform: translateY(-1px); box-shadow: var(--btn-shadow-hover); filter: saturate(1.06);
+      }
+      .info-trigger-btn:active, .settings-trigger-btn:active, .trip-tab:active, .icon-btn:active, .add-btn:active, .filter-chip:active,
+      .map-trigger-btn:active, .naver-ext-btn:active, .uber-ext-btn:active, .driver-card-btn:active, .qr-trigger-btn:active, .mini-btn:not(:disabled):active,
+      .ext-url-btn:active, .tax-co-btn:active, .ticket-used-btn:active, .btn-confirm:active, .btn-cancel:active, .qr-add-full-btn:active,
+      .external-map-link:active, .fx-rate-icon-btn:active, .spot-mapcode-pill:active, .sync-badge:active, .toast-undo-btn:active {
+        transform: translateY(1px); box-shadow: var(--btn-shadow-press);
+      }
+      :is(.info-trigger-btn, .sync-badge, .settings-trigger-btn, .trip-tab, .icon-btn, .add-btn, .filter-chip, .map-trigger-btn, .naver-ext-btn, .uber-ext-btn, .driver-card-btn, .qr-trigger-btn, .mini-btn, .ext-url-btn, .tax-co-btn, .ticket-used-btn, .btn-confirm, .btn-cancel, .qr-add-full-btn, .external-map-link, .fx-rate-icon-btn, .spot-mapcode-pill, .toast-undo-btn):focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px;
+      }
+      /* 主要動作：暖橘實色 */
+      .add-btn, .btn-confirm, .toast-undo-btn, .settings-trigger-btn.open, .trip-tab.active, .filter-chip.active {
+        --b-top: var(--btn-accent-top); --b-bottom: var(--btn-accent-bottom); --b-border: var(--btn-accent-border); --b-fg: #FFFFFF;
+        box-shadow: 0 3px 10px rgba(184,77,50,.28), inset 0 1px 0 rgba(255,255,255,.25);
+      }
+      /* 次要強調：暖橘淺色 */
+      .map-trigger-btn, .icon-btn.accent-outline, .qr-add-full-btn, .ext-url-btn {
+        --b-top: var(--btn-soft-top); --b-bottom: var(--btn-soft-bottom); --b-border: var(--btn-soft-border); --b-fg: var(--accent);
+      }
+      /* 品牌色 */
+      .naver-ext-btn, .external-map-link.naver { --b-top: #F0FFF6; --b-bottom: #D3F4E1; --b-border: #75C999; --b-fg: #006B31; }
+      .uber-ext-btn, .external-map-link.uber { --b-top: #3A3A3A; --b-bottom: #111111; --b-border: #000000; --b-fg: #FFFFFF; }
+      .qr-trigger-btn, .tax-co-btn { --b-top: #F4FAFF; --b-bottom: #DCEDFF; --b-border: #8DB9E8; --b-fg: #245B9B; }
+      .ticket-used-btn.is-used { --b-top: #3E9B6B; --b-bottom: #2A7A50; --b-border: #236A45; --b-fg: #FFFFFF; }
+      .sync-badge { --b-fg: #2F855A; }
+      .sync-badge.syncing { --b-fg: #7A4D00; }
+      .sync-badge.error { --b-fg: #B42318; }
+      body.dark-mode .naver-ext-btn, body.dark-mode .external-map-link.naver { --b-top: #15492D; --b-bottom: #0D331F; --b-border: #348C58; --b-fg: #A4F0C2; background: linear-gradient(180deg, var(--b-top), var(--b-bottom)); color: var(--b-fg); border-color: var(--b-border); }
+      body.dark-mode .qr-trigger-btn, body.dark-mode .tax-co-btn { --b-top: #26405F; --b-bottom: #1B304A; --b-border: #537DAA; --b-fg: #B8D9FF; }
+      body.dark-mode .sync-badge.syncing { --b-fg: #F6E05E; }
+      body.dark-mode .sync-badge.error { --b-fg: #FC8181; }
+      /* 小型按鈕 */
+      .mini-btn { min-height: 30px; padding: 5px 11px; font-size: 12px; }
+      .mini-btn:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+      .mini-btn.del { --b-fg: #B42318; }
+      .mini-btn.del:hover { --b-top: #FFF1EF; --b-bottom: #FBDAD5; --b-border: #E59C92; }
+      body.dark-mode .mini-btn.del { --b-fg: #FC8181; }
+      body.dark-mode .mini-btn.del:hover { --b-top: #4A2522; --b-bottom: #3A1B19; --b-border: #9A4A43; }
+      .btn-confirm, .btn-cancel { min-height: 40px; padding: 9px 18px; font-size: 14px; }
+      .ticket-used-btn, .qr-add-full-btn, .external-map-link { width: 100%; min-height: 40px; font-size: 13px; }
+      .fx-rate-icon-btn { width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 12px; }
+      .spot-mapcode-pill { min-height: 28px; padding: 4px 10px; font-size: 11.5px; margin-bottom: 6px; }
+      .toast-undo-btn { min-height: 26px; padding: 3px 11px; font-size: 12px; }
+      .weather-city-selector .filter-chip { width: 100%; min-height: 40px; }
+      .day-header .mini-btn { min-height: 28px; }
+    </style>
 </head>
 <body>
 
@@ -1629,7 +1715,7 @@
           </div>
           <div class="map-info-bar">
             <div class="map-loc-name" id="mapLocTitle">目前行程地點</div>
-            <div style="color: var(--text-sub); font-size: 11.5px;" id="mapLocSub">點擊行程「📍 地圖」即時查看位置</div>
+            <div style="color: var(--text-sub); font-size: 11.5px;" id="mapLocSub">點擊行程「📍 Google Map」即時查看位置</div>
           </div>
           <div class="map-frame-wrap">
             <iframe id="liveMapFrame" loading="eager" title="行程地點 Google Maps 預覽" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
@@ -2794,8 +2880,8 @@
               </div>
               <div class="qr-edit-card-actions">
                 <input type="file" accept="image/*" id="replace-${prefix}qr-${itemId}-${qr.id}" data-${kindPrefix}-file="replace-qr" data-qr-id="${escapeHtml(qr.id)}" style="display:none;" />
-                <button type="button" class="mini-btn" data-${kindPrefix}-action="trigger-replace-qr" data-qr-id="${escapeHtml(qr.id)}">🔄 更換 QR</button>
-                <button type="button" class="mini-btn del" data-${kindPrefix}-action="remove-qr" data-qr-id="${escapeHtml(qr.id)}">🗑️ 刪除 QR</button>
+                <button type="button" class="mini-btn" data-${kindPrefix}-action="trigger-replace-qr" data-qr-id="${escapeHtml(qr.id)}">🔄 更換 QR Code</button>
+                <button type="button" class="mini-btn del" data-${kindPrefix}-action="remove-qr" data-qr-id="${escapeHtml(qr.id)}">🗑️ 刪除 QR Code</button>
               </div>
             </div>
           `).join('')}
@@ -3471,9 +3557,9 @@
       const all = collectAllTickets();
       const unusedCount = all.filter(t => !t.used).length;
       const navBadge = $('navTicketCount');
-      if (navBadge) navBadge.textContent = unusedCount > 0 ? `(${unusedCount})` : '';
+      if (navBadge) navBadge.textContent = all.length > 0 ? `(${all.length})` : '';
       const shopBadge = $('navShopCount');
-        if (shopBadge) { const pendingShop = (getActiveTrip().prep || []).filter(p => !p.done).length; shopBadge.textContent = pendingShop > 0 ? `(${pendingShop})` : ''; }
+        if (shopBadge) { const totalShop = (getActiveTrip().prep || []).length; shopBadge.textContent = totalShop > 0 ? `(${totalShop})` : ''; }
         const topBadge = $('ticketsTotalBadge');
       if (topBadge) topBadge.textContent = `共 ${all.length} 張（${unusedCount} 張未使用）`;
     }
@@ -3719,7 +3805,7 @@
       } else {
         $('mapEngineBadge').textContent = `Google Maps 預覽（${CITY_COORDS[region]?.short || '日本'}）`;
         nLink.style.display = 'none';
-        uBtn.style.display = 'none';
+          uBtn.style.display = 'block';
       }
 
       $('mapLocTitle').textContent = title || searchTerm;
@@ -3976,13 +4062,11 @@
               ${spot.img ? `<div class="multi-img-grid single-large"><img src="${escapeHtml(getImageSrcSync(spot.img))}" data-img-ref="${escapeHtml(spot.img)}" data-it-action="zoom-img" alt="參考圖" loading="lazy" decoding="async" /></div>` : ''}
               <div class="spot-footer">
                 <div class="action-btns-left">
-                  <button type="button" class="map-trigger-btn" data-it-action="focus-map">📍 地圖</button>
-                  ${isKorea ? `
-                    <a class="naver-ext-btn" href="https://map.naver.com/p/search/${encodeURIComponent(destQuery)}" target="_blank" rel="noopener"><span class="naver-n-badge">N</span> Naver</a>
+                  <button type="button" class="map-trigger-btn" data-it-action="focus-map">📍 Google Map</button>
+                  ${isKorea ? `<a class="naver-ext-btn" href="https://map.naver.com/p/search/${encodeURIComponent(destQuery)}" target="_blank" rel="noopener"><span class="naver-n-badge">N</span> Naver Map</a>` : ''}
                     <button type="button" class="uber-ext-btn" data-it-action="launch-uber">🚕 Uber</button>
-                  ` : ''}
                   <button type="button" class="driver-card-btn" data-it-action="driver-card">🗣️ 給司機看</button>
-                  ${spot.qrs.length ? `<button type="button" class="qr-trigger-btn" data-it-action="view-qrs">📱 QR (${spot.qrs.length})</button>` : ''}
+                  ${spot.qrs.length ? `<button type="button" class="qr-trigger-btn" data-it-action="view-qrs">📱 QR Code (${spot.qrs.length})</button>` : ''}
                 </div>
                 <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
                   <select class="move-day-select" data-it-change="move-day" aria-label="移動行程至其他天">
