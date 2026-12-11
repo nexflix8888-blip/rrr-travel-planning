@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3XHktzY3iM3wVZQUir+WWnSxbEgtx+ZUa1JYQizMR2M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0S8d05RyUeCnOfTcX7OJexIs/3IfpQwn8VWZ3XejjEk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F9F8F6" />
@@ -21,6 +21,11 @@
       --shadow-soft: 0 4px 14px rgba(45, 45, 45, 0.05);
       --radius: 12px;
       --bottom-nav-h: 64px;
+      --button-surface: linear-gradient(180deg, #FFFDF9 0%, #F7EFE7 100%);
+      --button-border: #D9C4B6;
+      --button-shadow: 0 3px 8px rgba(97, 55, 37, 0.12), inset 0 1px 0 rgba(255,255,255,0.9);
+      --button-primary: linear-gradient(135deg, #C65D3D 0%, #9F3E28 100%);
+      --button-primary-shadow: 0 5px 12px rgba(159, 62, 40, 0.28), inset 0 1px 0 rgba(255,255,255,0.22);
 
       --tag-flight-bg: #EBF4FF; --tag-flight-fg: #2B6CB0;
       --tag-hotel-bg: #F3E8FF;  --tag-hotel-fg: #6B46C1;
@@ -40,6 +45,11 @@
       --accent-soft: #3D2B25;
       --border-color: #3A3834;
       --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --button-surface: linear-gradient(180deg, #373430 0%, #292724 100%);
+      --button-border: #5B5049;
+      --button-shadow: 0 3px 9px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+      --button-primary: linear-gradient(135deg, #E18466 0%, #B85235 100%);
+      --button-primary-shadow: 0 5px 13px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.16);
 
       --tag-flight-bg: #1E334D; --tag-flight-fg: #90CDF4;
       --tag-hotel-bg: #322447;  --tag-hotel-fg: #D6BCFA;
@@ -377,7 +387,12 @@
       overflow-x: auto;
       padding: 2px 24px 6px 2px;
       scrollbar-width: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
     }
+    .day-nav-strip.dragging { cursor: grabbing; scroll-behavior: auto; }
+    .day-nav-strip.dragging .day-pill-card { pointer-events: none; }
     .day-nav-strip::-webkit-scrollbar { display: none; }
 
     .day-pill-card {
@@ -1088,6 +1103,22 @@
       padding: 9px 10px;
       font-size: 13px;
     }
+    .weather-city-selector .filter-chip:nth-child(odd) {
+      border-color: rgba(190, 65, 45, 0.32);
+      background: linear-gradient(180deg, rgba(255,250,247,.98), rgba(252,232,224,.92));
+      color: #9F3E28;
+    }
+    .weather-city-selector .filter-chip:nth-child(even) {
+      border-color: rgba(49, 92, 155, 0.32);
+      background: linear-gradient(180deg, rgba(248,251,255,.98), rgba(226,236,251,.92));
+      color: #315C9B;
+    }
+    .weather-city-selector .filter-chip:nth-child(odd).active {
+      color: #fff; border-color: #A8442C; background: linear-gradient(135deg, #D26747, #A8442C);
+    }
+    .weather-city-selector .filter-chip:nth-child(even).active {
+      color: #fff; border-color: #315C9B; background: linear-gradient(135deg, #4E79B8, #315C9B);
+    }
     .weather-hero-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -1526,6 +1557,56 @@
 
     .sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
+    /* ================= 精緻按鈕系統：暖色立體層次 ================= */
+    button, a, select { transition: transform .14s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, color .18s ease; }
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      outline-offset: 2px;
+    }
+    .info-trigger-btn, .settings-trigger-btn, .sync-badge, .icon-btn, .mini-btn,
+    .driver-card-btn, .spot-mapcode-pill, .ticket-used-btn, .filter-chip,
+    .compact-filter-select, .move-day-select, .external-map-link {
+      background: var(--button-surface);
+      border-color: var(--button-border);
+      box-shadow: var(--button-shadow);
+      color: var(--text-main);
+    }
+    .info-trigger-btn:hover, .settings-trigger-btn:hover, .icon-btn:hover, .mini-btn:not(:disabled):hover,
+    .driver-card-btn:hover, .filter-chip:hover, .external-map-link:hover {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--accent) 58%, var(--button-border));
+      box-shadow: 0 6px 14px rgba(97,55,37,.16), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    button:active, .external-map-link:active { transform: translateY(1px) scale(.985); box-shadow: none; }
+    .add-btn, .btn-confirm, .toast-undo-btn, .settings-trigger-btn.open, .trip-tab.active {
+      background: var(--button-primary);
+      border: 1px solid color-mix(in srgb, var(--accent) 76%, #6F2C1E);
+      color: #fff;
+      box-shadow: var(--button-primary-shadow);
+      text-shadow: 0 1px 1px rgba(0,0,0,.16);
+    }
+    .add-btn:hover, .btn-confirm:hover, .toast-undo-btn:hover {
+      transform: translateY(-1px);
+      filter: saturate(1.08) brightness(1.03);
+      box-shadow: 0 7px 16px rgba(159,62,40,.31), inset 0 1px 0 rgba(255,255,255,.24);
+    }
+    .btn-cancel {
+      background: var(--button-surface);
+      border-color: var(--button-border);
+      box-shadow: var(--button-shadow);
+    }
+    .mini-btn.del { color:#A33D32; background: linear-gradient(180deg, #FFF9F8, #FBEAE7); border-color:#E7BDB6; }
+    body.dark-mode .mini-btn.del { color:#FF9B8E; background:linear-gradient(180deg,#43302D,#302523); border-color:#70453F; }
+    body.dark-mode .weather-city-selector .filter-chip:nth-child(odd) { background:linear-gradient(180deg,#402E29,#302521);color:#FFB09A;border-color:#70483E; }
+    body.dark-mode .weather-city-selector .filter-chip:nth-child(even) { background:linear-gradient(180deg,#29364A,#222B38);color:#A9C8F4;border-color:#415A7C; }
+    body.dark-mode .weather-city-selector .filter-chip.active { color:#fff; }
+    .bottom-tab-bar { border-top-color: color-mix(in srgb, var(--accent) 20%, var(--border-color)); box-shadow: 0 -7px 22px rgba(77,45,32,.10); }
+    .bottom-nav-btn .nav-ico { transition: transform .18s ease, filter .18s ease; }
+    .bottom-nav-btn.active .nav-ico { transform: translateY(-2px) scale(1.08); filter: drop-shadow(0 3px 4px rgba(159,62,40,.22)); }
+    .day-pill-card { box-shadow: var(--button-shadow); }
+    .day-pill-card:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border-color)); }
+    .day-pill-card.active { background: var(--button-primary); box-shadow: var(--button-primary-shadow); }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
       .compact-topbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -1717,8 +1798,12 @@
     <section class="tab-view" id="view-weather">
       <div class="weather-page-grid">
         <div class="weather-city-selector" id="weatherCityButtons">
-          <button type="button" class="filter-chip active" data-region="fukuoka">🇯🇵 福岡（Open-Meteo / JMA）</button>
-          <button type="button" class="filter-chip" data-region="busan">🇰🇷 釜山（Open-Meteo / best match）</button>
+          <button type="button" class="filter-chip" data-region="tokyo">🇯🇵 東京</button>
+          <button type="button" class="filter-chip" data-region="seoul">🇰🇷 首爾</button>
+          <button type="button" class="filter-chip" data-region="osaka">🇯🇵 大阪</button>
+          <button type="button" class="filter-chip" data-region="busan">🇰🇷 釜山</button>
+          <button type="button" class="filter-chip active" data-region="fukuoka">🇯🇵 福岡</button>
+          <button type="button" class="filter-chip" data-region="jeju">🇰🇷 濟州</button>
         </div>
 
         <div class="weather-hero-card">
@@ -1795,7 +1880,7 @@
       </button>
       <button type="button" class="bottom-nav-btn" data-target="view-shopping">
         <span class="nav-ico">🛍️</span>
-        <span class="nav-lbl">購物清單</span>
+        <span class="nav-lbl">購物清單<span id="navShoppingCount"></span></span>
       </button>
       <button type="button" class="bottom-nav-btn" data-target="view-tickets">
         <span class="nav-ico">🎟️</span>
@@ -1902,7 +1987,7 @@
             <option value="osaka">日本・大阪（Open-Meteo / JMA）</option>
             <option value="busan">韓國・釜山（Open-Meteo / best match）</option>
             <option value="seoul">韓國・首爾（Open-Meteo / best match）</option>
-            <option value="hongkong">香港（Open-Meteo / best match）</option>
+            <option value="jeju">韓國・濟州（Open-Meteo / best match）</option>
           </select>
         </div>
         <div class="form-field-group">
@@ -1985,6 +2070,7 @@
     const STORAGE_KEY_IMAGES_LEGACY = 'travel_img_vault_v15';
     const STORAGE_KEY_SYNC = 'travel_pending_sync_v2';
     const STORAGE_KEY_ACTIVE_TRIP = 'travel_active_trip_v1';
+    const STORAGE_KEY_UI_STATE = 'travel_ui_state_v2';
     const STORAGE_KEY_IMAGE_QUEUE = 'travel_image_upload_queue_v1';
     const STORAGE_KEY_ORPHAN_MARKS = 'travel_orphan_marks_v1';
     const STORAGE_KEY_LAST_CLOUD_PULL = 'travel_last_cloud_pull_v1';
@@ -2000,10 +2086,6 @@
     const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
     const deepClone = (obj) => JSON.parse(JSON.stringify(obj));
-    function makeUniqueId(prefix = 'id') {
-      const uuid = typeof globalThis.crypto?.randomUUID === 'function' ? globalThis.crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${TAB_SYNC_ID}`;
-      return `${prefix}-${uuid}`.replace(/[^A-Za-z0-9_-]/g, '-').slice(0, 100);
-    }
 
     const CITY_COORDS = {
       fukuoka:  { name: '福岡市', short: '福岡', lat: 33.5904, lon: 130.4017, source: 'Open-Meteo（模型：JMA）', model: 'jma_seamless', locale: 'ja' },
@@ -2011,7 +2093,7 @@
       tokyo:    { name: '東京都', short: '東京', lat: 35.6762, lon: 139.6503, source: 'Open-Meteo（模型：JMA）', model: 'jma_seamless', locale: 'ja' },
       osaka:    { name: '大阪市', short: '大阪', lat: 34.6937, lon: 135.5023, source: 'Open-Meteo（模型：JMA）', model: 'jma_seamless', locale: 'ja' },
       seoul:    { name: '首爾特別市', short: '首爾', lat: 37.5665, lon: 126.9780, source: 'Open-Meteo（模型：KMA/best match）', model: 'best_match', locale: 'ko' },
-      hongkong: { name: '香港', short: '香港', lat: 22.3193, lon: 114.1694, source: 'Open-Meteo（模型：best match）', model: 'best_match', locale: 'zh' }
+      jeju:     { name: '濟州市', short: '濟州', lat: 33.4996, lon: 126.5312, source: 'Open-Meteo（模型：KMA/best match）', model: 'best_match', locale: 'ko' }
     };
 
     const SHOPPING_TAGS = ['手信', '藥妝', '衣服', '波鞋', '代購', '玩具', '保險', '飾品', '電話卡', '現金', '機票', '酒店', '門票', '租車', '餐廳訂位', '入境Visa'];
@@ -2485,6 +2567,11 @@
       trips: deepClone(INITIAL_TRIPS)
     };
 
+    let savedUiState = (() => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY_UI_STATE) || '{}'); }
+      catch (e) { return {}; }
+    })();
+
     let selectedDayId = null;
     let dayTagFilter = 'ALL';
     let editingPrepId = null;
@@ -2493,8 +2580,8 @@
     let editingQuickInfo = false;
     let shopFilterMode = 'ALL';
     let ticketFilterMode = 'ALL';
-    let currentTabId = 'view-itinerary';
-    let selectedWeatherRegion = 'fukuoka';
+    let currentTabId = ['view-itinerary','view-shopping','view-tickets','view-weather','view-fx'].includes(savedUiState.tab) ? savedUiState.tab : 'view-itinerary';
+    let selectedWeatherRegion = CITY_COORDS[savedUiState.weatherRegion] ? savedUiState.weatherRegion : 'fukuoka';
     let currentMapQueryText = '';
     let wakeLockSentinel = null;
     let undoSnapshot = null;
@@ -2505,7 +2592,7 @@
     let syncRetryTimer = null;
     let pullInFlight = null;
     let syncChain = Promise.resolve();
-    let initialPullDone = false;
+    let initialPullDone = hadLocalWorkspaceAtBoot;
     let lastCloudPullAt = Number(localStorage.getItem(STORAGE_KEY_LAST_CLOUD_PULL)) || 0;
 
     const tempSpotImgDraft = {};
@@ -2518,7 +2605,6 @@
     let activeSyncCount = 0;
     let syncDebounceTimer = null;
     const pendingSyncSlices = new Set();
-    const pendingSliceSeq = new Map();
     const deletedTripIdsQueue = new Set();
     try {
       const tabState = JSON.parse(localStorage.getItem(SYNC_STORAGE_KEY) || '{}');
@@ -2526,19 +2612,30 @@
       [...(legacyState.slices || []), ...(tabState.slices || [])].forEach(v => pendingSyncSlices.add(v));
       [...(legacyState.deletedTrips || []), ...(tabState.deletedTrips || [])].forEach(v => deletedTripIdsQueue.add(v));
       localEditSeq = Math.max(Number(legacyState.localEditSeq) || 0, Number(tabState.localEditSeq) || 0);
-      const savedSeq = { ...(legacyState.sliceSeq || {}), ...(tabState.sliceSeq || {}) };
-      pendingSyncSlices.forEach(raw => pendingSliceSeq.set(raw, Number(savedSeq[raw]) || 0));
       if (localStorage.getItem(STORAGE_KEY_SYNC)) localStorage.removeItem(STORAGE_KEY_SYNC);
     } catch (e) {}
 
     const $ = (id) => document.getElementById(id);
+
+    function persistUiState(scrollOverride = window.scrollY) {
+      const tripId = workspace?.activeTripId || '';
+      const dayByTrip = { ...(savedUiState.dayByTrip || {}) };
+      if (tripId && selectedDayId) dayByTrip[tripId] = selectedDayId;
+      savedUiState = {
+        tab: currentTabId,
+        weatherRegion: selectedWeatherRegion,
+        dayByTrip,
+        scrollY: Number.isFinite(Number(scrollOverride)) ? Math.max(0, Number(scrollOverride)) : 0
+      };
+      try { localStorage.setItem(STORAGE_KEY_UI_STATE, JSON.stringify(savedUiState)); } catch (e) {}
+    }
 
     function escapeHtml(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
     function safeId(value, prefix = 'id') {
       const text = String(value || '');
-      return SAFE_ITEM_ID_RE.test(text) ? text : makeUniqueId(prefix);
+      return SAFE_ITEM_ID_RE.test(text) ? text : `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     }
     function safeRegion(value, fallback = 'fukuoka') { return CITY_COORDS[value] ? value : fallback; }
     function safeCurrency(value) { return ['JPY', 'KRW', 'HKD'].includes(value) ? value : 'HKD'; }
@@ -2547,7 +2644,7 @@
       return { id: safeId(value.id, 'qr'), label: String(value.label || '').slice(0, 200), data: isSafeImageRef(value.data) ? value.data : '', used: Boolean(value.used) };
     }
     function persistSyncState() {
-      try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify({ slices: Array.from(pendingSyncSlices), sliceSeq:Object.fromEntries(pendingSliceSeq), deletedTrips: Array.from(deletedTripIdsQueue), localEditSeq })); } catch (e) {}
+      try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify({ slices: Array.from(pendingSyncSlices), deletedTrips: Array.from(deletedTripIdsQueue), localEditSeq })); } catch (e) {}
     }
     function hasActiveDraft() { return Boolean(editingPrepId || editingSpotId || editingDayHeader || editingQuickInfo); }
 
@@ -2733,7 +2830,6 @@
       });
       const localActive = localStorage.getItem(STORAGE_KEY_ACTIVE_TRIP);
       workspace.activeTripId = workspace.trips.some(t => t.id === localActive) ? localActive : (workspace.trips.some(t => t.id === workspace.activeTripId) ? workspace.activeTripId : workspace.trips[0].id);
-      cleanupWorkspaceDuplicates(workspace);
     }
 
     function sortPrepItemsByDone(trip) {
@@ -2881,11 +2977,12 @@
     }
 
     function renderWeatherCityButtons() {
-      $('weatherCityButtons').innerHTML=Object.entries(CITY_COORDS).map(([key,cfg])=>`<button type="button" class="filter-chip ${key===selectedWeatherRegion?'active':''}" data-region="${key}">${cfg.locale==='ko'?'🇰🇷':(cfg.locale==='ja'?'🇯🇵':'🌏')} ${escapeHtml(cfg.short)}</button>`).join('');
+      const orderedRegions = ['tokyo', 'seoul', 'osaka', 'busan', 'fukuoka', 'jeju'];
+      $('weatherCityButtons').innerHTML=orderedRegions.map(key=>{const cfg=CITY_COORDS[key];return `<button type="button" class="filter-chip ${key===selectedWeatherRegion?'active':''}" data-region="${key}">${cfg.locale==='ko'?'🇰🇷':'🇯🇵'} ${escapeHtml(cfg.short)}</button>`;}).join('');
     }
-    $('weatherCityButtons').addEventListener('click', e=>{const btn=e.target.closest('[data-region]');if(btn)renderWeatherPage(btn.dataset.region);});
+    $('weatherCityButtons').addEventListener('click', e=>{const btn=e.target.closest('[data-region]');if(btn){renderWeatherPage(btn.dataset.region);persistUiState();}});
 
-    // ================= 5. Firebase Atomic Sync =================
+    // ================= 5. Firebase Granular Sync =================
     function setSyncBadge(state, text) {
       const badge = $('cloudSyncStatus');
       if (!badge) return;
@@ -2904,13 +3001,13 @@
             const err = new Error('HTTP ' + res.status);
             err.status = res.status;
             err.retryAfter = Number(res.headers.get('Retry-After')) || 0;
-            if (res.status >= 400 && res.status < 500 && ![408, 412, 429].includes(res.status)) err.noRetry = true;
+            if (res.status >= 400 && res.status < 500 && ![408, 429].includes(res.status)) err.noRetry = true;
             throw err;
           }
           return res;
         } catch (err) {
           lastError = err;
-          if (err.noRetry || err.status === 412 || attempt === retries) throw err;
+          if (err.noRetry || attempt === retries) throw err;
           const retryAfter = Number(err.retryAfter) || 0;
           await new Promise(r => setTimeout(r, Math.max(retryAfter * 1000, 500 * (2 ** attempt) + Math.random() * 250)));
         } finally { clearTimeout(timer); }
@@ -2938,90 +3035,21 @@
       if (slice === 'PREP') trip.prep.forEach((item, idx) => { item._order = idx; item._version = token; item._updatedAt = now; });
       else if (slice.startsWith('PREP_ITEM:')) {
         const item = trip.prep.find(x => x.id === slice.slice(10));
-        if (item) { item._order = trip.prep.indexOf(item); item._version = token; item._updatedAt = now; item._operationId ||= item.id; item._createdAt ||= now; }
+        if (item) { item._order = trip.prep.indexOf(item); item._version = token; item._updatedAt = now; }
       } else if (slice.startsWith('DAY_ITEM:')) {
         const [, dayId, itemId] = slice.split(':');
         const day = trip.days.find(x => x.id === dayId), item = day?.items.find(x => x.id === itemId);
-        if (item) { item._order = day.items.indexOf(item); item._version = token; item._updatedAt = now; item._operationId ||= item.id; item._createdAt ||= now; }
+        if (item) { item._order = day.items.indexOf(item); item._version = token; item._updatedAt = now; }
       } else if (slice.startsWith('DAY:')) {
         const day = trip.days.find(x => x.id === slice.slice(4));
-        if (day) { day._order = trip.days.indexOf(day); day._version = token; day._updatedAt = now; day._operationId ||= day.id; day._createdAt ||= now; }
+        if (day) { day._order = trip.days.indexOf(day); day._version = token; day._updatedAt = now; }
       }
     }
 
-    function stableStringify(value) {
-      if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
-      if (value && typeof value === 'object') {
-        return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
-      }
-      return JSON.stringify(value);
-    }
-
-    function duplicateSignature(item, kind) {
-      if (!item || typeof item !== 'object' || !String(item.title || '').trim()) return '';
-      const ignored = new Set(['id', 'isNew', '_order', '_version', '_updatedAt', '_createdAt', '_operationId']);
-      const clean = {};
-      Object.keys(item).sort().forEach(key => {
-        if (!ignored.has(key)) clean[key] = item[key];
-      });
-      return `${kind}:${stableStringify(clean)}`;
-    }
-
-    function dedupeCollection(items, kind) {
-      const result = [];
-      const byIdentity = new Map();
-      const byContent = new Map();
-      let removed = 0;
-      (Array.isArray(items) ? items : []).filter(Boolean).forEach(item => {
-        const identity = item._operationId ? `op:${item._operationId}` : `id:${item.id}`;
-        const contentKey = duplicateSignature(item, kind);
-        let index = byIdentity.get(identity);
-        if (index === undefined && contentKey) index = byContent.get(contentKey);
-        if (index === undefined) {
-          index = result.length;
-          result.push(item);
-          byIdentity.set(identity, index);
-          if (contentKey) byContent.set(contentKey, index);
-          return;
-        }
-        const current = result[index];
-        const candidateIsNewer = Number(item._updatedAt || 0) > Number(current._updatedAt || 0);
-        const keep = candidateIsNewer ? item : current;
-        keep._order = Math.min(Number(current._order ?? index), Number(item._order ?? index));
-        keep._createdAt = Math.min(Number(current._createdAt || Infinity), Number(item._createdAt || Infinity));
-        if (!Number.isFinite(keep._createdAt)) delete keep._createdAt;
-        keep._operationId ||= current._operationId || item._operationId || keep.id;
-        result[index] = keep;
-        byIdentity.set(`id:${current.id}`, index);
-        byIdentity.set(`id:${item.id}`, index);
-        if (current._operationId) byIdentity.set(`op:${current._operationId}`, index);
-        if (item._operationId) byIdentity.set(`op:${item._operationId}`, index);
-        removed++;
-      });
-      result.sort((a, b) => Number(a._order ?? 0) - Number(b._order ?? 0));
-      result.forEach((item, index) => { item._order = index; });
-      return { items: result, removed };
-    }
-
-    function cleanupWorkspaceDuplicates(model) {
-      let removed = 0;
-      (model?.trips || []).forEach(trip => {
-        const prep = dedupeCollection(trip.prep, 'prep');
-        trip.prep = prep.items; removed += prep.removed;
-        (trip.days || []).forEach(day => {
-          const spots = dedupeCollection(day.items, `day:${day.id}`);
-          day.items = spots.items; removed += spots.removed;
-        });
-      });
-      return removed;
-    }
-
-    function capturePendingSnapshots(rawSlices = Array.from(pendingSyncSlices)) {
+    function capturePendingSnapshots() {
       const snapshots = [];
-      for (const raw of rawSlices) {
-        const separator = raw.indexOf('::');
-        if (separator < 0) continue;
-        const tripId = raw.slice(0, separator), slice = raw.slice(separator + 2);
+      for (const raw of pendingSyncSlices) {
+        const [tripId, slice] = raw.split('::');
         const trip = workspace.trips.find(t => t.id === tripId);
         if (!trip) continue;
         if (slice === 'ALL') snapshots.push({ tripId, slice, value: deepClone(trip) });
@@ -3030,7 +3058,8 @@
           snapshots.push({ tripId, slice:'META_RATES', value:deepClone(trip.rates) });
           snapshots.push({ tripId, slice:'META_QUICK', value:deepClone(trip.quickInfo) });
           snapshots.push({ tripId, slice:'META_TICKETS', value:deepClone(trip.standaloneTickets) });
-        } else if (slice === 'META_CORE') snapshots.push({ tripId, slice, value:{ name:trip.name, defaultRegion:trip.defaultRegion, _coreVersion:trip._coreVersion } });
+        }
+        else if (slice === 'META_CORE') snapshots.push({ tripId, slice:'META_CORE', value:{ name:trip.name, defaultRegion:trip.defaultRegion, _coreVersion:trip._coreVersion } });
         else if (slice === 'META_RATES') snapshots.push({ tripId, slice, value:deepClone(trip.rates) });
         else if (slice === 'META_QUICK') snapshots.push({ tripId, slice, value:deepClone(trip.quickInfo) });
         else if (slice === 'META_TICKETS') snapshots.push({ tripId, slice, value:deepClone(trip.standaloneTickets) });
@@ -3049,145 +3078,103 @@
       return snapshots;
     }
 
-    function workspaceNodeToModel(node, preferredActiveId = '') {
-      if (!node || typeof node !== 'object' || !node.tripsMeta || typeof node.tripsMeta !== 'object') return null;
-      const trips = Object.entries(node.tripsMeta).filter(([, meta]) => meta && typeof meta === 'object').map(([tripKey, rawMeta]) => {
-        const meta = deepClone(rawMeta), id = String(meta.id || tripKey);
-        const prepMap = node.tripsPrepMap?.[tripKey] || node.tripsPrepMap?.[id] || {};
-        const daysMap = node.tripsDays?.[tripKey] || node.tripsDays?.[id] || {};
-        const prep = (Array.isArray(prepMap) ? prepMap : Object.values(prepMap)).filter(Boolean).sort((a,b)=>Number(a._order??0)-Number(b._order??0));
-        const days = (Array.isArray(daysMap) ? daysMap : Object.values(daysMap)).filter(Boolean).sort((a,b)=>Number(a._order??0)-Number(b._order??0)).map(rawDay => {
-          const day = deepClone(rawDay), rawItems = day.items || {};
-          day.items = (Array.isArray(rawItems) ? rawItems : Object.values(rawItems)).filter(Boolean).sort((a,b)=>Number(a._order??0)-Number(b._order??0));
-          return day;
-        });
-        return { ...meta, id, standaloneTickets:Array.isArray(meta.standaloneTickets)?meta.standaloneTickets:[], quickInfo:Array.isArray(meta.quickInfo)?meta.quickInfo:deepClone(DEFAULT_QUICK_INFO), prep, days };
-      });
-      if (!trips.length) return null;
-      return { updatedAt:Number(node.updatedAt)||0, activeTripId:trips.some(t=>t.id===preferredActiveId)?preferredActiveId:trips[0].id, trips };
-    }
-
-    function workspaceModelToNode(model) {
-      const node = { schemaVersion: 3, dedupeVersion: 1, updatedAt:{'.sv':'timestamp'}, tripsMeta:{}, tripsPrepMap:{}, tripsDays:{} };
-      (model?.trips || []).forEach(trip => {
-        const { prep = [], days = [], ...meta } = deepClone(trip);
-        node.tripsMeta[trip.id] = meta;
-        const prepMap = {};
-        prep.forEach((item, index) => { prepMap[item.id] = { ...item, _order:index }; });
-        node.tripsPrepMap[trip.id] = prepMap;
-        const daysMap = {};
-        days.forEach((day, dayIndex) => {
-          const dayCopy = deepClone(day), itemsMap = {};
-          (dayCopy.items || []).forEach((item, itemIndex) => { itemsMap[item.id] = { ...item, _order:itemIndex }; });
-          dayCopy.items = itemsMap; dayCopy._order = dayIndex; daysMap[day.id] = dayCopy;
-        });
-        node.tripsDays[trip.id] = daysMap;
-      });
-      return node;
-    }
-
-    function upsertById(list, value) {
-      const index = list.findIndex(entry => entry.id === value.id);
-      if (index >= 0) list[index] = deepClone(value); else list.push(deepClone(value));
-    }
-
-    function mergeSnapshotsIntoModel(baseModel, snapshots, deletedIds = new Set()) {
-      const model = deepClone(baseModel || { updatedAt:0, activeTripId:workspace.activeTripId, trips:[] });
-      const ordered = [...snapshots].sort((a,b) => {
-        const rank = snap => snap.slice === 'ALL' ? 0 : (snap.slice.startsWith('DAY:') ? 1 : 2);
-        return rank(a) - rank(b);
-      });
-      ordered.forEach(snap => {
-        let trip = model.trips.find(t => t.id === snap.tripId);
+    function applyPendingSnapshots(snapshots, deletedIds, previousCloudTs) {
+      let conflicts = 0;
+      const isConflict = (cloudValue, localValue) => Boolean(cloudValue && Number(cloudValue._updatedAt) > Number(previousCloudTs || 0) && cloudValue._version !== localValue?._version);
+      for (const snap of snapshots) {
+        let trip = workspace.trips.find(t => t.id === snap.tripId);
         if (snap.slice === 'ALL') {
-          const index = model.trips.findIndex(t => t.id === snap.tripId);
-          if (index >= 0) model.trips[index] = deepClone(snap.value); else model.trips.push(deepClone(snap.value));
-          return;
+          if (trip && isConflict(trip, snap.value)) conflicts++;
+          const idx=workspace.trips.findIndex(t=>t.id===snap.tripId);
+          if(idx>-1) workspace.trips[idx]=deepClone(snap.value); else workspace.trips.push(deepClone(snap.value));
+          continue;
         }
-        if (!trip) return;
+        if (!trip) continue;
         if (snap.slice === 'META_CORE') { trip.name=snap.value.name; trip.defaultRegion=snap.value.defaultRegion; trip._coreVersion=snap.value._coreVersion; }
         else if (snap.slice === 'META_RATES') trip.rates=deepClone(snap.value);
         else if (snap.slice === 'META_QUICK') trip.quickInfo=deepClone(snap.value);
         else if (snap.slice === 'META_TICKETS') trip.standaloneTickets=deepClone(snap.value);
-        else if (snap.slice === 'PREP') (snap.value || []).forEach(item => upsertById(trip.prep, item));
+        else if (snap.slice === 'PREP') trip.prep=deepClone(snap.value);
         else if (snap.slice.startsWith('PREP_ITEM:')) {
-          const index=trip.prep.findIndex(x=>x.id===snap.id);
-          if (!snap.value) { if(index>=0) trip.prep.splice(index,1); } else upsertById(trip.prep,snap.value);
-        } else if (snap.slice.startsWith('DAY:')) {
-          const index=trip.days.findIndex(x=>x.id===snap.id);
-          if (!snap.value) { if(index>=0) trip.days.splice(index,1); }
-          else if(index<0) trip.days.push(deepClone(snap.value));
-          else {
-            const cloudItems=trip.days[index].items || [], localDay=deepClone(snap.value);
-            delete localDay.items; trip.days[index]={...trip.days[index],...localDay,items:cloudItems};
-          }
+          const idx=trip.prep.findIndex(x=>x.id===snap.id);
+          if (idx>-1 && snap.value && isConflict(trip.prep[idx],snap.value)) conflicts++;
+          if (!snap.value) { if(idx>-1) trip.prep.splice(idx,1); }
+          else if(idx>-1) trip.prep[idx]=deepClone(snap.value); else trip.prep.push(deepClone(snap.value));
+          trip.prep.sort((x,y)=>(x._order??0)-(y._order??0));
         } else if (snap.slice.startsWith('DAY_ITEM:')) {
-          const day=trip.days.find(x=>x.id===snap.dayId); if(!day) return;
-          const index=day.items.findIndex(x=>x.id===snap.id);
-          if (!snap.value) { if(index>=0) day.items.splice(index,1); } else upsertById(day.items,snap.value);
-        }
-      });
-      if (deletedIds.size) model.trips = model.trips.filter(trip => !deletedIds.has(trip.id));
-      cleanupWorkspaceDuplicates(model);
-      return model;
-    }
-
-    async function fetchWorkspaceWithEtag() {
-      const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace.json?t=${Date.now()}`, {
-        method:'GET', headers:{ 'X-Firebase-ETag':'true', 'Cache-Control':'no-cache' }
-      }, 2, 20000);
-      const etag = res.headers.get('ETag');
-      if (!etag) throw new Error('Firebase ETag unavailable');
-      return { etag, node:await res.json() };
-    }
-
-    async function commitSnapshotsAtomically(snapshots, deletedIds) {
-      for (let attempt = 0; attempt < 7; attempt++) {
-        const { etag, node } = await fetchWorkspaceWithEtag();
-        const cloudModel = workspaceNodeToModel(node, workspace.activeTripId) || deepClone(workspace);
-        const merged = mergeSnapshotsIntoModel(cloudModel, snapshots, deletedIds);
-        const payload = workspaceModelToNode(merged);
-        try {
-          const response = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace.json`, {
-            method:'PUT',
-            headers:{ 'Content-Type':'application/json', 'if-match':etag },
-            body:JSON.stringify(payload)
-          }, 0, 25000);
-          const committedNode = await response.json().catch(() => null);
-          const committedAt = Number(committedNode?.updatedAt) || Date.now();
-          return { committedAt, merged };
-        } catch (err) {
-          if (err.status !== 412 || attempt === 6) throw err;
-          await new Promise(r => setTimeout(r, 80 * (attempt + 1) + Math.random() * 120));
+          const day=trip.days.find(x=>x.id===snap.dayId); if(!day) continue;
+          const idx=day.items.findIndex(x=>x.id===snap.id);
+          if (idx>-1 && snap.value && isConflict(day.items[idx],snap.value)) conflicts++;
+          if (!snap.value) { if(idx>-1) day.items.splice(idx,1); }
+          else if(idx>-1) day.items[idx]=deepClone(snap.value); else day.items.push(deepClone(snap.value));
+          day.items.sort((x,y)=>(x._order??0)-(y._order??0));
+        } else if (snap.slice.startsWith('DAY:')) {
+          const idx=trip.days.findIndex(x=>x.id===snap.id);
+          if (!snap.value) { if(idx>-1) trip.days.splice(idx,1); }
+          else if(idx>-1) trip.days[idx]=deepClone(snap.value); else trip.days.push(deepClone(snap.value));
+          trip.days.sort((x,y)=>(x._order??0)-(y._order??0));
         }
       }
-      throw new Error('Atomic sync retry exhausted');
+      if (deletedIds.size) workspace.trips = workspace.trips.filter(t => !deletedIds.has(t.id));
+      if (conflicts) showToast(`⚠️ 偵測到 ${conflicts} 項同時修改；已先合併雲端，再保留本機待同步版本`);
     }
 
     async function flushPendingCloudPushNow() {
       clearTimeout(syncDebounceTimer);
       flushImageUploadQueue().catch(() => {});
-      if (!initialPullDone) { setSyncBadge('syncing', '☁️ 正在取得雲端版本'); return false; }
-      const sliceEntries = Array.from(pendingSyncSlices, raw => [raw, pendingSliceSeq.get(raw) ?? 0]);
-      const deletedTrips = new Set(deletedTripIdsQueue);
-      if (!sliceEntries.length && !deletedTrips.size) return true;
-      const snapshots = capturePendingSnapshots(sliceEntries.map(([raw]) => raw));
-      activeSyncCount++; setSyncBadge('syncing', '🔒 原子同步中');
+      if (!initialPullDone) { setSyncBadge('syncing', '☁️ 等待首次雲端讀取'); return false; }
+      let slices = Array.from(pendingSyncSlices), deletedTrips = Array.from(deletedTripIdsQueue);
+      if (!slices.length && !deletedTrips.length) return true;
+      activeSyncCount++; setSyncBadge('syncing', '🔄 同步中');
       try {
-        const { committedAt } = await commitSnapshotsAtomically(snapshots, deletedTrips);
-        sliceEntries.forEach(([raw, seq]) => {
-          if ((pendingSliceSeq.get(raw) ?? 0) === seq) { pendingSyncSlices.delete(raw); pendingSliceSeq.delete(raw); }
+        const beforeRes = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json?t=${Date.now()}`, { method:'GET' }, 1, 10000);
+        const cloudBefore = Number(await beforeRes.json()) || 0;
+        if (cloudBefore > lastCloudPullAt) {
+          const rebased = await pullWorkspaceFromCloud(true, { skipFlush:true, preservePending:true });
+          if (!rebased) throw new Error('Cloud rebase deferred');
+          slices = Array.from(pendingSyncSlices); deletedTrips = Array.from(deletedTripIdsQueue);
+        }
+
+        slices.forEach(x=>pendingSyncSlices.delete(x)); deletedTrips.forEach(x=>deletedTripIdsQueue.delete(x)); persistSyncState();
+        const updates = { 'workspace/updatedAt': { '.sv': 'timestamp' } };
+        deletedTrips.forEach(delId => {
+          updates[`workspace/tripsMeta/${delId}`] = null;
+          updates[`workspace/tripsPrepMap/${delId}`] = null;
+          updates[`workspace/tripsDays/${delId}`] = null;
         });
-        deletedTrips.forEach(id => deletedTripIdsQueue.delete(id));
-        cleanupWorkspaceDuplicates(workspace);
-        workspace.updatedAt=committedAt; lastCloudPullAt=committedAt;
-        localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(committedAt));
-        persistWorkspaceLocal(); persistSyncState(); syncRetryAttempt=0;
-        setSyncBadge(pendingSyncSlices.size?'syncing':'',pendingSyncSlices.size?'🔄 有新修改等待同步':'☁️ 原子同步完成');
-        if (pendingSyncSlices.size || deletedTripIdsQueue.size) setTimeout(flushPendingCloudPush, 0);
-        return true;
+        slices.forEach(rawSlice => {
+          const [tripId, slice] = rawSlice.split('::');
+          const trip = workspace.trips.find(t => t.id === tripId); if (!trip) return;
+          const versionToken = `${TAB_SYNC_ID}:${localEditSeq}`;
+          const fullMeta = { id:trip.id, name:trip.name, defaultRegion:trip.defaultRegion, rates:trip.rates, quickInfo:trip.quickInfo, standaloneTickets:trip.standaloneTickets, _version:trip._version||versionToken, _coreVersion:trip._coreVersion||versionToken, _ratesVersion:trip._ratesVersion||versionToken, _quickVersion:trip._quickVersion||versionToken, _ticketsVersion:trip._ticketsVersion||versionToken, _updatedAt:{'.sv':'timestamp'} };
+          if (slice === 'ALL' || slice === 'META') updates[`workspace/tripsMeta/${trip.id}`] = fullMeta;
+          else if (slice === 'META_CORE') {
+            updates[`workspace/tripsMeta/${trip.id}/id`] = trip.id; updates[`workspace/tripsMeta/${trip.id}/name`] = trip.name; updates[`workspace/tripsMeta/${trip.id}/defaultRegion`] = trip.defaultRegion; updates[`workspace/tripsMeta/${trip.id}/_coreVersion`] = trip._coreVersion||versionToken; updates[`workspace/tripsMeta/${trip.id}/_updatedAt`] = {'.sv':'timestamp'};
+          } else if (slice === 'META_RATES') { updates[`workspace/tripsMeta/${trip.id}/rates`] = trip.rates; updates[`workspace/tripsMeta/${trip.id}/_ratesVersion`] = trip._ratesVersion||versionToken; }
+          else if (slice === 'META_QUICK') { updates[`workspace/tripsMeta/${trip.id}/quickInfo`] = trip.quickInfo; updates[`workspace/tripsMeta/${trip.id}/_quickVersion`] = trip._quickVersion||versionToken; }
+          else if (slice === 'META_TICKETS') { updates[`workspace/tripsMeta/${trip.id}/standaloneTickets`] = trip.standaloneTickets; updates[`workspace/tripsMeta/${trip.id}/_ticketsVersion`] = trip._ticketsVersion||versionToken; }
+          if (slice === 'ALL') {
+            const prepMap={}; trip.prep.forEach((item,idx)=>{prepMap[item.id]={...item,_order:idx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};}); updates[`workspace/tripsPrepMap/${trip.id}`]=prepMap;
+            const daysMap={}; trip.days.forEach((day,idx)=>{const itemsMap={};(day.items||[]).forEach((item,itemIdx)=>{itemsMap[item.id]={...item,_order:itemIdx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};});daysMap[day.id]={...day,items:itemsMap,_order:idx,_version:day._version||versionToken,_updatedAt:{'.sv':'timestamp'}};}); updates[`workspace/tripsDays/${trip.id}`]=daysMap;
+          } else if (slice === 'PREP') {
+            trip.prep.forEach((item,idx)=>{updates[`workspace/tripsPrepMap/${trip.id}/${item.id}`]={...item,_order:idx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};});
+          } else if (slice.startsWith('PREP_ITEM:')) {
+            const id=slice.slice(10), idx=trip.prep.findIndex(x=>x.id===id); updates[`workspace/tripsPrepMap/${trip.id}/${id}`]=idx>-1?{...trip.prep[idx],_order:idx,_version:trip.prep[idx]._version||versionToken,_updatedAt:{'.sv':'timestamp'}}:null;
+          } else if (slice.startsWith('DAY_ITEM:')) {
+            const [,dayId,itemId]=slice.split(':'), day=trip.days.find(x=>x.id===dayId), idx=day?.items.findIndex(x=>x.id===itemId)??-1, item=idx>-1?day.items[idx]:null;
+            updates[`workspace/tripsDays/${trip.id}/${dayId}/items/${itemId}`]=item?{...item,_order:idx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}}:null;
+          } else if (slice.startsWith('DAY:')) {
+            const id=slice.slice(4), idx=trip.days.findIndex(x=>x.id===id);
+            if(idx>-1){const day=trip.days[idx],itemsMap={};(day.items||[]).forEach((item,itemIdx)=>{itemsMap[item.id]={...item,_order:itemIdx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};});updates[`workspace/tripsDays/${trip.id}/${id}`]={...day,items:itemsMap,_order:idx,_version:day._version||versionToken,_updatedAt:{'.sv':'timestamp'}};} else updates[`workspace/tripsDays/${trip.id}/${id}`]=null;
+          }
+        });
+        await fetchWithRetry(`${FIREBASE_BASE_URL}/.json`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(updates) }, 3, 20000);
+        const tsRes=await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json`,{method:'GET'},1,10000);
+        const serverTs=Number(await tsRes.json())||Date.now(); workspace.updatedAt=serverTs; lastCloudPullAt=serverTs; localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(serverTs));
+        persistWorkspaceLocal(); syncRetryAttempt=0; setSyncBadge('', '☁️ 雙人已同步'); return true;
       } catch (err) {
-        persistSyncState(); setSyncBadge('error','⚠️ 離線暫存'); scheduleSyncRetry(); return false;
+        slices.forEach(x=>pendingSyncSlices.add(x)); deletedTrips.forEach(x=>deletedTripIdsQueue.add(x)); persistSyncState();
+        setSyncBadge('error','⚠️ 離線暫存'); scheduleSyncRetry(); return false;
       } finally { activeSyncCount=Math.max(0,activeSyncCount-1); }
     }
 
@@ -3199,11 +3186,10 @@
     function saveWorkspace(slices = 'ALL', immediate = false, targetTripId = null) {
       localEditSeq++; workspace.updatedAt=Math.max(Date.now(),(Number(workspace.updatedAt)||0)+1);
       const arr=Array.isArray(slices)?slices:[slices], token=`${TAB_SYNC_ID}:${localEditSeq}`;
-      const queueSlice = (tripId, slice) => { const raw=`${tripId}::${slice}`; pendingSyncSlices.add(raw); pendingSliceSeq.set(raw,localEditSeq); };
-      if(arr.includes('ALL')&&!targetTripId) workspace.trips.forEach(t=>{markLocalSliceVersion(t,'ALL',token);queueSlice(t.id,'ALL');});
-      else { const tripId=targetTripId||getActiveTrip().id, trip=workspace.trips.find(t=>t.id===tripId); arr.filter(Boolean).forEach(slice=>{markLocalSliceVersion(trip,slice,token);queueSlice(tripId,slice);}); }
-      cleanupWorkspaceDuplicates(workspace); persistWorkspaceLocal(); updateTicketsNavBadge(); persistSyncState(); clearTimeout(syncDebounceTimer);
-      if(!initialPullDone){setSyncBadge('syncing','☁️ 正在取得雲端版本');return Promise.resolve(false);}
+      if(arr.includes('ALL')&&!targetTripId) workspace.trips.forEach(t=>{markLocalSliceVersion(t,'ALL',token);pendingSyncSlices.add(`${t.id}::ALL`);});
+      else { const tripId=targetTripId||getActiveTrip().id, trip=workspace.trips.find(t=>t.id===tripId); arr.filter(Boolean).forEach(slice=>{markLocalSliceVersion(trip,slice,token);pendingSyncSlices.add(`${tripId}::${slice}`);}); }
+      persistWorkspaceLocal(); updateTicketsNavBadge(); updateShoppingNavBadge(); persistSyncState(); clearTimeout(syncDebounceTimer);
+      if(!initialPullDone){setSyncBadge('syncing','☁️ 等待首次雲端讀取');return Promise.resolve(false);}
       if(immediate)return flushPendingCloudPush(); syncDebounceTimer=setTimeout(flushPendingCloudPush,350); return Promise.resolve(true);
     }
 
@@ -3211,46 +3197,41 @@
       const { skipFlush=false, preservePending=false } = options;
       if (pullInFlight) return pullInFlight;
       if (hasActiveDraft()) { setSyncBadge('error','✏️ 編輯完成後再套用雲端更新'); return false; }
-      if(!skipFlush && initialPullDone){
+      if(!skipFlush){
         await flushPendingCloudPush();
-        if(pendingSyncSlices.size||deletedTripIdsQueue.size){setSyncBadge('error','⚠️ 有未上傳修改，暫停套用雲端');return false;}
+        if(initialPullDone&&(pendingSyncSlices.size||deletedTripIdsQueue.size)){setSyncBadge('error','⚠️ 有未上傳修改，暫停套用雲端');return false;}
       }
+      if (pullInFlight) return pullInFlight;
       pullInFlight=(async()=>{
-        const seqAtStart=localEditSeq;
+        const seqAtStart=localEditSeq, localTs=Number(workspace.updatedAt)||0, previousCloudTs=lastCloudPullAt;
         const shouldPreserve=preservePending||!initialPullDone||pendingSyncSlices.size>0||deletedTripIdsQueue.size>0;
         const snapshots=shouldPreserve?capturePendingSnapshots():[], deletedIds=new Set(deletedTripIdsQueue);
         try{
-          const { node } = await fetchWorkspaceWithEtag();
-          let cloudModel=workspaceNodeToModel(node,workspace.activeTripId);
-          if(!cloudModel){
-            initialPullDone=true;
-            if(!pendingSyncSlices.size&&!deletedTripIdsQueue.size) saveWorkspace('ALL'); else setTimeout(flushPendingCloudPush,0);
-            return true;
-          }
+          const tsRes=await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json?t=${Date.now()}`,{method:'GET'},1,10000); const cloudTs=Number(await tsRes.json())||0;
+          if(!forceOverride&&initialPullDone&&cloudTs>0&&cloudTs<=lastCloudPullAt){setSyncBadge('','☁️ 雙人已同步');return true;}
+          const [metaRes,prepRes,daysRes]=await Promise.all([
+            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsMeta.json?t=${Date.now()}`,{method:'GET'},1,15000),
+            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsPrepMap.json?t=${Date.now()}`,{method:'GET'},1,15000),
+            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsDays.json?t=${Date.now()}`,{method:'GET'},1,15000)
+          ]);
+          const [tripsMeta,tripsPrepMap,tripsDays]=await Promise.all([metaRes.json(),prepRes.json(),daysRes.json()]);
           if(localEditSeq!==seqAtStart&&!shouldPreserve){setSyncBadge('error','✏️ 已保留本機編輯；稍後再套用雲端更新');return false;}
-          if(!forceOverride&&initialPullDone&&Number(cloudModel.updatedAt)>0&&Number(cloudModel.updatedAt)<=lastCloudPullAt){setSyncBadge('','☁️ 原子同步完成');return true;}
-          const currentActiveId=workspace.activeTripId, currentDayId=selectedDayId;
-          if(shouldPreserve) cloudModel=mergeSnapshotsIntoModel(cloudModel,snapshots,deletedIds);
-          const removed=cleanupWorkspaceDuplicates(cloudModel);
-          workspace=cloudModel;
-          workspace.activeTripId=workspace.trips.some(t=>t.id===currentActiveId)?currentActiveId:workspace.trips[0].id;
-          initialPullDone=true; lastCloudPullAt=Number(workspace.updatedAt)||Date.now();
-          localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(lastCloudPullAt));
-          normalizeAllTripsData(); extractInlineBase64FromWorkspace(workspace,true); persistWorkspaceLocal();
-          const active=getActiveTrip(); selectedDayId=active.days.some(d=>d.id===currentDayId)?currentDayId:pickInitialDayForTrip(active);
-          renderActiveViewOnly();
-          if(removed) {
-            try {
-              const cleanupCommit=await commitSnapshotsAtomically([],new Set());
-              workspace.updatedAt=cleanupCommit.committedAt; lastCloudPullAt=cleanupCommit.committedAt;
-              localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(lastCloudPullAt)); persistWorkspaceLocal();
-              showToast(`🧹 已從雲端清理 ${removed} 項同步造成的重複內容`);
-            } catch (cleanupError) {
-              setSyncBadge('error','⚠️ 重複內容已在本機清理，雲端稍後重試');
-              scheduleSyncRetry();
-            }
+          initialPullDone=true; lastCloudPullAt=cloudTs; localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(cloudTs));
+          if(!tripsMeta||typeof tripsMeta!=='object'){
+            workspace.updatedAt=cloudTs||localTs; persistWorkspaceLocal(); if(!pendingSyncSlices.size&&!deletedTripIdsQueue.size) saveWorkspace('ALL'); return true;
           }
-          setSyncBadge(pendingSyncSlices.size||deletedTripIdsQueue.size?'syncing':'',pendingSyncSlices.size||deletedTripIdsQueue.size?'🔄 已合併，等待原子上傳':'☁️ 原子同步完成');
+          const currentActiveId=workspace.activeTripId;
+          const rebuiltTrips=Object.values(tripsMeta).filter(Boolean).map(meta=>{
+            const prepMap=tripsPrepMap?.[meta.id]||{}, daysMap=tripsDays?.[meta.id]||{};
+            const cloudPrep=Object.values(prepMap).filter(Boolean).sort((x,y)=>(x._order??0)-(y._order??0));
+            const cloudDays=Object.values(daysMap).filter(Boolean).sort((x,y)=>(x._order??0)-(y._order??0)).map(day=>{day.items=day.items?(Array.isArray(day.items)?day.items:Object.values(day.items).filter(Boolean).sort((x,y)=>(x._order??0)-(y._order??0))):[];return day;});
+            return {...meta,standaloneTickets:Array.isArray(meta.standaloneTickets)?meta.standaloneTickets:[],quickInfo:Array.isArray(meta.quickInfo)?meta.quickInfo:deepClone(DEFAULT_QUICK_INFO),prep:cloudPrep,days:cloudDays};
+          });
+          if(!rebuiltTrips.length)return false;
+          workspace={updatedAt:cloudTs||localTs,activeTripId:rebuiltTrips.some(t=>t.id===currentActiveId)?currentActiveId:rebuiltTrips[0].id,trips:rebuiltTrips};
+          if(shouldPreserve)applyPendingSnapshots(snapshots,deletedIds,previousCloudTs);
+          normalizeAllTripsData(); extractInlineBase64FromWorkspace(workspace,true); persistWorkspaceLocal(); renderActiveViewOnly();
+          setSyncBadge(pendingSyncSlices.size||deletedTripIdsQueue.size?'syncing':'',pendingSyncSlices.size||deletedTripIdsQueue.size?'🔄 已合併，等待上傳':'☁️ 雙人已同步');
           if(pendingSyncSlices.size||deletedTripIdsQueue.size)setTimeout(flushPendingCloudPush,0);
           return true;
         }catch(err){setSyncBadge('error','⚠️ 連線異常');return false;}
@@ -3415,6 +3396,7 @@
       document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === targetId));
       document.querySelectorAll('.bottom-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === targetId));
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      persistUiState(0);
       renderActiveViewOnly();
     }
 
@@ -3426,6 +3408,7 @@
       const trip = getActiveTrip();
       $('activeTripTitle').textContent = trip.name;
       updateTicketsNavBadge();
+      updateShoppingNavBadge();
 
       if (currentTabId === 'view-itinerary') {
         renderDayNavStrip(false);
@@ -3436,9 +3419,7 @@
       } else if (currentTabId === 'view-tickets') {
         renderTicketsPage();
       } else if (currentTabId === 'view-weather') {
-        const activeDay = trip.days.find(d => d.id === selectedDayId) || trip.days[0];
-        const targetReg = activeDay?.region || selectedWeatherRegion;
-        renderWeatherPage(targetReg);
+        renderWeatherPage(selectedWeatherRegion);
       } else if (currentTabId === 'view-fx') {
         updateFxFullPage();
       }
@@ -3501,7 +3482,7 @@
         const item = trip.quickInfo[Number(btn.dataset.qiIdx)];
         if (item) copyTextWithToast(item.copyVal || item.body, `已複製：${item.title}`);
       } else if (act === 'add') {
-        trip.quickInfo.push({ id: makeUniqueId('qi'), title: '📝 自訂備忘資料', copyVal: '', body: '' });
+        trip.quickInfo.push({ id: 'qi-' + Date.now(), title: '📝 自訂備忘資料', copyVal: '', body: '' });
         renderQuickInfoModal();
       } else if (act === 'save') {
         trip.quickInfo.forEach((item, idx) => {
@@ -3551,7 +3532,7 @@
       const b64 = await compressImageToDataUrl(fileInput.files[0], true);
       if (b64) {
         const imgRef = storeImageAsset(b64, true);
-        getActiveTrip().standaloneTickets.unshift({ id: makeUniqueId('tk'), label, data: imgRef, used: false });
+        getActiveTrip().standaloneTickets.unshift({ id: 'tk-' + Date.now(), label, data: imgRef, used: false });
         saveWorkspace('META_TICKETS');
         $('addTicketModal').classList.remove('open');
         renderTicketsPage();
@@ -3582,6 +3563,12 @@
       if (navBadge) navBadge.textContent = unusedCount > 0 ? `(${unusedCount})` : '';
       const topBadge = $('ticketsTotalBadge');
       if (topBadge) topBadge.textContent = `共 ${all.length} 張（${unusedCount} 張未使用）`;
+    }
+
+    function updateShoppingNavBadge() {
+      const total = getActiveTrip()?.prep?.length || 0;
+      const navBadge = $('navShoppingCount');
+      if (navBadge) navBadge.textContent = total > 0 ? `(${total})` : '';
     }
 
     $('ticketFilterSelect')?.addEventListener('change', (e) => {
@@ -3767,6 +3754,31 @@
     const dayNavStripEl = $('dayNavStrip');
     const dayNavWrapperEl = $('dayNavWrapper');
     const dayScrollHintEl = $('dayScrollHint');
+    let dayStripPointer = null;
+    let suppressDayClickUntil = 0;
+
+    dayNavStripEl.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dayStripPointer = { id:e.pointerId, startX:e.clientX, startScroll:dayNavStripEl.scrollLeft, moved:false };
+      dayNavStripEl.setPointerCapture?.(e.pointerId);
+      dayNavStripEl.classList.add('dragging');
+    });
+    dayNavStripEl.addEventListener('pointermove', (e) => {
+      if (!dayStripPointer || e.pointerId !== dayStripPointer.id) return;
+      const delta = e.clientX - dayStripPointer.startX;
+      if (Math.abs(delta) > 4) dayStripPointer.moved = true;
+      if (dayStripPointer.moved) { e.preventDefault(); dayNavStripEl.scrollLeft = dayStripPointer.startScroll - delta; }
+    });
+    const finishDayStripDrag = (e) => {
+      if (!dayStripPointer || e.pointerId !== dayStripPointer.id) return;
+      if (dayStripPointer.moved) suppressDayClickUntil = Date.now() + 250;
+      try { dayNavStripEl.releasePointerCapture?.(e.pointerId); } catch (err) {}
+      dayStripPointer = null;
+      dayNavStripEl.classList.remove('dragging');
+      updateDayScrollHint();
+    };
+    dayNavStripEl.addEventListener('pointerup', finishDayStripDrag);
+    dayNavStripEl.addEventListener('pointercancel', finishDayStripDrag);
 
     function updateDayScrollHint() {
       const maxScroll = dayNavStripEl.scrollWidth - dayNavStripEl.clientWidth;
@@ -3857,11 +3869,13 @@
     }
 
     dayNavStripEl.addEventListener('click', (e) => {
+      if (Date.now() < suppressDayClickUntil) { e.preventDefault(); e.stopPropagation(); return; }
       const card = e.target.closest('.day-pill-card');
       if (!card) return;
       discardUnsavedDrafts();
       const trip = getActiveTrip();
       selectedDayId = card.dataset.day;
+      persistUiState();
       dayTagFilter = 'ALL';
       renderDayNavStrip(false);
       renderSingleDayItinerary();
@@ -3907,7 +3921,7 @@
               <option value="tokyo" ${day.region === 'tokyo' ? 'selected' : ''}>🇯🇵 東京</option>
               <option value="osaka" ${day.region === 'osaka' ? 'selected' : ''}>🇯🇵 大阪</option>
               <option value="seoul" ${day.region === 'seoul' ? 'selected' : ''}>🇰🇷 首爾</option>
-              <option value="hongkong" ${day.region === 'hongkong' ? 'selected' : ''}>🇭🇰 香港</option>
+              <option value="jeju" ${day.region === 'jeju' ? 'selected' : ''}>🇰🇷 濟州</option>
             </select>
             <button type="button" class="btn-cancel" data-it-action="cancel-header">取消</button>
             <button type="button" class="btn-confirm" data-it-action="save-header">確定</button>
@@ -4120,8 +4134,8 @@
       } else if (action === 'add-spot') {
         discardUnsavedDrafts();
         dayTagFilter = 'ALL';
-        const newId = makeUniqueId('sp');
-        day.items.push({ id: newId, _operationId:newId, _createdAt:Date.now(), startTime: '12:00', endTime: '15:00', tag: '景點', reserved: false, title: '', mapQuery: '', mapCode: '', note: '', done: false, img: '', qrs: [], isNew: true });
+        const newId = 'sp-' + Date.now();
+        day.items.push({ id: newId, startTime: '12:00', endTime: '15:00', tag: '景點', reserved: false, title: '', mapQuery: '', mapCode: '', note: '', done: false, img: '', qrs: [], isNew: true });
         tempSpotImgDraft[newId] = '';
         tempQrDrafts[newId] = [];
         editingSpotId = newId;
@@ -4157,7 +4171,7 @@
         fileInput.value = '';
         if (labelInput) labelInput.value = '';
         if (b64) {
-          (tempQrDrafts[spot.id] ||= []).push({ id:makeUniqueId('qr'), label, data:storeImageAsset(b64,true), used:false });
+          (tempQrDrafts[spot.id] ||= []).push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label, data:storeImageAsset(b64,true), used:false });
           renderSingleDayItinerary();
           showToast('✅ 已加入 QR Code');
         } else showToast('⚠️ 圖片格式不支援或處理失敗');
@@ -4184,7 +4198,7 @@
         const pendingQrLabel = $(`new-qr-label-${spot.id}`)?.value.trim() || '';
         if (pendingQrInput?.files?.[0]) {
           const qrB64 = await compressImageToDataUrl(pendingQrInput.files[0], true);
-          if (qrB64) spot.qrs.push({ id:makeUniqueId('qr'), label:pendingQrLabel, data:storeImageAsset(qrB64,true), used:false }); else showToast('⚠️ QR 圖片處理失敗，其他行程內容仍已儲存');
+          if (qrB64) spot.qrs.push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label:pendingQrLabel, data:storeImageAsset(qrB64,true), used:false }); else showToast('⚠️ QR 圖片處理失敗，其他行程內容仍已儲存');
         }
 
         delete tempSpotImgDraft[spot.id];
@@ -4401,17 +4415,32 @@
       return true;
     }
 
+    function getSortedShoppingItems(items) {
+      return (items || []).map((item, originalIndex) => ({ item, originalIndex }))
+        .sort((a, b) => {
+          const statusDiff = Number(Boolean(a.item.done)) - Number(Boolean(b.item.done));
+          if (statusDiff) return statusDiff;
+          const orderA = Number.isFinite(Number(a.item._order)) ? Number(a.item._order) : a.originalIndex;
+          const orderB = Number.isFinite(Number(b.item._order)) ? Number(b.item._order) : b.originalIndex;
+          return orderA - orderB || a.originalIndex - b.originalIndex;
+        })
+        .map(entry => entry.item);
+    }
+
     function renderPrepList() {
       const trip = getActiveTrip();
       const container = $('prepList');
       const formSnapshot = captureFormState(container);
       renderShopFilterPills();
       updateShoppingBudgetSummary();
+      updateShoppingNavBadge();
 
       let visibleCount = 0;
-      const visiblePrepIds = trip.prep.filter(item => editingPrepId === item.id || matchesShopFilter(item)).map(item => item.id);
+      const orderedPrep = getSortedShoppingItems(trip.prep);
+      const visiblePrepIds = orderedPrep.filter(item => editingPrepId === item.id || matchesShopFilter(item)).map(item => item.id);
 
-      patchContainerHtml(container, trip.prep.map((item, idx) => {
+      patchContainerHtml(container, orderedPrep.map((item) => {
+        const idx = trip.prep.findIndex(entry => entry.id === item.id);
         if (editingPrepId !== item.id && !matchesShopFilter(item)) return '';
         visibleCount++;
         if (editingPrepId === item.id) {
@@ -4541,6 +4570,7 @@
         const validUrl = normalizeUrl(item.url);
         const linkedDayObj = item.linkedDayId ? trip.days.find(d => d.id === item.linkedDayId) : null;
         const taxCoObj = item.taxCompany ? TAX_COMPANIES.find(tc => tc.id === item.taxCompany) : null;
+        const sameStatusVisibleIds = visiblePrepIds.filter(visibleId => Boolean(trip.prep.find(p => p.id === visibleId)?.done) === Boolean(item.done));
 
         let priceHtml = '';
         if (grossPrice > 0) {
@@ -4590,8 +4620,8 @@
                 <div class="card-actions">
                   <div>${item.qrs.length ? `<button type="button" class="qr-trigger-btn" data-prep-action="view-qrs">📱 QR Code (${item.qrs.length})</button>` : ''}</div>
                   <div style="display:flex; gap:5px; align-items:center;">
-                    <button type="button" class="mini-btn" ${visiblePrepIds.indexOf(item.id) <= 0 ? 'disabled' : ''} data-prep-action="move-up">↑</button>
-                    <button type="button" class="mini-btn" ${visiblePrepIds.indexOf(item.id) >= visiblePrepIds.length - 1 ? 'disabled' : ''} data-prep-action="move-down">↓</button>
+                    <button type="button" class="mini-btn" ${sameStatusVisibleIds.indexOf(item.id) <= 0 ? 'disabled' : ''} data-prep-action="move-up">↑</button>
+                    <button type="button" class="mini-btn" ${sameStatusVisibleIds.indexOf(item.id) >= sameStatusVisibleIds.length - 1 ? 'disabled' : ''} data-prep-action="move-down">↓</button>
                     <button type="button" class="mini-btn" data-prep-action="edit">編輯</button>
                     <button type="button" class="mini-btn del" data-prep-action="delete">刪除</button>
                   </div>
@@ -4668,7 +4698,7 @@
         fileInput.value = '';
         if (labelInput) labelInput.value = '';
         if (b64) {
-          (tempPrepQrDrafts[id] ||= []).push({ id:makeUniqueId('qr'), label, data:storeImageAsset(b64,true), used:false });
+          (tempPrepQrDrafts[id] ||= []).push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label, data:storeImageAsset(b64,true), used:false });
           renderPrepList();
           showToast('✅ 已加入 QR Code');
         } else showToast('⚠️ 圖片格式不支援或處理失敗');
@@ -4697,7 +4727,7 @@
         const extraImgs = await compressFilesSequential(pendingImgFiles, false);
         const extraQr = pendingQrFile ? await compressImageToDataUrl(pendingQrFile, true) : null;
         extraImgs.filter(Boolean).forEach(data => nextItem.imgs.push(storeImageAsset(data, true)));
-        if (extraQr) nextItem.qrs.push({ id:makeUniqueId('qr'), label:pendingQrLabel, data:storeImageAsset(extraQr,true), used:false });
+        if (extraQr) nextItem.qrs.push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label:pendingQrLabel, data:storeImageAsset(extraQr,true), used:false });
 
         Object.assign(item,nextItem); delete item.img; delete item.isNew;
         trip.prep.forEach((entry,i)=>entry._order=i);
@@ -4709,7 +4739,7 @@
       } else if (action === 'view-qrs') {
         openQrViewerModal(item.title, item.qrs);
       } else if (action === 'move-up' || action === 'move-down') {
-        const visibleIds = trip.prep.filter(matchesShopFilter).map(x=>x.id);
+        const visibleIds = getSortedShoppingItems(trip.prep).filter(x=>matchesShopFilter(x) && Boolean(x.done)===Boolean(item.done)).map(x=>x.id);
         const vi=visibleIds.indexOf(id), ti=vi+(action==='move-up'?-1:1);
         if(ti>=0 && ti<visibleIds.length){ const a=trip.prep.findIndex(x=>x.id===id), b=trip.prep.findIndex(x=>x.id===visibleIds[ti]); [trip.prep[a],trip.prep[b]]=[trip.prep[b],trip.prep[a]]; trip.prep.forEach((p,i)=>p._order=i); saveWorkspace(trip.prep.map(p=>`PREP_ITEM:${p.id}`)); renderPrepList(); }
       } else if (action === 'delete') {
@@ -4762,8 +4792,8 @@
       discardUnsavedDrafts();
       shopFilterMode = 'ALL';
       renderShopFilterPills();
-      const newId = makeUniqueId('p');
-      getActiveTrip().prep.unshift({ id: newId, _operationId:newId, _createdAt:Date.now(), category: '手信', currency: 'JPY', price: '', taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: getTodayIsoString(), linkedDayId: '', url: '', title: '', note: '', done: false, imgs: [], qrs: [], _order: 0, isNew: true });
+      const newId = 'p-' + Date.now();
+      getActiveTrip().prep.unshift({ id: newId, category: '手信', currency: 'JPY', price: '', taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: getTodayIsoString(), linkedDayId: '', url: '', title: '', note: '', done: false, imgs: [], qrs: [], _order: 0, isNew: true });
       tempPrepImgDrafts[newId] = [];
       tempPrepQrDrafts[newId] = [];
       editingPrepId = newId;
@@ -4783,9 +4813,12 @@
       discardUnsavedDrafts();
       await flushPendingCloudPush();
       workspace.activeTripId = btn.dataset.tripId;
-      selectedDayId = pickInitialDayForTrip(getActiveTrip());
+      const nextTrip = getActiveTrip();
+      const savedDay = savedUiState.dayByTrip?.[nextTrip.id];
+      selectedDayId = nextTrip.days.some(d => d.id === savedDay) ? savedDay : pickInitialDayForTrip(nextTrip);
       persistWorkspaceLocal();
       localStorage.setItem(STORAGE_KEY_ACTIVE_TRIP, workspace.activeTripId);
+      persistUiState(0);
       renderTripTabs();
       renderActiveViewOnly();
     });
@@ -4798,17 +4831,13 @@
       const count = Math.max(1, Math.min(21, parseInt($('newTripDaysCount').value, 10) || 5));
       const cityLabel = CITY_COORDS[region]?.short || '目的地';
 
-      const newDays = Array.from({ length: count }, (_, i) => {
-        const dayId = makeUniqueId('day'), spotId = makeUniqueId('sp'), createdAt = Date.now();
-        return {
-          id:dayId, _operationId:dayId, _createdAt:createdAt, badge: `DAY ${i + 1}`, isoDate: '', date: `第 ${i + 1} 天`, shortDate: `Day ${i + 1}`, city: cityLabel, region,
-          items: [{ id:spotId, _operationId:spotId, _createdAt:createdAt, startTime: '10:00', endTime: '12:00', tag: '景點', reserved: false, title: `${cityLabel} 行程待規劃`, mapQuery: cityLabel, mapCode: '', note: '點擊「編輯」輸入詳細時間與地點。', done: false, img: '', qrs: [] }]
-        };
-      });
+      const newDays = Array.from({ length: count }, (_, i) => ({
+        id: `d-${Date.now()}-${i}`, badge: `DAY ${i + 1}`, isoDate: '', date: `第 ${i + 1} 天`, shortDate: `Day ${i + 1}`, city: cityLabel, region,
+        items: [{ id: `sp-${Date.now()}-${i}`, startTime: '10:00', endTime: '12:00', tag: '景點', reserved: false, title: `${cityLabel} 行程待規劃`, mapQuery: cityLabel, mapCode: '', note: '點擊「編輯」輸入詳細時間與地點。', done: false, img: '', qrs: [] }]
+      }));
 
-      const newTripId = makeUniqueId('trip');
       const newTrip = {
-        id:newTripId, _operationId:newTripId, _createdAt:Date.now(), name, defaultRegion: region, rates: { JPY: 0.052, KRW: 0.0059 },
+        id: 'trip-' + Date.now(), name, defaultRegion: region, rates: { JPY: 0.052, KRW: 0.0059 },
         quickInfo: deepClone(DEFAULT_QUICK_INFO), standaloneTickets: [], prep: [], days: newDays
       };
       discardUnsavedDrafts();
@@ -4816,6 +4845,7 @@
       workspace.trips.push(newTrip);
       workspace.activeTripId = newTrip.id;
       selectedDayId = newTrip.days[0].id;
+      persistUiState(0);
       saveWorkspace('ALL', true, newTrip.id);
       $('newTripModal').classList.remove('open');
       renderTripTabs();
@@ -4831,7 +4861,7 @@
       if(workspace.trips.length<=1) return showToast('⚠️ 至少需要保留一個旅程分頁');
       discardUnsavedDrafts(); const trip=getActiveTrip();
       if(await showAppDialog({title:'刪除旅程',message:`確定要刪除「${trip.name}」分頁嗎？`,confirmText:'刪除'})){
-        const delId=trip.id; deletedTripIdsQueue.add(delId); workspace.trips=workspace.trips.filter(t=>t.id!==delId); workspace.activeTripId=workspace.trips[0].id; selectedDayId=pickInitialDayForTrip(workspace.trips[0]); saveWorkspace([],true); renderTripTabs(); renderActiveViewOnly();
+        const delId=trip.id; deletedTripIdsQueue.add(delId); workspace.trips=workspace.trips.filter(t=>t.id!==delId); workspace.activeTripId=workspace.trips[0].id; selectedDayId=pickInitialDayForTrip(workspace.trips[0]); persistUiState(0); saveWorkspace([],true); renderTripTabs(); renderActiveViewOnly();
       }
     };
 
@@ -4840,10 +4870,10 @@
       const trip = getActiveTrip();
       const nextNum = trip.days.length + 1;
       const lastRegion = trip.days[trip.days.length - 1]?.region || trip.defaultRegion || 'fukuoka';
-      const newDayId = makeUniqueId('day');
-      const newDay = { id:newDayId, _operationId:newDayId, _createdAt:Date.now(), badge: `DAY ${nextNum}`, isoDate: '', date: `第 ${nextNum} 天`, shortDate: `Day ${nextNum}`, city: CITY_COORDS[lastRegion]?.short || '目的地', region: lastRegion, items: [] };
+      const newDay = { id: 'day-' + Date.now(), badge: `DAY ${nextNum}`, isoDate: '', date: `第 ${nextNum} 天`, shortDate: `Day ${nextNum}`, city: CITY_COORDS[lastRegion]?.short || '目的地', region: lastRegion, items: [] };
       trip.days.push(newDay);
       selectedDayId = newDay.id;
+      persistUiState(0);
       saveWorkspace(`DAY:${newDay.id}`);
       switchBottomTab('view-itinerary');
     };
@@ -4857,6 +4887,7 @@
         trip.days.forEach((d,i)=>{ d.badge=`DAY ${i+1}`; if(/^第\s*\d+\s*天$/.test(d.date||''))d.date=`第 ${i+1} 天`; if(/^Day\s*\d+$/i.test(d.shortDate||''))d.shortDate=`Day ${i+1}`; });
         trip.prep.forEach(item=>{if(item.linkedDayId===day.id){item.linkedDayId='';affectedPrep.push(`PREP_ITEM:${item.id}`);}});
         selectedDayId=trip.days[Math.min(oldIndex,trip.days.length-1)].id;
+        persistUiState();
         saveWorkspace([`DAY:${day.id}`,...trip.days.map(d=>`DAY:${d.id}`),...affectedPrep]); renderDayNavStrip(false); renderSingleDayItinerary();
       }
     };
@@ -4969,7 +5000,7 @@
         for(const [k,v] of Object.entries(parsed.images||{})){ if(IMAGE_ID_RE.test(k)&&SAFE_DATA_IMAGE_RE.test(v)){ validImages[k]=v; rememberImage(k,v); await putImageToIDB(k,v); pendingImageUploads.add(k); } }
         persistImageUploadQueue(); workspace=importedWs; normalizeAllTripsData(); extractInlineBase64FromWorkspace(workspace,true);
         const newIds=new Set(workspace.trips.map(t=>t.id)); oldIds.forEach(id=>{if(!newIds.has(id))deletedTripIdsQueue.add(id);});
-        selectedDayId=pickInitialDayForTrip(getActiveTrip()); saveWorkspace('ALL',true); await flushImageUploadQueue(); renderActiveViewOnly(); showToast(`✅ 備份已匯入；${Object.keys(validImages).length} 張圖片已排入雲端同步`);
+        selectedDayId=pickInitialDayForTrip(getActiveTrip()); persistUiState(0); saveWorkspace('ALL',true); await flushImageUploadQueue(); renderActiveViewOnly(); showToast(`✅ 備份已匯入；${Object.keys(validImages).length} 張圖片已排入雲端同步`);
       }catch(err){showToast('⚠️ 讀取備份檔案失敗');} };
       reader.onerror=()=>showToast('⚠️ 讀取備份檔案失敗'); reader.readAsText(file);
     };
@@ -4988,7 +5019,7 @@
     $('resetDataBtn').onclick = async () => {
       discardUnsavedDrafts();
       if(await showAppDialog({title:'重設預設行程',message:'確定重設回預設的「福岡・釜山 9日冬季之旅」？此動作會覆蓋雲端資料。',confirmText:'重設'})){
-        const oldIds=new Set((workspace.trips||[]).map(t=>t.id)); workspace={updatedAt:Date.now(),activeTripId:INITIAL_TRIPS[0].id,trips:deepClone(INITIAL_TRIPS)}; oldIds.forEach(id=>{if(id!==INITIAL_TRIPS[0].id)deletedTripIdsQueue.add(id);}); normalizeAllTripsData(); selectedDayId=pickInitialDayForTrip(getActiveTrip()); saveWorkspace('ALL',true); renderActiveViewOnly(); showToast('已重設回預設行程');
+        const oldIds=new Set((workspace.trips||[]).map(t=>t.id)); workspace={updatedAt:Date.now(),activeTripId:INITIAL_TRIPS[0].id,trips:deepClone(INITIAL_TRIPS)}; oldIds.forEach(id=>{if(id!==INITIAL_TRIPS[0].id)deletedTripIdsQueue.add(id);}); normalizeAllTripsData(); selectedDayId=pickInitialDayForTrip(getActiveTrip()); persistUiState(0); saveWorkspace('ALL',true); renderActiveViewOnly(); showToast('已重設回預設行程');
       }
     };
 
@@ -5004,6 +5035,14 @@
       }catch(err){}
     });
 
+    let uiScrollSaveTimer = null;
+    window.addEventListener('scroll', () => {
+      clearTimeout(uiScrollSaveTimer);
+      uiScrollSaveTimer = setTimeout(() => persistUiState(), 120);
+    }, { passive:true });
+    window.addEventListener('pagehide', () => persistUiState());
+    window.addEventListener('beforeunload', () => persistUiState());
+
     // ================= 15. Instant First Paint Boot =================
     (async function boot() {
       normalizeAllTripsData();
@@ -5013,16 +5052,21 @@
       renderWeatherCityButtons();
       initShopFilterDropdown();
       const firstTrip = getActiveTrip();
-      selectedDayId = pickInitialDayForTrip(firstTrip);
-      renderDayNavStrip(true);
-      renderSingleDayItinerary();
+      const savedDay = savedUiState.dayByTrip?.[firstTrip.id];
+      selectedDayId = firstTrip.days.some(d => d.id === savedDay) ? savedDay : pickInitialDayForTrip(firstTrip);
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === currentTabId));
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === currentTabId));
+      renderActiveViewOnly();
       updateTicketsNavBadge();
+      updateShoppingNavBadge();
 
       const firstDay = firstTrip.days.find(d => d.id === selectedDayId) || firstTrip.days[0];
-      if (firstDay) {
+      if (firstDay && currentTabId === 'view-itinerary') {
         const firstSpot = firstDay.items.find(s => !s.done) || firstDay.items[0];
         if (firstSpot) focusMap(firstSpot.mapQuery || firstSpot.title, firstSpot.title, `${firstDay.date} ｜ ${formatSpotTime(firstSpot)}`, firstDay.region);
       }
+
+      requestAnimationFrame(() => window.scrollTo({ top: Number(savedUiState.scrollY) || 0, behavior:'auto' }));
 
       await hydrateVaultFromIDB();
       const hadInline = extractInlineBase64FromWorkspace(workspace, true);
@@ -5031,6 +5075,8 @@
 
       const initialPulled = await pullWorkspaceFromCloud(false);
       if (initialPulled) { await migrateLegacyCloudImages(); flushPendingCloudPush(); }
+      requestAnimationFrame(() => window.scrollTo({ top: Number(savedUiState.scrollY) || 0, behavior:'auto' }));
+      persistUiState();
     })();
   </script>
 </body>
