@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BMjwTwTMAlNB0jD10iD85PSqKkAboNSbvL4NmR8spio='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pRXAYRDO+opDVIzi6NPhR8qAhUHxTVMcxrMW1MSl5i4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F9F8F6" />
@@ -379,7 +379,6 @@
       scrollbar-width: none;
     }
     .day-nav-strip::-webkit-scrollbar { display: none; }
-      @media (hover: hover) and (pointer: fine) { .day-nav-strip { cursor: grab; } .day-nav-strip.is-dragging { cursor: grabbing; user-select: none; } .day-nav-strip.is-dragging .day-pill-card { pointer-events: none; } }
 
     .day-pill-card {
       flex: 0 0 auto;
@@ -1537,11 +1536,7 @@
       .map-frame-wrap { height: 240px; }
     }
     @media (max-width: 600px) {
-        .prep-item .multi-img-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
-        .prep-item .multi-img-grid img { height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
-        .prep-item .multi-img-grid.single-large { grid-template-columns: minmax(0, 200px); }
-        .prep-item .multi-img-grid.single-large img { width: 100%; max-height: none; aspect-ratio: 4 / 3; object-fit: cover; }
-        .edit-grid-2col { grid-template-columns: minmax(0, 1fr); }
+      .edit-grid-2col { grid-template-columns: minmax(0, 1fr); }
       .edit-input, .edit-select, .edit-textarea {
         width: 100%;
         max-width: 100%;
@@ -1552,117 +1547,12 @@
         appearance: none;
       }
     }
-        /* ================= 統一按鈕設計系統（全站） ================= */
-      :root {
-        --btn-radius: 999px;
-        --btn-font: 12.5px;
-        --btn-neutral-top: #FFFFFF; --btn-neutral-bottom: #F3EEE7; --btn-neutral-border: #DDD4C8; --btn-neutral-fg: #3A3631;
-        --btn-accent-top: #C9603F; --btn-accent-bottom: #A8442B; --btn-accent-border: #95391F;
-        --btn-soft-top: #FFF6F1; --btn-soft-bottom: #F8DFD5; --btn-soft-border: #E7A28E;
-        --btn-shadow: 0 2px 6px rgba(70, 50, 35, .12), inset 0 1px 0 rgba(255,255,255,.7);
-        --btn-shadow-hover: 0 5px 12px rgba(70, 50, 35, .18), inset 0 1px 0 rgba(255,255,255,.75);
-        --btn-shadow-press: 0 1px 2px rgba(70, 50, 35, .16), inset 0 1px 3px rgba(0,0,0,.12);
-      }
-      body.dark-mode {
-        --btn-neutral-top: #3A3833; --btn-neutral-bottom: #2C2A26; --btn-neutral-border: #4A4740; --btn-neutral-fg: #ECEAE5;
-        --btn-accent-top: #E2856A; --btn-accent-bottom: #C4654A; --btn-accent-border: #B05A41;
-        --btn-soft-top: #4A3129; --btn-soft-bottom: #3A261F; --btn-soft-border: #8A5443;
-        --btn-shadow: 0 2px 6px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
-        --btn-shadow-hover: 0 5px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
-        --btn-shadow-press: 0 1px 2px rgba(0,0,0,.4), inset 0 1px 3px rgba(0,0,0,.35);
-      }
-      .info-trigger-btn, .sync-badge, .settings-trigger-btn, .trip-tab, .icon-btn, .add-btn, .filter-chip,
-      .map-trigger-btn, .naver-ext-btn, .uber-ext-btn, .driver-card-btn, .qr-trigger-btn, .mini-btn,
-      .ext-url-btn, .tax-co-btn, .ticket-used-btn, .btn-confirm, .btn-cancel, .qr-add-full-btn,
-      .external-map-link, .fx-rate-icon-btn, .spot-mapcode-pill, .toast-undo-btn {
-        --b-top: var(--btn-neutral-top); --b-bottom: var(--btn-neutral-bottom); --b-border: var(--btn-neutral-border); --b-fg: var(--btn-neutral-fg);
-        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-        min-height: 34px; padding: 7px 13px;
-        border-radius: var(--btn-radius);
-        border: 1px solid var(--b-border);
-        background: linear-gradient(180deg, var(--b-top), var(--b-bottom));
-        color: var(--b-fg);
-        box-shadow: var(--btn-shadow);
-        font-family: inherit; font-size: var(--btn-font); font-weight: 750; line-height: 1.1;
-        text-decoration: none; white-space: nowrap; cursor: pointer;
-        transition: transform .15s ease, box-shadow .15s ease, filter .15s ease, background .15s ease;
-        -webkit-user-select: none; user-select: none;
-      }
-      .info-trigger-btn:hover, .settings-trigger-btn:hover, .trip-tab:hover, .icon-btn:hover, .add-btn:hover, .filter-chip:hover,
-      .map-trigger-btn:hover, .naver-ext-btn:hover, .uber-ext-btn:hover, .driver-card-btn:hover, .qr-trigger-btn:hover, .mini-btn:not(:disabled):hover,
-      .ext-url-btn:hover, .tax-co-btn:hover, .ticket-used-btn:hover, .btn-confirm:hover, .btn-cancel:hover, .qr-add-full-btn:hover,
-      .external-map-link:hover, .fx-rate-icon-btn:hover, .spot-mapcode-pill:hover, .sync-badge:hover, .toast-undo-btn:hover {
-        transform: translateY(-1px); box-shadow: var(--btn-shadow-hover); filter: saturate(1.06);
-      }
-      .info-trigger-btn:active, .settings-trigger-btn:active, .trip-tab:active, .icon-btn:active, .add-btn:active, .filter-chip:active,
-      .map-trigger-btn:active, .naver-ext-btn:active, .uber-ext-btn:active, .driver-card-btn:active, .qr-trigger-btn:active, .mini-btn:not(:disabled):active,
-      .ext-url-btn:active, .tax-co-btn:active, .ticket-used-btn:active, .btn-confirm:active, .btn-cancel:active, .qr-add-full-btn:active,
-      .external-map-link:active, .fx-rate-icon-btn:active, .spot-mapcode-pill:active, .sync-badge:active, .toast-undo-btn:active {
-        transform: translateY(1px); box-shadow: var(--btn-shadow-press);
-      }
-      :is(.info-trigger-btn, .sync-badge, .settings-trigger-btn, .trip-tab, .icon-btn, .add-btn, .filter-chip, .map-trigger-btn, .naver-ext-btn, .uber-ext-btn, .driver-card-btn, .qr-trigger-btn, .mini-btn, .ext-url-btn, .tax-co-btn, .ticket-used-btn, .btn-confirm, .btn-cancel, .qr-add-full-btn, .external-map-link, .fx-rate-icon-btn, .spot-mapcode-pill, .toast-undo-btn):focus-visible {
-        outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px;
-      }
-      .add-btn, .btn-confirm, .toast-undo-btn, .settings-trigger-btn.open, .trip-tab.active, .filter-chip.active {
-        --b-top: var(--btn-accent-top); --b-bottom: var(--btn-accent-bottom); --b-border: var(--btn-accent-border); --b-fg: #FFFFFF;
-        box-shadow: 0 3px 10px rgba(184,77,50,.28), inset 0 1px 0 rgba(255,255,255,.25);
-      }
-      .map-trigger-btn, .icon-btn.accent-outline, .qr-add-full-btn, .ext-url-btn {
-        --b-top: var(--btn-soft-top); --b-bottom: var(--btn-soft-bottom); --b-border: var(--btn-soft-border); --b-fg: var(--accent);
-      }
-      .naver-ext-btn, .external-map-link.naver { --b-top: #F0FFF6; --b-bottom: #D3F4E1; --b-border: #75C999; --b-fg: #006B31; }
-      .uber-ext-btn, .external-map-link.uber { --b-top: #3A3A3A; --b-bottom: #111111; --b-border: #000000; --b-fg: #FFFFFF; }
-      .qr-trigger-btn, .tax-co-btn { --b-top: #F4FAFF; --b-bottom: #DCEDFF; --b-border: #8DB9E8; --b-fg: #245B9B; }
-      .ticket-used-btn.is-used { --b-top: #3E9B6B; --b-bottom: #2A7A50; --b-border: #236A45; --b-fg: #FFFFFF; }
-      .sync-badge { --b-fg: #2F855A; }
-      .sync-badge.syncing { --b-fg: #7A4D00; }
-      .sync-badge.error { --b-fg: #B42318; }
-      body.dark-mode .naver-ext-btn, body.dark-mode .external-map-link.naver { --b-top: #15492D; --b-bottom: #0D331F; --b-border: #348C58; --b-fg: #A4F0C2; background: linear-gradient(180deg, var(--b-top), var(--b-bottom)); color: var(--b-fg); border-color: var(--b-border); }
-      body.dark-mode .qr-trigger-btn, body.dark-mode .tax-co-btn { --b-top: #26405F; --b-bottom: #1B304A; --b-border: #537DAA; --b-fg: #B8D9FF; }
-      body.dark-mode .sync-badge.syncing { --b-fg: #F6E05E; }
-      body.dark-mode .sync-badge.error { --b-fg: #FC8181; }
-      .mini-btn { min-height: 30px; padding: 5px 11px; font-size: 12px; }
-      .mini-btn:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
-      .mini-btn.del { --b-fg: #B42318; }
-      .mini-btn.del:hover { --b-top: #FFF1EF; --b-bottom: #FBDAD5; --b-border: #E59C92; }
-      body.dark-mode .mini-btn.del { --b-fg: #FC8181; }
-      body.dark-mode .mini-btn.del:hover { --b-top: #4A2522; --b-bottom: #3A1B19; --b-border: #9A4A43; }
-      .btn-confirm, .btn-cancel { min-height: 40px; padding: 9px 18px; font-size: 14px; }
-      .ticket-used-btn, .qr-add-full-btn, .external-map-link { width: 100%; min-height: 40px; font-size: 13px; }
-      .fx-rate-icon-btn { width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 12px; }
-      .spot-mapcode-pill { min-height: 28px; padding: 4px 10px; font-size: 11.5px; margin-bottom: 6px; }
-      .toast-undo-btn { min-height: 26px; padding: 3px 11px; font-size: 12px; }
-      .weather-city-selector .filter-chip { width: 100%; min-height: 40px; }
-      .day-header .mini-btn { min-height: 28px; }
-    
-      /* ================= 精簡按鈕尺寸（避免換行） ================= */
-      .info-trigger-btn, .sync-badge, .settings-trigger-btn, .trip-tab, .icon-btn, .add-btn, .filter-chip,
-      .map-trigger-btn, .naver-ext-btn, .uber-ext-btn, .driver-card-btn, .qr-trigger-btn, .mini-btn,
-      .ext-url-btn, .tax-co-btn, .spot-mapcode-pill {
-        min-height: 28px; padding: 4px 10px; font-size: 12px; gap: 4px;
-      }
-      .mini-btn { min-height: 26px; padding: 3px 9px; font-size: 11.5px; }
-      .naver-n-badge { width: 14px; height: 14px; font-size: 9.5px; }
-      .action-btns-left { gap: 4px; }
-      .spot-footer { gap: 5px; }
-      .topbar-actions-bar { gap: 5px; }
-      .btn-confirm, .btn-cancel { min-height: 36px; padding: 7px 15px; font-size: 13.5px; }
-      .ticket-used-btn, .qr-add-full-btn, .external-map-link { min-height: 36px; font-size: 12.5px; }
-      .weather-city-selector .filter-chip { min-height: 36px; font-size: 12.5px; }
-      .day-header-stack { flex-direction: column; align-items: stretch; gap: 8px; }
-      .day-header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
-      @media (max-width: 380px) {
-        .map-trigger-btn, .naver-ext-btn, .uber-ext-btn, .driver-card-btn, .qr-trigger-btn { padding: 4px 8px; font-size: 11.5px; }
-        .info-trigger-btn, .sync-badge, .settings-trigger-btn { padding: 4px 8px; font-size: 11.5px; }
-      }
-    
-      /* ================= 電腦版購物清單圖片：固定縮圖尺寸，點擊放大 ================= */
-      @media (min-width: 601px) {
-        .prep-item .multi-img-grid,
-        .prep-item .multi-img-grid.single-large { grid-template-columns: repeat(auto-fill, 160px); gap: 8px; }
-        .prep-item .multi-img-grid img,
-        .prep-item .multi-img-grid.single-large img { width: 160px; height: 120px; max-height: none; object-fit: cover; cursor: zoom-in; }
-      }
+  
+        /* ================= 電腦版購物清單：分帳小計對齊上方兩欄 ================= */
+        @media (min-width: 601px) {
+          .budget-summary-card .budget-breakdown-row { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+          .budget-summary-card .budget-breakdown-row > span { padding: 0 10px; }
+        }
     </style>
 </head>
 <body>
@@ -1676,11 +1566,11 @@
     <div class="topbar-inner">
       <div class="topbar-title-area">
         <span style="font-size:17px; flex-shrink:0;">✈️</span>
-        <h1 class="topbar-title" id="activeTripTitle">福岡・釜山 9日冬季之旅 (12/25–1/2)</h1>
+        <h1 class="topbar-title" id="activeTripTitle">福岡・釜山 9日冬季之旅</h1>
       </div>
       <div class="topbar-actions-bar">
+        <button type="button" class="info-trigger-btn" id="openQuickInfoBtn">📋 資料</button>
         <button type="button" class="sync-badge syncing" id="cloudSyncStatus" title="點擊立即與旅伴同步" aria-label="立即同步雲端資料">🔄 連線中</button>
-          <button type="button" class="info-trigger-btn" id="openQuickInfoBtn">📋 資料</button>
         <button type="button" class="settings-trigger-btn" id="settingsToggleBtn">⚙️ 設定</button>
       </div>
     </div>
@@ -1740,7 +1630,7 @@
           </div>
           <div class="map-info-bar">
             <div class="map-loc-name" id="mapLocTitle">目前行程地點</div>
-            <div style="color: var(--text-sub); font-size: 11.5px;" id="mapLocSub">點擊行程「📍 Google Map」即時查看位置</div>
+            <div style="color: var(--text-sub); font-size: 11.5px;" id="mapLocSub">點擊行程「📍 地圖」即時查看位置</div>
           </div>
           <div class="map-frame-wrap">
             <iframe id="liveMapFrame" loading="eager" title="行程地點 Google Maps 預覽" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
@@ -1787,7 +1677,7 @@
               <div class="budget-stat-num pending" id="budgetPendingHkd">HKD 0.00</div>
             </div>
           </div>
-          <div style="font-size:12px; color:var(--text-sub); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;">
+          <div class="budget-breakdown-row" style="font-size:12px; color:var(--text-sub); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;">
             <span id="budgetPayerSplit">👤 我: HKD 0 ｜ 👫 旅伴: HKD 0</span>
             <span id="budgetPayBreakdown">💳 信用卡: HKD 0 ｜ 💵 現金: HKD 0</span>
           </div>
@@ -1807,13 +1697,13 @@
     <!-- 分頁 3：門票 -->
     <section class="tab-view" id="view-tickets">
       <div class="panel">
-        <div style="margin-bottom:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:nowrap;">
-              <h2 style="font-size:17px; font-weight:800; min-width:0;">🎟️ 電子門票與憑證 QR Code</h2>
-              <button type="button" class="add-btn" id="openAddTicketModalBtn" style="flex-shrink:0;">+ 新增門票</button>
-            </div>
-            <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">請點擊QR Code 開啟視窗</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <h2 style="font-size:17px; font-weight:800;">🎟️ 電子門票與憑證 QR Code</h2>
+            <p style="font-size:12px; color:var(--text-sub); margin-top:2px;">點擊 QR Code 開啟純白最大對比視窗（支援時會保持螢幕常亮）</p>
           </div>
+          <button type="button" class="add-btn" id="openAddTicketModalBtn">+新增門票</button>
+        </div>
 
         <div class="compact-filter-bar" style="margin-bottom:14px;">
           <label for="ticketFilterSelect" class="compact-filter-label">🔍 狀態</label>
@@ -1911,7 +1801,7 @@
       </button>
       <button type="button" class="bottom-nav-btn" data-target="view-shopping">
         <span class="nav-ico">🛍️</span>
-        <span class="nav-lbl">購物清單<span id="navShopCount"></span></span>
+        <span class="nav-lbl">購物清單</span>
       </button>
       <button type="button" class="bottom-nav-btn" data-target="view-tickets">
         <span class="nav-ico">🎟️</span>
@@ -2018,7 +1908,7 @@
             <option value="osaka">日本・大阪（Open-Meteo / JMA）</option>
             <option value="busan">韓國・釜山（Open-Meteo / best match）</option>
             <option value="seoul">韓國・首爾（Open-Meteo / best match）</option>
-            <option value="jeju">韓國・濟州（Open-Meteo / best match）</option>
+            <option value="hongkong">香港（Open-Meteo / best match）</option>
           </select>
         </div>
         <div class="form-field-group">
@@ -2123,10 +2013,10 @@
       tokyo:    { name: '東京都', short: '東京', lat: 35.6762, lon: 139.6503, source: 'Open-Meteo（模型：JMA）', model: 'jma_seamless', locale: 'ja' },
       osaka:    { name: '大阪市', short: '大阪', lat: 34.6937, lon: 135.5023, source: 'Open-Meteo（模型：JMA）', model: 'jma_seamless', locale: 'ja' },
       seoul:    { name: '首爾特別市', short: '首爾', lat: 37.5665, lon: 126.9780, source: 'Open-Meteo（模型：KMA/best match）', model: 'best_match', locale: 'ko' },
-      jeju:     { name: '濟州特別自治道', short: '濟州', lat: 33.4996, lon: 126.5312, source: 'Open-Meteo（模型：KMA/best match）', model: 'best_match', locale: 'ko' }
+      hongkong: { name: '香港', short: '香港', lat: 22.3193, lon: 114.1694, source: 'Open-Meteo（模型：best match）', model: 'best_match', locale: 'zh' }
     };
 
-    const SHOPPING_TAGS = ['手信', '藥妝', '衣服', '波鞋', '代購', '玩具', '保險', '飾品', '醫美', '帽子', '手袋', '背包', '電話卡', '現金', '機票', '酒店', '門票', '租車', '餐廳訂位', '入境Visa'];
+    const SHOPPING_TAGS = ['手信', '藥妝', '衣服', '波鞋', '代購', '玩具', '保險', '飾品', '電話卡', '現金', '機票', '酒店', '門票', '租車', '餐廳訂位', '入境Visa'];
     const ITINERARY_TAGS = ['航班', '酒店', '景點', '早餐', '午餐', '晚餐', '商店', '交通'];
 
     const TAX_COMPANIES = [
@@ -2606,11 +2496,7 @@
     let shopFilterMode = 'ALL';
     let ticketFilterMode = 'ALL';
     let currentTabId = 'view-itinerary';
-    const STORAGE_KEY_WEATHER_REGION = 'travel_weather_region_v1';
-      const STORAGE_KEY_FX_CURRENCY = 'travel_fx_currency_v1';
-      let userPickedWeatherRegion = (() => { try { const v = localStorage.getItem(STORAGE_KEY_WEATHER_REGION); return v || ''; } catch (e) { return ''; } })();
-      if (userPickedWeatherRegion === 'hongkong') { userPickedWeatherRegion = ''; try { localStorage.removeItem(STORAGE_KEY_WEATHER_REGION); } catch (e) {} }
-      let selectedWeatherRegion = userPickedWeatherRegion || 'fukuoka';
+    let selectedWeatherRegion = 'fukuoka';
     let currentMapQueryText = '';
     let wakeLockSentinel = null;
     let undoSnapshot = null;
@@ -2797,17 +2683,7 @@
       return upcoming ? upcoming.id : (trip.days[0]?.id || null);
     }
 
-    const STORAGE_KEY_SELECTED_DAY = 'travel_selected_day_v1';
-      const STORAGE_KEY_CURRENT_TAB = 'travel_current_tab_v1';
-      function readSelectedDayMap() { try { const v = JSON.parse(localStorage.getItem(STORAGE_KEY_SELECTED_DAY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
-      function rememberSelectedDay() {
-        try { const trip = getActiveTrip(); if (!trip || !selectedDayId || !trip.days.some(d => d.id === selectedDayId)) return; const map = readSelectedDayMap(); if (map[trip.id] === selectedDayId) return; map[trip.id] = selectedDayId; localStorage.setItem(STORAGE_KEY_SELECTED_DAY, JSON.stringify(map)); } catch (e) {}
-      }
-      function getRememberedDayForTrip(trip) {
-        const saved = readSelectedDayMap()[trip?.id];
-        return trip?.days?.some(d => d.id === saved) ? saved : pickInitialDayForTrip(trip);
-      }
-      function normalizePrepItem(item, idx = 0) {
+    function normalizePrepItem(item, idx = 0) {
       if (!Array.isArray(item.imgs)) item.imgs = item.img ? [item.img] : [];
       if (item.category === '入境登記') item.category = '入境Visa';
       if (!Array.isArray(item.qrs)) item.qrs = [];
@@ -2909,8 +2785,8 @@
               </div>
               <div class="qr-edit-card-actions">
                 <input type="file" accept="image/*" id="replace-${prefix}qr-${itemId}-${qr.id}" data-${kindPrefix}-file="replace-qr" data-qr-id="${escapeHtml(qr.id)}" style="display:none;" />
-                <button type="button" class="mini-btn" data-${kindPrefix}-action="trigger-replace-qr" data-qr-id="${escapeHtml(qr.id)}">🔄 更換 QR Code</button>
-                <button type="button" class="mini-btn del" data-${kindPrefix}-action="remove-qr" data-qr-id="${escapeHtml(qr.id)}">🗑️ 刪除 QR Code</button>
+                <button type="button" class="mini-btn" data-${kindPrefix}-action="trigger-replace-qr" data-qr-id="${escapeHtml(qr.id)}">🔄 更換 QR</button>
+                <button type="button" class="mini-btn del" data-${kindPrefix}-action="remove-qr" data-qr-id="${escapeHtml(qr.id)}">🗑️ 刪除 QR</button>
               </div>
             </div>
           `).join('')}
@@ -3003,10 +2879,9 @@
     }
 
     function renderWeatherCityButtons() {
-      const WEATHER_BUTTON_ORDER=['tokyo','seoul','osaka','busan','fukuoka','jeju'];
-        $('weatherCityButtons').innerHTML=WEATHER_BUTTON_ORDER.filter(k=>CITY_COORDS[k]).map(key=>[key,CITY_COORDS[key]]).map(([key,cfg])=>`<button type="button" class="filter-chip ${key===selectedWeatherRegion?'active':''}" data-region="${key}">${cfg.locale==='ko'?'🇰🇷':(cfg.locale==='ja'?'🇯🇵':'🌏')} ${escapeHtml(cfg.short)}</button>`).join('');
+      $('weatherCityButtons').innerHTML=Object.entries(CITY_COORDS).map(([key,cfg])=>`<button type="button" class="filter-chip ${key===selectedWeatherRegion?'active':''}" data-region="${key}">${cfg.locale==='ko'?'🇰🇷':(cfg.locale==='ja'?'🇯🇵':'🌏')} ${escapeHtml(cfg.short)}</button>`).join('');
     }
-    $('weatherCityButtons').addEventListener('click', e=>{const btn=e.target.closest('[data-region]');if(!btn)return; userPickedWeatherRegion=btn.dataset.region; try{localStorage.setItem(STORAGE_KEY_WEATHER_REGION,userPickedWeatherRegion);}catch(err){} renderWeatherPage(btn.dataset.region);});
+    $('weatherCityButtons').addEventListener('click', e=>{const btn=e.target.closest('[data-region]');if(btn)renderWeatherPage(btn.dataset.region);});
 
     // ================= 5. Firebase Granular Sync =================
     function setSyncBadge(state, text) {
@@ -3419,8 +3294,7 @@
     function switchBottomTab(targetId) {
       discardUnsavedDrafts();
       currentTabId = targetId;
-        try { sessionStorage.setItem(STORAGE_KEY_CURRENT_TAB, targetId); } catch (e) {}
-        document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === targetId));
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === targetId));
       document.querySelectorAll('.bottom-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === targetId));
       window.scrollTo({ top: 0, behavior: 'smooth' });
       renderActiveViewOnly();
@@ -3445,7 +3319,7 @@
         renderTicketsPage();
       } else if (currentTabId === 'view-weather') {
         const activeDay = trip.days.find(d => d.id === selectedDayId) || trip.days[0];
-        const targetReg = (userPickedWeatherRegion && CITY_COORDS[userPickedWeatherRegion]) ? userPickedWeatherRegion : (activeDay?.region || selectedWeatherRegion);
+        const targetReg = activeDay?.region || selectedWeatherRegion;
         renderWeatherPage(targetReg);
       } else if (currentTabId === 'view-fx') {
         updateFxFullPage();
@@ -3587,10 +3461,8 @@
       const all = collectAllTickets();
       const unusedCount = all.filter(t => !t.used).length;
       const navBadge = $('navTicketCount');
-      if (navBadge) navBadge.textContent = all.length > 0 ? `(${all.length})` : '';
-      const shopBadge = $('navShopCount');
-        if (shopBadge) { const totalShop = (getActiveTrip().prep || []).length; shopBadge.textContent = totalShop > 0 ? `(${totalShop})` : ''; }
-        const topBadge = $('ticketsTotalBadge');
+      if (navBadge) navBadge.textContent = unusedCount > 0 ? `(${unusedCount})` : '';
+      const topBadge = $('ticketsTotalBadge');
       if (topBadge) topBadge.textContent = `共 ${all.length} 張（${unusedCount} 張未使用）`;
     }
 
@@ -3710,8 +3582,7 @@
     }
 
     $('fxAmountInput').addEventListener('input', updateFxFullPage);
-    $('fxFromCurrency').addEventListener('change', () => { try { localStorage.setItem(STORAGE_KEY_FX_CURRENCY, $('fxFromCurrency').value); } catch (e) {} updateFxFullPage(); });
-      try { const savedCur = localStorage.getItem(STORAGE_KEY_FX_CURRENCY); if (['JPY','KRW','HKD'].includes(savedCur)) $('fxFromCurrency').value = savedCur; } catch (e) {}
+    $('fxFromCurrency').addEventListener('change', updateFxFullPage);
 
     function updateModalRatePreviews() {
       const j = parseFloat($('modalJpyRateInput').value) || 0;
@@ -3786,29 +3657,6 @@
       dayNavWrapperEl.classList.toggle('at-end', hide);
     }
     dayNavStripEl.addEventListener('scroll', updateDayScrollHint, { passive: true });
-      (() => {
-        let drag = null, suppressClick = false;
-        dayNavStripEl.addEventListener('mousedown', e => {
-          if (e.button !== 0) return;
-          drag = { x: e.clientX, left: dayNavStripEl.scrollLeft, moved: false };
-        });
-        window.addEventListener('mousemove', e => {
-          if (!drag) return;
-          const dx = e.clientX - drag.x;
-          if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; dayNavStripEl.classList.add('is-dragging'); }
-          if (drag.moved) { e.preventDefault(); dayNavStripEl.scrollLeft = drag.left - dx; }
-        });
-        window.addEventListener('mouseup', () => {
-          if (!drag) return;
-          if (drag.moved) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); }
-          dayNavStripEl.classList.remove('is-dragging'); drag = null;
-        });
-        dayNavStripEl.addEventListener('click', e => { if (suppressClick) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
-        dayNavStripEl.addEventListener('dragstart', e => e.preventDefault());
-        dayNavStripEl.addEventListener('wheel', e => {
-          if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && dayNavStripEl.scrollWidth > dayNavStripEl.clientWidth) { dayNavStripEl.scrollLeft += e.deltaY; e.preventDefault(); }
-        }, { passive: false });
-      })();
     window.addEventListener('resize', updateDayScrollHint);
 
     function focusMap(query, title, subText, regionOverride) {
@@ -3836,7 +3684,7 @@
       } else {
         $('mapEngineBadge').textContent = `Google Maps 預覽（${CITY_COORDS[region]?.short || '日本'}）`;
         nLink.style.display = 'none';
-          uBtn.style.display = 'block';
+        uBtn.style.display = 'none';
       }
 
       $('mapLocTitle').textContent = title || searchTerm;
@@ -3853,9 +3701,7 @@
 
     function renderDayNavStrip(scrollToActive = false) {
       const trip = getActiveTrip();
-        if (!trip.days.some(d => d.id === selectedDayId)) selectedDayId = getRememberedDayForTrip(trip);
-        rememberSelectedDay();
-        $('dayCountLabel').textContent = `共 ${trip.days.length} 天行程`;
+      $('dayCountLabel').textContent = `共 ${trip.days.length} 天行程`;
 
       patchContainerHtml(dayNavStripEl, trip.days.map(day => {
         const past = isDayPast(day);
@@ -3943,24 +3789,22 @@
               <option value="tokyo" ${day.region === 'tokyo' ? 'selected' : ''}>🇯🇵 東京</option>
               <option value="osaka" ${day.region === 'osaka' ? 'selected' : ''}>🇯🇵 大阪</option>
               <option value="seoul" ${day.region === 'seoul' ? 'selected' : ''}>🇰🇷 首爾</option>
-              <option value="jeju" ${day.region === 'jeju' ? 'selected' : ''}>🇰🇷 濟州</option>
+              <option value="hongkong" ${day.region === 'hongkong' ? 'selected' : ''}>🇭🇰 香港</option>
             </select>
             <button type="button" class="btn-cancel" data-it-action="cancel-header">取消</button>
             <button type="button" class="btn-confirm" data-it-action="save-header">確定</button>
           </div>
         </div>
       ` : `
-        <div class="day-header day-header-stack">
-            <div class="day-title-wrap">
-              <span class="day-badge">${escapeHtml(day.badge)}</span>
-              <span class="day-heading">${escapeHtml(day.date)}</span>
-              <span class="day-subcity">｜ ${escapeHtml(day.city)}</span>
-            </div>
-            <div class="day-header-actions">
-              <button type="button" class="mini-btn" data-it-action="edit-header">✎ 編輯標題</button>
-              <button type="button" class="add-btn" data-it-action="add-spot">+ 新增行程</button>
-            </div>
+        <div class="day-header">
+          <div class="day-title-wrap">
+            <span class="day-badge">${escapeHtml(day.badge)}</span>
+            <span class="day-heading">${escapeHtml(day.date)}</span>
+            <span class="day-subcity">｜ ${escapeHtml(day.city)}</span>
+            <button type="button" class="mini-btn" data-it-action="edit-header">✎ 編輯標題</button>
           </div>
+          <button type="button" class="add-btn" data-it-action="add-spot">+ 新增行程</button>
+        </div>
       `;
 
       const filteredCount = dayTagFilter === 'ALL'
@@ -4095,11 +3939,13 @@
               ${spot.img ? `<div class="multi-img-grid single-large"><img src="${escapeHtml(getImageSrcSync(spot.img))}" data-img-ref="${escapeHtml(spot.img)}" data-it-action="zoom-img" alt="參考圖" loading="lazy" decoding="async" /></div>` : ''}
               <div class="spot-footer">
                 <div class="action-btns-left">
-                  <button type="button" class="map-trigger-btn" data-it-action="focus-map">📍 Google Map</button>
-                  ${isKorea ? `<a class="naver-ext-btn" href="https://map.naver.com/p/search/${encodeURIComponent(destQuery)}" target="_blank" rel="noopener"><span class="naver-n-badge">N</span> Naver Map</a>` : ''}
+                  <button type="button" class="map-trigger-btn" data-it-action="focus-map">📍 地圖</button>
+                  ${isKorea ? `
+                    <a class="naver-ext-btn" href="https://map.naver.com/p/search/${encodeURIComponent(destQuery)}" target="_blank" rel="noopener"><span class="naver-n-badge">N</span> Naver</a>
                     <button type="button" class="uber-ext-btn" data-it-action="launch-uber">🚕 Uber</button>
+                  ` : ''}
                   <button type="button" class="driver-card-btn" data-it-action="driver-card">🗣️ 給司機看</button>
-                  ${spot.qrs.length ? `<button type="button" class="qr-trigger-btn" data-it-action="view-qrs">📱 QR Code (${spot.qrs.length})</button>` : ''}
+                  ${spot.qrs.length ? `<button type="button" class="qr-trigger-btn" data-it-action="view-qrs">📱 QR (${spot.qrs.length})</button>` : ''}
                 </div>
                 <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
                   <select class="move-day-select" data-it-change="move-day" aria-label="移動行程至其他天">
@@ -4441,11 +4287,10 @@
       const trip = getActiveTrip();
       const container = $('prepList');
       const formSnapshot = captureFormState(container);
-      if (!editingPrepId) sortPrepItemsByDone(trip);
-        renderShopFilterPills();
-        updateShoppingBudgetSummary();
-        updateTicketsNavBadge();
-        let visibleCount = 0;
+      renderShopFilterPills();
+      updateShoppingBudgetSummary();
+
+      let visibleCount = 0;
       const visiblePrepIds = trip.prep.filter(item => editingPrepId === item.id || matchesShopFilter(item)).map(item => item.id);
 
       patchContainerHtml(container, trip.prep.map((item, idx) => {
@@ -4775,9 +4620,8 @@
 
       if (e.target.dataset.prepChange === 'toggle-done') {
         item.done = e.target.checked;
-          sortPrepItemsByDone(trip);
-          saveWorkspace(trip.prep.map(p => `PREP_ITEM:${p.id}`));
-          renderPrepList();
+        saveWorkspace(`PREP_ITEM:${id}`);
+        renderPrepList();
       } else if (e.target.dataset.prepChange === 'toggle-proxy') {
         const box = $(`prep-proxy-box-${id}`);
         if (box) box.style.display = e.target.value === '代購' ? 'flex' : 'none';
@@ -4821,7 +4665,7 @@
       discardUnsavedDrafts();
       await flushPendingCloudPush();
       workspace.activeTripId = btn.dataset.tripId;
-        selectedDayId = getRememberedDayForTrip(getActiveTrip());
+      selectedDayId = pickInitialDayForTrip(getActiveTrip());
       persistWorkspaceLocal();
       localStorage.setItem(STORAGE_KEY_ACTIVE_TRIP, workspace.activeTripId);
       renderTripTabs();
@@ -5032,7 +4876,7 @@
         if(Number(next.updatedAt)>Number(workspace.updatedAt)&&!hasActiveDraft()){
           const currentTripId=workspace.activeTripId, currentDayId=selectedDayId; workspace=next; normalizeAllTripsData();
           if(workspace.trips.some(t=>t.id===currentTripId)) workspace.activeTripId=currentTripId;
-          const active=getActiveTrip(); selectedDayId=active.days.some(d=>d.id===currentDayId)?currentDayId:getRememberedDayForTrip(active); renderActiveViewOnly();
+          const active=getActiveTrip(); selectedDayId=active.days.some(d=>d.id===currentDayId)?currentDayId:pickInitialDayForTrip(active); renderActiveViewOnly();
         }
       }catch(err){}
     });
@@ -5046,20 +4890,9 @@
       renderWeatherCityButtons();
       initShopFilterDropdown();
       const firstTrip = getActiveTrip();
-          $('activeTripTitle').textContent = firstTrip.name;
-          selectedDayId = getRememberedDayForTrip(firstTrip);
-        let savedTab = '';
-        try { savedTab = sessionStorage.getItem(STORAGE_KEY_CURRENT_TAB) || ''; } catch (e) {}
-        if (savedTab && $(savedTab)?.classList.contains('tab-view')) {
-          currentTabId = savedTab;
-          document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === savedTab));
-          document.querySelectorAll('.bottom-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === savedTab));
-        }
-        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-        renderDayNavStrip(false);
-        renderSingleDayItinerary();
-        if (currentTabId !== 'view-itinerary') renderActiveViewOnly();
-        requestAnimationFrame(() => { const a = dayNavStripEl.querySelector('.day-pill-card.active'); if (a) dayNavStripEl.scrollLeft = Math.max(0, a.offsetLeft - (dayNavStripEl.clientWidth - a.offsetWidth) / 2); updateDayScrollHint(); });
+      selectedDayId = pickInitialDayForTrip(firstTrip);
+      renderDayNavStrip(true);
+      renderSingleDayItinerary();
       updateTicketsNavBadge();
 
       const firstDay = firstTrip.days.find(d => d.id === selectedDayId) || firstTrip.days[0];
