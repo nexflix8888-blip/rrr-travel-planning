@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1ND8Uh8B+Fjv2XaSVyA7VKAY882rVl5xS+GvWAYWJJs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3XHktzY3iM3wVZQUir+WWnSxbEgtx+ZUa1JYQizMR2M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F9F8F6" />
   <title>福岡・釜山 9日冬季之旅</title>
   <style>
     :root {
-      --bg-page: #F5F0E8;
+      --bg-page: #F9F8F6;
       --bg-card: #FFFFFF;
-      --bg-panel: #FBF8F2;
+      --bg-panel: #FFFFFF;
       --text-main: #2D2D2D;
       --text-sub: #73706B;
       --accent: #B84D32;
       --accent-soft: #FCEEE9;
-      --border-color: #DDD3C5;
-      --shadow-soft: 0 5px 18px rgba(84, 57, 38, 0.10);
+      --border-color: #E6E2DA;
+      --shadow-soft: 0 4px 14px rgba(45, 45, 45, 0.05);
       --radius: 12px;
       --bottom-nav-h: 64px;
 
@@ -68,8 +68,8 @@
       max-width: 100%;
       overflow-x: clip;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans TC", "PingFang TC", sans-serif;
-      background: linear-gradient(165deg, var(--bg-page), var(--bg-panel));
-    color: var(--text-main);
+      background-color: var(--bg-page);
+      color: var(--text-main);
       line-height: 1.5;
       padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 18px);
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -88,7 +88,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(245, 240, 232, 0.95);
+      background: rgba(249, 248, 246, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-color);
@@ -275,7 +275,7 @@
       left: 0;
       right: 0;
       z-index: 60;
-      background: rgba(251, 248, 242, 0.97);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-color);
@@ -1547,15 +1547,7 @@
         appearance: none;
       }
     }
-      .draggable-spot { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; border-left: 3px solid #D7A47D; }
-      .draggable-spot.dragging { opacity: .65; transform: scale(.985); border-color: var(--accent); box-shadow: 0 12px 28px rgba(184,77,50,.22); }
-      .draggable-spot.drag-over { outline: 2px dashed var(--accent); outline-offset: 2px; }
-      .drag-hint { display: inline-block; color: var(--accent); margin-right: 9px; font-size: 20px; vertical-align: middle; }
-      .add-btn,.btn-confirm { box-shadow: 0 3px 9px rgba(184,77,50,.23); }
-      .mini-btn,.icon-btn,.info-trigger-btn,.settings-trigger-btn { background: var(--accent-soft); color: var(--text-main); }
-      .panel { box-shadow: 0 4px 20px rgba(84,57,38,.055); }
-      body.dark-mode .draggable-spot { border-left-color: #8B5C4B; }
-    </style>
+  </style>
 </head>
 <body>
 
@@ -1993,7 +1985,6 @@
     const STORAGE_KEY_IMAGES_LEGACY = 'travel_img_vault_v15';
     const STORAGE_KEY_SYNC = 'travel_pending_sync_v2';
     const STORAGE_KEY_ACTIVE_TRIP = 'travel_active_trip_v1';
-    const STORAGE_KEY_VIEW = 'travel_current_view_v2';
     const STORAGE_KEY_IMAGE_QUEUE = 'travel_image_upload_queue_v1';
     const STORAGE_KEY_ORPHAN_MARKS = 'travel_orphan_marks_v1';
     const STORAGE_KEY_LAST_CLOUD_PULL = 'travel_last_cloud_pull_v1';
@@ -2009,7 +2000,10 @@
     const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
     const deepClone = (obj) => JSON.parse(JSON.stringify(obj));
-    const newUniqueId = prefix => prefix + '-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,12));
+    function makeUniqueId(prefix = 'id') {
+      const uuid = typeof globalThis.crypto?.randomUUID === 'function' ? globalThis.crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${TAB_SYNC_ID}`;
+      return `${prefix}-${uuid}`.replace(/[^A-Za-z0-9_-]/g, '-').slice(0, 100);
+    }
 
     const CITY_COORDS = {
       fukuoka:  { name: '福岡市', short: '福岡', lat: 33.5904, lon: 130.4017, source: 'Open-Meteo（模型：JMA）', model: 'jma_seamless', locale: 'ja' },
@@ -2492,9 +2486,6 @@
     };
 
     let selectedDayId = null;
-    let restoredView = (() => { try { return JSON.parse(sessionStorage.getItem(STORAGE_KEY_VIEW) || '{}'); } catch(e) { return {}; } })();
-    function persistView() { try { sessionStorage.setItem(STORAGE_KEY_VIEW, JSON.stringify({ tripId: workspace.activeTripId, dayId: selectedDayId, tabId: currentTabId, scrollY: window.scrollY })); } catch(e) {} }
-    function restoreSelectedDay(trip) { return restoredView.tripId === trip.id && trip.days.some(d => d.id === restoredView.dayId) ? restoredView.dayId : pickInitialDayForTrip(trip); }
     let dayTagFilter = 'ALL';
     let editingPrepId = null;
     let editingSpotId = null;
@@ -2514,7 +2505,7 @@
     let syncRetryTimer = null;
     let pullInFlight = null;
     let syncChain = Promise.resolve();
-    let initialPullDone = hadLocalWorkspaceAtBoot;
+    let initialPullDone = false;
     let lastCloudPullAt = Number(localStorage.getItem(STORAGE_KEY_LAST_CLOUD_PULL)) || 0;
 
     const tempSpotImgDraft = {};
@@ -2527,6 +2518,7 @@
     let activeSyncCount = 0;
     let syncDebounceTimer = null;
     const pendingSyncSlices = new Set();
+    const pendingSliceSeq = new Map();
     const deletedTripIdsQueue = new Set();
     try {
       const tabState = JSON.parse(localStorage.getItem(SYNC_STORAGE_KEY) || '{}');
@@ -2534,6 +2526,8 @@
       [...(legacyState.slices || []), ...(tabState.slices || [])].forEach(v => pendingSyncSlices.add(v));
       [...(legacyState.deletedTrips || []), ...(tabState.deletedTrips || [])].forEach(v => deletedTripIdsQueue.add(v));
       localEditSeq = Math.max(Number(legacyState.localEditSeq) || 0, Number(tabState.localEditSeq) || 0);
+      const savedSeq = { ...(legacyState.sliceSeq || {}), ...(tabState.sliceSeq || {}) };
+      pendingSyncSlices.forEach(raw => pendingSliceSeq.set(raw, Number(savedSeq[raw]) || 0));
       if (localStorage.getItem(STORAGE_KEY_SYNC)) localStorage.removeItem(STORAGE_KEY_SYNC);
     } catch (e) {}
 
@@ -2544,7 +2538,7 @@
     }
     function safeId(value, prefix = 'id') {
       const text = String(value || '');
-      return SAFE_ITEM_ID_RE.test(text) ? text : `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      return SAFE_ITEM_ID_RE.test(text) ? text : makeUniqueId(prefix);
     }
     function safeRegion(value, fallback = 'fukuoka') { return CITY_COORDS[value] ? value : fallback; }
     function safeCurrency(value) { return ['JPY', 'KRW', 'HKD'].includes(value) ? value : 'HKD'; }
@@ -2553,7 +2547,7 @@
       return { id: safeId(value.id, 'qr'), label: String(value.label || '').slice(0, 200), data: isSafeImageRef(value.data) ? value.data : '', used: Boolean(value.used) };
     }
     function persistSyncState() {
-      try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify({ slices: Array.from(pendingSyncSlices), deletedTrips: Array.from(deletedTripIdsQueue), localEditSeq })); } catch (e) {}
+      try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify({ slices: Array.from(pendingSyncSlices), sliceSeq:Object.fromEntries(pendingSliceSeq), deletedTrips: Array.from(deletedTripIdsQueue), localEditSeq })); } catch (e) {}
     }
     function hasActiveDraft() { return Boolean(editingPrepId || editingSpotId || editingDayHeader || editingQuickInfo); }
 
@@ -2739,6 +2733,7 @@
       });
       const localActive = localStorage.getItem(STORAGE_KEY_ACTIVE_TRIP);
       workspace.activeTripId = workspace.trips.some(t => t.id === localActive) ? localActive : (workspace.trips.some(t => t.id === workspace.activeTripId) ? workspace.activeTripId : workspace.trips[0].id);
+      cleanupWorkspaceDuplicates(workspace);
     }
 
     function sortPrepItemsByDone(trip) {
@@ -2890,7 +2885,7 @@
     }
     $('weatherCityButtons').addEventListener('click', e=>{const btn=e.target.closest('[data-region]');if(btn)renderWeatherPage(btn.dataset.region);});
 
-    // ================= 5. Firebase Granular Sync =================
+    // ================= 5. Firebase Atomic Sync =================
     function setSyncBadge(state, text) {
       const badge = $('cloudSyncStatus');
       if (!badge) return;
@@ -2909,13 +2904,13 @@
             const err = new Error('HTTP ' + res.status);
             err.status = res.status;
             err.retryAfter = Number(res.headers.get('Retry-After')) || 0;
-            if (res.status >= 400 && res.status < 500 && ![408, 429].includes(res.status)) err.noRetry = true;
+            if (res.status >= 400 && res.status < 500 && ![408, 412, 429].includes(res.status)) err.noRetry = true;
             throw err;
           }
           return res;
         } catch (err) {
           lastError = err;
-          if (err.noRetry || attempt === retries) throw err;
+          if (err.noRetry || err.status === 412 || attempt === retries) throw err;
           const retryAfter = Number(err.retryAfter) || 0;
           await new Promise(r => setTimeout(r, Math.max(retryAfter * 1000, 500 * (2 ** attempt) + Math.random() * 250)));
         } finally { clearTimeout(timer); }
@@ -2943,21 +2938,90 @@
       if (slice === 'PREP') trip.prep.forEach((item, idx) => { item._order = idx; item._version = token; item._updatedAt = now; });
       else if (slice.startsWith('PREP_ITEM:')) {
         const item = trip.prep.find(x => x.id === slice.slice(10));
-        if (item) { item._order = trip.prep.indexOf(item); item._version = token; item._updatedAt = now; }
+        if (item) { item._order = trip.prep.indexOf(item); item._version = token; item._updatedAt = now; item._operationId ||= item.id; item._createdAt ||= now; }
       } else if (slice.startsWith('DAY_ITEM:')) {
         const [, dayId, itemId] = slice.split(':');
         const day = trip.days.find(x => x.id === dayId), item = day?.items.find(x => x.id === itemId);
-        if (item) { item._order = day.items.indexOf(item); item._version = token; item._updatedAt = now; }
+        if (item) { item._order = day.items.indexOf(item); item._version = token; item._updatedAt = now; item._operationId ||= item.id; item._createdAt ||= now; }
       } else if (slice.startsWith('DAY:')) {
         const day = trip.days.find(x => x.id === slice.slice(4));
-        if (day) { day._order = trip.days.indexOf(day); day._version = token; day._updatedAt = now; }
+        if (day) { day._order = trip.days.indexOf(day); day._version = token; day._updatedAt = now; day._operationId ||= day.id; day._createdAt ||= now; }
       }
     }
 
-    function capturePendingSnapshots() {
+    function stableStringify(value) {
+      if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+      if (value && typeof value === 'object') {
+        return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
+      }
+      return JSON.stringify(value);
+    }
+
+    function duplicateSignature(item, kind) {
+      if (!item || typeof item !== 'object' || !String(item.title || '').trim()) return '';
+      const ignored = new Set(['id', 'isNew', '_order', '_version', '_updatedAt', '_createdAt', '_operationId']);
+      const clean = {};
+      Object.keys(item).sort().forEach(key => {
+        if (!ignored.has(key)) clean[key] = item[key];
+      });
+      return `${kind}:${stableStringify(clean)}`;
+    }
+
+    function dedupeCollection(items, kind) {
+      const result = [];
+      const byIdentity = new Map();
+      const byContent = new Map();
+      let removed = 0;
+      (Array.isArray(items) ? items : []).filter(Boolean).forEach(item => {
+        const identity = item._operationId ? `op:${item._operationId}` : `id:${item.id}`;
+        const contentKey = duplicateSignature(item, kind);
+        let index = byIdentity.get(identity);
+        if (index === undefined && contentKey) index = byContent.get(contentKey);
+        if (index === undefined) {
+          index = result.length;
+          result.push(item);
+          byIdentity.set(identity, index);
+          if (contentKey) byContent.set(contentKey, index);
+          return;
+        }
+        const current = result[index];
+        const candidateIsNewer = Number(item._updatedAt || 0) > Number(current._updatedAt || 0);
+        const keep = candidateIsNewer ? item : current;
+        keep._order = Math.min(Number(current._order ?? index), Number(item._order ?? index));
+        keep._createdAt = Math.min(Number(current._createdAt || Infinity), Number(item._createdAt || Infinity));
+        if (!Number.isFinite(keep._createdAt)) delete keep._createdAt;
+        keep._operationId ||= current._operationId || item._operationId || keep.id;
+        result[index] = keep;
+        byIdentity.set(`id:${current.id}`, index);
+        byIdentity.set(`id:${item.id}`, index);
+        if (current._operationId) byIdentity.set(`op:${current._operationId}`, index);
+        if (item._operationId) byIdentity.set(`op:${item._operationId}`, index);
+        removed++;
+      });
+      result.sort((a, b) => Number(a._order ?? 0) - Number(b._order ?? 0));
+      result.forEach((item, index) => { item._order = index; });
+      return { items: result, removed };
+    }
+
+    function cleanupWorkspaceDuplicates(model) {
+      let removed = 0;
+      (model?.trips || []).forEach(trip => {
+        const prep = dedupeCollection(trip.prep, 'prep');
+        trip.prep = prep.items; removed += prep.removed;
+        (trip.days || []).forEach(day => {
+          const spots = dedupeCollection(day.items, `day:${day.id}`);
+          day.items = spots.items; removed += spots.removed;
+        });
+      });
+      return removed;
+    }
+
+    function capturePendingSnapshots(rawSlices = Array.from(pendingSyncSlices)) {
       const snapshots = [];
-      for (const raw of pendingSyncSlices) {
-        const [tripId, slice] = raw.split('::');
+      for (const raw of rawSlices) {
+        const separator = raw.indexOf('::');
+        if (separator < 0) continue;
+        const tripId = raw.slice(0, separator), slice = raw.slice(separator + 2);
         const trip = workspace.trips.find(t => t.id === tripId);
         if (!trip) continue;
         if (slice === 'ALL') snapshots.push({ tripId, slice, value: deepClone(trip) });
@@ -2966,8 +3030,7 @@
           snapshots.push({ tripId, slice:'META_RATES', value:deepClone(trip.rates) });
           snapshots.push({ tripId, slice:'META_QUICK', value:deepClone(trip.quickInfo) });
           snapshots.push({ tripId, slice:'META_TICKETS', value:deepClone(trip.standaloneTickets) });
-        }
-        else if (slice === 'META_CORE') snapshots.push({ tripId, slice:'META_CORE', value:{ name:trip.name, defaultRegion:trip.defaultRegion, _coreVersion:trip._coreVersion } });
+        } else if (slice === 'META_CORE') snapshots.push({ tripId, slice, value:{ name:trip.name, defaultRegion:trip.defaultRegion, _coreVersion:trip._coreVersion } });
         else if (slice === 'META_RATES') snapshots.push({ tripId, slice, value:deepClone(trip.rates) });
         else if (slice === 'META_QUICK') snapshots.push({ tripId, slice, value:deepClone(trip.quickInfo) });
         else if (slice === 'META_TICKETS') snapshots.push({ tripId, slice, value:deepClone(trip.standaloneTickets) });
@@ -2986,103 +3049,145 @@
       return snapshots;
     }
 
-    function applyPendingSnapshots(snapshots, deletedIds, previousCloudTs) {
-      let conflicts = 0;
-      const isConflict = (cloudValue, localValue) => Boolean(cloudValue && Number(cloudValue._updatedAt) > Number(previousCloudTs || 0) && cloudValue._version !== localValue?._version);
-      for (const snap of snapshots) {
-        let trip = workspace.trips.find(t => t.id === snap.tripId);
+    function workspaceNodeToModel(node, preferredActiveId = '') {
+      if (!node || typeof node !== 'object' || !node.tripsMeta || typeof node.tripsMeta !== 'object') return null;
+      const trips = Object.entries(node.tripsMeta).filter(([, meta]) => meta && typeof meta === 'object').map(([tripKey, rawMeta]) => {
+        const meta = deepClone(rawMeta), id = String(meta.id || tripKey);
+        const prepMap = node.tripsPrepMap?.[tripKey] || node.tripsPrepMap?.[id] || {};
+        const daysMap = node.tripsDays?.[tripKey] || node.tripsDays?.[id] || {};
+        const prep = (Array.isArray(prepMap) ? prepMap : Object.values(prepMap)).filter(Boolean).sort((a,b)=>Number(a._order??0)-Number(b._order??0));
+        const days = (Array.isArray(daysMap) ? daysMap : Object.values(daysMap)).filter(Boolean).sort((a,b)=>Number(a._order??0)-Number(b._order??0)).map(rawDay => {
+          const day = deepClone(rawDay), rawItems = day.items || {};
+          day.items = (Array.isArray(rawItems) ? rawItems : Object.values(rawItems)).filter(Boolean).sort((a,b)=>Number(a._order??0)-Number(b._order??0));
+          return day;
+        });
+        return { ...meta, id, standaloneTickets:Array.isArray(meta.standaloneTickets)?meta.standaloneTickets:[], quickInfo:Array.isArray(meta.quickInfo)?meta.quickInfo:deepClone(DEFAULT_QUICK_INFO), prep, days };
+      });
+      if (!trips.length) return null;
+      return { updatedAt:Number(node.updatedAt)||0, activeTripId:trips.some(t=>t.id===preferredActiveId)?preferredActiveId:trips[0].id, trips };
+    }
+
+    function workspaceModelToNode(model) {
+      const node = { schemaVersion: 3, dedupeVersion: 1, updatedAt:{'.sv':'timestamp'}, tripsMeta:{}, tripsPrepMap:{}, tripsDays:{} };
+      (model?.trips || []).forEach(trip => {
+        const { prep = [], days = [], ...meta } = deepClone(trip);
+        node.tripsMeta[trip.id] = meta;
+        const prepMap = {};
+        prep.forEach((item, index) => { prepMap[item.id] = { ...item, _order:index }; });
+        node.tripsPrepMap[trip.id] = prepMap;
+        const daysMap = {};
+        days.forEach((day, dayIndex) => {
+          const dayCopy = deepClone(day), itemsMap = {};
+          (dayCopy.items || []).forEach((item, itemIndex) => { itemsMap[item.id] = { ...item, _order:itemIndex }; });
+          dayCopy.items = itemsMap; dayCopy._order = dayIndex; daysMap[day.id] = dayCopy;
+        });
+        node.tripsDays[trip.id] = daysMap;
+      });
+      return node;
+    }
+
+    function upsertById(list, value) {
+      const index = list.findIndex(entry => entry.id === value.id);
+      if (index >= 0) list[index] = deepClone(value); else list.push(deepClone(value));
+    }
+
+    function mergeSnapshotsIntoModel(baseModel, snapshots, deletedIds = new Set()) {
+      const model = deepClone(baseModel || { updatedAt:0, activeTripId:workspace.activeTripId, trips:[] });
+      const ordered = [...snapshots].sort((a,b) => {
+        const rank = snap => snap.slice === 'ALL' ? 0 : (snap.slice.startsWith('DAY:') ? 1 : 2);
+        return rank(a) - rank(b);
+      });
+      ordered.forEach(snap => {
+        let trip = model.trips.find(t => t.id === snap.tripId);
         if (snap.slice === 'ALL') {
-          if (trip && isConflict(trip, snap.value)) conflicts++;
-          const idx=workspace.trips.findIndex(t=>t.id===snap.tripId);
-          if(idx>-1) workspace.trips[idx]=deepClone(snap.value); else workspace.trips.push(deepClone(snap.value));
-          continue;
+          const index = model.trips.findIndex(t => t.id === snap.tripId);
+          if (index >= 0) model.trips[index] = deepClone(snap.value); else model.trips.push(deepClone(snap.value));
+          return;
         }
-        if (!trip) continue;
+        if (!trip) return;
         if (snap.slice === 'META_CORE') { trip.name=snap.value.name; trip.defaultRegion=snap.value.defaultRegion; trip._coreVersion=snap.value._coreVersion; }
         else if (snap.slice === 'META_RATES') trip.rates=deepClone(snap.value);
         else if (snap.slice === 'META_QUICK') trip.quickInfo=deepClone(snap.value);
         else if (snap.slice === 'META_TICKETS') trip.standaloneTickets=deepClone(snap.value);
-        else if (snap.slice === 'PREP') trip.prep=deepClone(snap.value);
+        else if (snap.slice === 'PREP') (snap.value || []).forEach(item => upsertById(trip.prep, item));
         else if (snap.slice.startsWith('PREP_ITEM:')) {
-          const idx=trip.prep.findIndex(x=>x.id===snap.id);
-          if (idx>-1 && snap.value && isConflict(trip.prep[idx],snap.value)) conflicts++;
-          if (!snap.value) { if(idx>-1) trip.prep.splice(idx,1); }
-          else if(idx>-1) trip.prep[idx]=deepClone(snap.value); else trip.prep.push(deepClone(snap.value));
-          trip.prep.sort((x,y)=>(x._order??0)-(y._order??0));
-        } else if (snap.slice.startsWith('DAY_ITEM:')) {
-          const day=trip.days.find(x=>x.id===snap.dayId); if(!day) continue;
-          const idx=day.items.findIndex(x=>x.id===snap.id);
-          if (idx>-1 && snap.value && isConflict(day.items[idx],snap.value)) conflicts++;
-          if (!snap.value) { if(idx>-1) day.items.splice(idx,1); }
-          else if(idx>-1) day.items[idx]=deepClone(snap.value); else day.items.push(deepClone(snap.value));
-          day.items.sort((x,y)=>(x._order??0)-(y._order??0));
+          const index=trip.prep.findIndex(x=>x.id===snap.id);
+          if (!snap.value) { if(index>=0) trip.prep.splice(index,1); } else upsertById(trip.prep,snap.value);
         } else if (snap.slice.startsWith('DAY:')) {
-          const idx=trip.days.findIndex(x=>x.id===snap.id);
-          if (!snap.value) { if(idx>-1) trip.days.splice(idx,1); }
-          else if(idx>-1) trip.days[idx]=deepClone(snap.value); else trip.days.push(deepClone(snap.value));
-          trip.days.sort((x,y)=>(x._order??0)-(y._order??0));
+          const index=trip.days.findIndex(x=>x.id===snap.id);
+          if (!snap.value) { if(index>=0) trip.days.splice(index,1); }
+          else if(index<0) trip.days.push(deepClone(snap.value));
+          else {
+            const cloudItems=trip.days[index].items || [], localDay=deepClone(snap.value);
+            delete localDay.items; trip.days[index]={...trip.days[index],...localDay,items:cloudItems};
+          }
+        } else if (snap.slice.startsWith('DAY_ITEM:')) {
+          const day=trip.days.find(x=>x.id===snap.dayId); if(!day) return;
+          const index=day.items.findIndex(x=>x.id===snap.id);
+          if (!snap.value) { if(index>=0) day.items.splice(index,1); } else upsertById(day.items,snap.value);
+        }
+      });
+      if (deletedIds.size) model.trips = model.trips.filter(trip => !deletedIds.has(trip.id));
+      cleanupWorkspaceDuplicates(model);
+      return model;
+    }
+
+    async function fetchWorkspaceWithEtag() {
+      const res = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace.json?t=${Date.now()}`, {
+        method:'GET', headers:{ 'X-Firebase-ETag':'true', 'Cache-Control':'no-cache' }
+      }, 2, 20000);
+      const etag = res.headers.get('ETag');
+      if (!etag) throw new Error('Firebase ETag unavailable');
+      return { etag, node:await res.json() };
+    }
+
+    async function commitSnapshotsAtomically(snapshots, deletedIds) {
+      for (let attempt = 0; attempt < 7; attempt++) {
+        const { etag, node } = await fetchWorkspaceWithEtag();
+        const cloudModel = workspaceNodeToModel(node, workspace.activeTripId) || deepClone(workspace);
+        const merged = mergeSnapshotsIntoModel(cloudModel, snapshots, deletedIds);
+        const payload = workspaceModelToNode(merged);
+        try {
+          const response = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace.json`, {
+            method:'PUT',
+            headers:{ 'Content-Type':'application/json', 'if-match':etag },
+            body:JSON.stringify(payload)
+          }, 0, 25000);
+          const committedNode = await response.json().catch(() => null);
+          const committedAt = Number(committedNode?.updatedAt) || Date.now();
+          return { committedAt, merged };
+        } catch (err) {
+          if (err.status !== 412 || attempt === 6) throw err;
+          await new Promise(r => setTimeout(r, 80 * (attempt + 1) + Math.random() * 120));
         }
       }
-      if (deletedIds.size) workspace.trips = workspace.trips.filter(t => !deletedIds.has(t.id));
-      if (conflicts) showToast(`⚠️ 偵測到 ${conflicts} 項同時修改；已先合併雲端，再保留本機待同步版本`);
+      throw new Error('Atomic sync retry exhausted');
     }
 
     async function flushPendingCloudPushNow() {
       clearTimeout(syncDebounceTimer);
       flushImageUploadQueue().catch(() => {});
-      if (!initialPullDone) { setSyncBadge('syncing', '☁️ 等待首次雲端讀取'); return false; }
-      let slices = Array.from(pendingSyncSlices), deletedTrips = Array.from(deletedTripIdsQueue);
-      if (!slices.length && !deletedTrips.length) return true;
-      activeSyncCount++; setSyncBadge('syncing', '🔄 同步中');
+      if (!initialPullDone) { setSyncBadge('syncing', '☁️ 正在取得雲端版本'); return false; }
+      const sliceEntries = Array.from(pendingSyncSlices, raw => [raw, pendingSliceSeq.get(raw) ?? 0]);
+      const deletedTrips = new Set(deletedTripIdsQueue);
+      if (!sliceEntries.length && !deletedTrips.size) return true;
+      const snapshots = capturePendingSnapshots(sliceEntries.map(([raw]) => raw));
+      activeSyncCount++; setSyncBadge('syncing', '🔒 原子同步中');
       try {
-        const beforeRes = await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json?t=${Date.now()}`, { method:'GET' }, 1, 10000);
-        const cloudBefore = Number(await beforeRes.json()) || 0;
-        if (cloudBefore > lastCloudPullAt) {
-          const rebased = await pullWorkspaceFromCloud(true, { skipFlush:true, preservePending:true });
-          if (!rebased) throw new Error('Cloud rebase deferred');
-          slices = Array.from(pendingSyncSlices); deletedTrips = Array.from(deletedTripIdsQueue);
-        }
-
-        slices.forEach(x=>pendingSyncSlices.delete(x)); deletedTrips.forEach(x=>deletedTripIdsQueue.delete(x)); persistSyncState();
-        const updates = { 'workspace/updatedAt': { '.sv': 'timestamp' } };
-        deletedTrips.forEach(delId => {
-          updates[`workspace/tripsMeta/${delId}`] = null;
-          updates[`workspace/tripsPrepMap/${delId}`] = null;
-          updates[`workspace/tripsDays/${delId}`] = null;
+        const { committedAt } = await commitSnapshotsAtomically(snapshots, deletedTrips);
+        sliceEntries.forEach(([raw, seq]) => {
+          if ((pendingSliceSeq.get(raw) ?? 0) === seq) { pendingSyncSlices.delete(raw); pendingSliceSeq.delete(raw); }
         });
-        slices.forEach(rawSlice => {
-          const [tripId, slice] = rawSlice.split('::');
-          const trip = workspace.trips.find(t => t.id === tripId); if (!trip) return;
-          const versionToken = `${TAB_SYNC_ID}:${localEditSeq}`;
-          const fullMeta = { id:trip.id, name:trip.name, defaultRegion:trip.defaultRegion, rates:trip.rates, quickInfo:trip.quickInfo, standaloneTickets:trip.standaloneTickets, _version:trip._version||versionToken, _coreVersion:trip._coreVersion||versionToken, _ratesVersion:trip._ratesVersion||versionToken, _quickVersion:trip._quickVersion||versionToken, _ticketsVersion:trip._ticketsVersion||versionToken, _updatedAt:{'.sv':'timestamp'} };
-          if (slice === 'ALL' || slice === 'META') updates[`workspace/tripsMeta/${trip.id}`] = fullMeta;
-          else if (slice === 'META_CORE') {
-            updates[`workspace/tripsMeta/${trip.id}/id`] = trip.id; updates[`workspace/tripsMeta/${trip.id}/name`] = trip.name; updates[`workspace/tripsMeta/${trip.id}/defaultRegion`] = trip.defaultRegion; updates[`workspace/tripsMeta/${trip.id}/_coreVersion`] = trip._coreVersion||versionToken; updates[`workspace/tripsMeta/${trip.id}/_updatedAt`] = {'.sv':'timestamp'};
-          } else if (slice === 'META_RATES') { updates[`workspace/tripsMeta/${trip.id}/rates`] = trip.rates; updates[`workspace/tripsMeta/${trip.id}/_ratesVersion`] = trip._ratesVersion||versionToken; }
-          else if (slice === 'META_QUICK') { updates[`workspace/tripsMeta/${trip.id}/quickInfo`] = trip.quickInfo; updates[`workspace/tripsMeta/${trip.id}/_quickVersion`] = trip._quickVersion||versionToken; }
-          else if (slice === 'META_TICKETS') { updates[`workspace/tripsMeta/${trip.id}/standaloneTickets`] = trip.standaloneTickets; updates[`workspace/tripsMeta/${trip.id}/_ticketsVersion`] = trip._ticketsVersion||versionToken; }
-          if (slice === 'ALL') {
-            const prepMap={}; trip.prep.forEach((item,idx)=>{prepMap[item.id]={...item,_order:idx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};}); updates[`workspace/tripsPrepMap/${trip.id}`]=prepMap;
-            const daysMap={}; trip.days.forEach((day,idx)=>{const itemsMap={};(day.items||[]).forEach((item,itemIdx)=>{itemsMap[item.id]={...item,_order:itemIdx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};});daysMap[day.id]={...day,items:itemsMap,_order:idx,_version:day._version||versionToken,_updatedAt:{'.sv':'timestamp'}};}); updates[`workspace/tripsDays/${trip.id}`]=daysMap;
-          } else if (slice === 'PREP') {
-            trip.prep.forEach((item,idx)=>{updates[`workspace/tripsPrepMap/${trip.id}/${item.id}`]={...item,_order:idx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};});
-          } else if (slice.startsWith('PREP_ITEM:')) {
-            const id=slice.slice(10), idx=trip.prep.findIndex(x=>x.id===id); updates[`workspace/tripsPrepMap/${trip.id}/${id}`]=idx>-1?{...trip.prep[idx],_order:idx,_version:trip.prep[idx]._version||versionToken,_updatedAt:{'.sv':'timestamp'}}:null;
-          } else if (slice.startsWith('DAY_ITEM:')) {
-            const [,dayId,itemId]=slice.split(':'), day=trip.days.find(x=>x.id===dayId), idx=day?.items.findIndex(x=>x.id===itemId)??-1, item=idx>-1?day.items[idx]:null;
-            updates[`workspace/tripsDays/${trip.id}/${dayId}/items/${itemId}`]=item?{...item,_order:idx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}}:null;
-          } else if (slice.startsWith('DAY:')) {
-            const id=slice.slice(4), idx=trip.days.findIndex(x=>x.id===id);
-            if(idx>-1){const day=trip.days[idx],itemsMap={};(day.items||[]).forEach((item,itemIdx)=>{itemsMap[item.id]={...item,_order:itemIdx,_version:item._version||versionToken,_updatedAt:{'.sv':'timestamp'}};});updates[`workspace/tripsDays/${trip.id}/${id}`]={...day,items:itemsMap,_order:idx,_version:day._version||versionToken,_updatedAt:{'.sv':'timestamp'}};} else updates[`workspace/tripsDays/${trip.id}/${id}`]=null;
-          }
-        });
-        await fetchWithRetry(`${FIREBASE_BASE_URL}/.json`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(updates) }, 3, 20000);
-        const tsRes=await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json`,{method:'GET'},1,10000);
-        const serverTs=Number(await tsRes.json())||Date.now(); workspace.updatedAt=serverTs; lastCloudPullAt=serverTs; localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(serverTs));
-        persistWorkspaceLocal(); syncRetryAttempt=0; setSyncBadge('', '☁️ 雙人已同步'); return true;
+        deletedTrips.forEach(id => deletedTripIdsQueue.delete(id));
+        cleanupWorkspaceDuplicates(workspace);
+        workspace.updatedAt=committedAt; lastCloudPullAt=committedAt;
+        localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(committedAt));
+        persistWorkspaceLocal(); persistSyncState(); syncRetryAttempt=0;
+        setSyncBadge(pendingSyncSlices.size?'syncing':'',pendingSyncSlices.size?'🔄 有新修改等待同步':'☁️ 原子同步完成');
+        if (pendingSyncSlices.size || deletedTripIdsQueue.size) setTimeout(flushPendingCloudPush, 0);
+        return true;
       } catch (err) {
-        slices.forEach(x=>pendingSyncSlices.add(x)); deletedTrips.forEach(x=>deletedTripIdsQueue.add(x)); persistSyncState();
-        setSyncBadge('error','⚠️ 離線暫存'); scheduleSyncRetry(); return false;
+        persistSyncState(); setSyncBadge('error','⚠️ 離線暫存'); scheduleSyncRetry(); return false;
       } finally { activeSyncCount=Math.max(0,activeSyncCount-1); }
     }
 
@@ -3094,10 +3199,11 @@
     function saveWorkspace(slices = 'ALL', immediate = false, targetTripId = null) {
       localEditSeq++; workspace.updatedAt=Math.max(Date.now(),(Number(workspace.updatedAt)||0)+1);
       const arr=Array.isArray(slices)?slices:[slices], token=`${TAB_SYNC_ID}:${localEditSeq}`;
-      if(arr.includes('ALL')&&!targetTripId) workspace.trips.forEach(t=>{markLocalSliceVersion(t,'ALL',token);pendingSyncSlices.add(`${t.id}::ALL`);});
-      else { const tripId=targetTripId||getActiveTrip().id, trip=workspace.trips.find(t=>t.id===tripId); arr.filter(Boolean).forEach(slice=>{markLocalSliceVersion(trip,slice,token);pendingSyncSlices.add(`${tripId}::${slice}`);}); }
-      persistWorkspaceLocal(); updateTicketsNavBadge(); persistSyncState(); clearTimeout(syncDebounceTimer);
-      if(!initialPullDone){setSyncBadge('syncing','☁️ 等待首次雲端讀取');return Promise.resolve(false);}
+      const queueSlice = (tripId, slice) => { const raw=`${tripId}::${slice}`; pendingSyncSlices.add(raw); pendingSliceSeq.set(raw,localEditSeq); };
+      if(arr.includes('ALL')&&!targetTripId) workspace.trips.forEach(t=>{markLocalSliceVersion(t,'ALL',token);queueSlice(t.id,'ALL');});
+      else { const tripId=targetTripId||getActiveTrip().id, trip=workspace.trips.find(t=>t.id===tripId); arr.filter(Boolean).forEach(slice=>{markLocalSliceVersion(trip,slice,token);queueSlice(tripId,slice);}); }
+      cleanupWorkspaceDuplicates(workspace); persistWorkspaceLocal(); updateTicketsNavBadge(); persistSyncState(); clearTimeout(syncDebounceTimer);
+      if(!initialPullDone){setSyncBadge('syncing','☁️ 正在取得雲端版本');return Promise.resolve(false);}
       if(immediate)return flushPendingCloudPush(); syncDebounceTimer=setTimeout(flushPendingCloudPush,350); return Promise.resolve(true);
     }
 
@@ -3105,41 +3211,46 @@
       const { skipFlush=false, preservePending=false } = options;
       if (pullInFlight) return pullInFlight;
       if (hasActiveDraft()) { setSyncBadge('error','✏️ 編輯完成後再套用雲端更新'); return false; }
-      if(!skipFlush){
+      if(!skipFlush && initialPullDone){
         await flushPendingCloudPush();
-        if(initialPullDone&&(pendingSyncSlices.size||deletedTripIdsQueue.size)){setSyncBadge('error','⚠️ 有未上傳修改，暫停套用雲端');return false;}
+        if(pendingSyncSlices.size||deletedTripIdsQueue.size){setSyncBadge('error','⚠️ 有未上傳修改，暫停套用雲端');return false;}
       }
-      if (pullInFlight) return pullInFlight;
       pullInFlight=(async()=>{
-        const seqAtStart=localEditSeq, localTs=Number(workspace.updatedAt)||0, previousCloudTs=lastCloudPullAt;
+        const seqAtStart=localEditSeq;
         const shouldPreserve=preservePending||!initialPullDone||pendingSyncSlices.size>0||deletedTripIdsQueue.size>0;
         const snapshots=shouldPreserve?capturePendingSnapshots():[], deletedIds=new Set(deletedTripIdsQueue);
         try{
-          const tsRes=await fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/updatedAt.json?t=${Date.now()}`,{method:'GET'},1,10000); const cloudTs=Number(await tsRes.json())||0;
-          if(!forceOverride&&initialPullDone&&cloudTs>0&&cloudTs<=lastCloudPullAt){setSyncBadge('','☁️ 雙人已同步');return true;}
-          const [metaRes,prepRes,daysRes]=await Promise.all([
-            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsMeta.json?t=${Date.now()}`,{method:'GET'},1,15000),
-            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsPrepMap.json?t=${Date.now()}`,{method:'GET'},1,15000),
-            fetchWithRetry(`${FIREBASE_BASE_URL}/workspace/tripsDays.json?t=${Date.now()}`,{method:'GET'},1,15000)
-          ]);
-          const [tripsMeta,tripsPrepMap,tripsDays]=await Promise.all([metaRes.json(),prepRes.json(),daysRes.json()]);
-          if(localEditSeq!==seqAtStart&&!shouldPreserve){setSyncBadge('error','✏️ 已保留本機編輯；稍後再套用雲端更新');return false;}
-          initialPullDone=true; lastCloudPullAt=cloudTs; localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(cloudTs));
-          if(!tripsMeta||typeof tripsMeta!=='object'){
-            workspace.updatedAt=cloudTs||localTs; persistWorkspaceLocal(); if(!cloudTs && !pendingSyncSlices.size && !deletedTripIdsQueue.size && !hadLocalWorkspaceAtBoot) saveWorkspace('ALL'); return true;
+          const { node } = await fetchWorkspaceWithEtag();
+          let cloudModel=workspaceNodeToModel(node,workspace.activeTripId);
+          if(!cloudModel){
+            initialPullDone=true;
+            if(!pendingSyncSlices.size&&!deletedTripIdsQueue.size) saveWorkspace('ALL'); else setTimeout(flushPendingCloudPush,0);
+            return true;
           }
-          const currentActiveId=workspace.activeTripId;
-          const rebuiltTrips=Object.values(tripsMeta).filter(Boolean).map(meta=>{
-            const prepMap=tripsPrepMap?.[meta.id]||{}, daysMap=tripsDays?.[meta.id]||{};
-            const cloudPrep=Object.values(prepMap).filter(Boolean).sort((x,y)=>(x._order??0)-(y._order??0));
-            const cloudDays=Object.values(daysMap).filter(Boolean).sort((x,y)=>(x._order??0)-(y._order??0)).map(day=>{day.items=day.items?(Array.isArray(day.items)?day.items:Object.values(day.items).filter(Boolean).sort((x,y)=>(x._order??0)-(y._order??0))):[];return day;});
-            return {...meta,standaloneTickets:Array.isArray(meta.standaloneTickets)?meta.standaloneTickets:[],quickInfo:Array.isArray(meta.quickInfo)?meta.quickInfo:deepClone(DEFAULT_QUICK_INFO),prep:cloudPrep,days:cloudDays};
-          });
-          if(!rebuiltTrips.length)return false;
-          workspace={updatedAt:cloudTs||localTs,activeTripId:rebuiltTrips.some(t=>t.id===currentActiveId)?currentActiveId:rebuiltTrips[0].id,trips:rebuiltTrips};
-          if(shouldPreserve)applyPendingSnapshots(snapshots,deletedIds,previousCloudTs);
-          normalizeAllTripsData(); extractInlineBase64FromWorkspace(workspace,true); persistWorkspaceLocal(); renderActiveViewOnly();
-          setSyncBadge(pendingSyncSlices.size||deletedTripIdsQueue.size?'syncing':'',pendingSyncSlices.size||deletedTripIdsQueue.size?'🔄 已合併，等待上傳':'☁️ 雙人已同步');
+          if(localEditSeq!==seqAtStart&&!shouldPreserve){setSyncBadge('error','✏️ 已保留本機編輯；稍後再套用雲端更新');return false;}
+          if(!forceOverride&&initialPullDone&&Number(cloudModel.updatedAt)>0&&Number(cloudModel.updatedAt)<=lastCloudPullAt){setSyncBadge('','☁️ 原子同步完成');return true;}
+          const currentActiveId=workspace.activeTripId, currentDayId=selectedDayId;
+          if(shouldPreserve) cloudModel=mergeSnapshotsIntoModel(cloudModel,snapshots,deletedIds);
+          const removed=cleanupWorkspaceDuplicates(cloudModel);
+          workspace=cloudModel;
+          workspace.activeTripId=workspace.trips.some(t=>t.id===currentActiveId)?currentActiveId:workspace.trips[0].id;
+          initialPullDone=true; lastCloudPullAt=Number(workspace.updatedAt)||Date.now();
+          localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(lastCloudPullAt));
+          normalizeAllTripsData(); extractInlineBase64FromWorkspace(workspace,true); persistWorkspaceLocal();
+          const active=getActiveTrip(); selectedDayId=active.days.some(d=>d.id===currentDayId)?currentDayId:pickInitialDayForTrip(active);
+          renderActiveViewOnly();
+          if(removed) {
+            try {
+              const cleanupCommit=await commitSnapshotsAtomically([],new Set());
+              workspace.updatedAt=cleanupCommit.committedAt; lastCloudPullAt=cleanupCommit.committedAt;
+              localStorage.setItem(STORAGE_KEY_LAST_CLOUD_PULL,String(lastCloudPullAt)); persistWorkspaceLocal();
+              showToast(`🧹 已從雲端清理 ${removed} 項同步造成的重複內容`);
+            } catch (cleanupError) {
+              setSyncBadge('error','⚠️ 重複內容已在本機清理，雲端稍後重試');
+              scheduleSyncRetry();
+            }
+          }
+          setSyncBadge(pendingSyncSlices.size||deletedTripIdsQueue.size?'syncing':'',pendingSyncSlices.size||deletedTripIdsQueue.size?'🔄 已合併，等待原子上傳':'☁️ 原子同步完成');
           if(pendingSyncSlices.size||deletedTripIdsQueue.size)setTimeout(flushPendingCloudPush,0);
           return true;
         }catch(err){setSyncBadge('error','⚠️ 連線異常');return false;}
@@ -3301,8 +3412,7 @@
     function switchBottomTab(targetId) {
       discardUnsavedDrafts();
       currentTabId = targetId;
-        persistView();
-        document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === targetId));
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === targetId));
       document.querySelectorAll('.bottom-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === targetId));
       window.scrollTo({ top: 0, behavior: 'smooth' });
       renderActiveViewOnly();
@@ -3391,7 +3501,7 @@
         const item = trip.quickInfo[Number(btn.dataset.qiIdx)];
         if (item) copyTextWithToast(item.copyVal || item.body, `已複製：${item.title}`);
       } else if (act === 'add') {
-        trip.quickInfo.push({ id: 'qi-' + Date.now(), title: '📝 自訂備忘資料', copyVal: '', body: '' });
+        trip.quickInfo.push({ id: makeUniqueId('qi'), title: '📝 自訂備忘資料', copyVal: '', body: '' });
         renderQuickInfoModal();
       } else if (act === 'save') {
         trip.quickInfo.forEach((item, idx) => {
@@ -3441,7 +3551,7 @@
       const b64 = await compressImageToDataUrl(fileInput.files[0], true);
       if (b64) {
         const imgRef = storeImageAsset(b64, true);
-        getActiveTrip().standaloneTickets.unshift({ id: newUniqueId('tk'), label, data: imgRef, used: false });
+        getActiveTrip().standaloneTickets.unshift({ id: makeUniqueId('tk'), label, data: imgRef, used: false });
         saveWorkspace('META_TICKETS');
         $('addTicketModal').classList.remove('open');
         renderTicketsPage();
@@ -3752,8 +3862,7 @@
       discardUnsavedDrafts();
       const trip = getActiveTrip();
       selectedDayId = card.dataset.day;
-        persistView();
-        dayTagFilter = 'ALL';
+      dayTagFilter = 'ALL';
       renderDayNavStrip(false);
       renderSingleDayItinerary();
 
@@ -3844,7 +3953,7 @@
 
       const moveDayOptions = trip.days.filter(d => d.id !== day.id).map(d => `<option value="${d.id}">${escapeHtml(d.badge)}</option>`).join('');
 
-      
+      const visibleSpotIds = day.items.filter(spot => editingSpotId === spot.id || dayTagFilter === 'ALL' || spot.tag === dayTagFilter).map(spot => spot.id);
       let cardsHtml = '';
       day.items.forEach((spot, spotIdx) => {
         if (editingSpotId !== spot.id && dayTagFilter !== 'ALL' && spot.tag !== dayTagFilter) return;
@@ -3930,7 +4039,7 @@
         } else {
           const destQuery = spot.mapQuery || spot.title;
           cardsHtml += `
-            <article class="spot-card draggable-spot ${spot.done ? 'done' : ''}" data-spot-id="${escapeHtml(spot.id)}" data-spot-idx="${spotIdx}">
+            <article class="spot-card ${spot.done ? 'done' : ''}" data-spot-id="${escapeHtml(spot.id)}" data-spot-idx="${spotIdx}">
               <div class="spot-top">
                 <div class="spot-meta-left">
                   <span class="spot-time">${escapeHtml(formatSpotTime(spot))}</span>
@@ -3941,7 +4050,7 @@
                   <input type="checkbox" style="accent-color:var(--accent); width:16px; height:16px;" ${spot.done ? 'checked' : ''} data-it-change="toggle-done" /> 完成
                 </label>
               </div>
-              <div class="spot-title"><span class="drag-hint" aria-hidden="true">⠿</span>${escapeHtml(spot.title)}</div>
+              <div class="spot-title">${escapeHtml(spot.title)}</div>
               ${spot.mapQuery ? `<div class="spot-address-line">📌 ${escapeHtml(spot.mapQuery)}</div>` : ''}
               ${spot.mapCode ? `<button type="button" class="spot-mapcode-pill" data-it-action="copy-mapcode">🚗 ${escapeHtml(spot.mapCode)} (點擊複製)</button>` : ''}
               ${spot.note ? `<div class="spot-note">${escapeHtml(spot.note)}</div>` : ''}
@@ -3960,6 +4069,8 @@
                   <select class="move-day-select" data-it-change="move-day" aria-label="移動行程至其他天">
                     <option value="">移至日期…</option>${moveDayOptions}
                   </select>
+                  <button type="button" class="mini-btn" ${visibleSpotIds.indexOf(spot.id) <= 0 ? 'disabled' : ''} data-it-action="move-up">↑</button>
+                  <button type="button" class="mini-btn" ${visibleSpotIds.indexOf(spot.id) >= visibleSpotIds.length - 1 ? 'disabled' : ''} data-it-action="move-down">↓</button>
                   <button type="button" class="mini-btn" data-it-action="edit-spot">編輯</button>
                   <button type="button" class="mini-btn del" data-it-action="delete-spot">刪除</button>
                 </div>
@@ -4009,8 +4120,8 @@
       } else if (action === 'add-spot') {
         discardUnsavedDrafts();
         dayTagFilter = 'ALL';
-        const newId = newUniqueId('sp');
-        day.items.push({ id: newId, startTime: '12:00', endTime: '15:00', tag: '景點', reserved: false, title: '', mapQuery: '', mapCode: '', note: '', done: false, img: '', qrs: [], isNew: true });
+        const newId = makeUniqueId('sp');
+        day.items.push({ id: newId, _operationId:newId, _createdAt:Date.now(), startTime: '12:00', endTime: '15:00', tag: '景點', reserved: false, title: '', mapQuery: '', mapCode: '', note: '', done: false, img: '', qrs: [], isNew: true });
         tempSpotImgDraft[newId] = '';
         tempQrDrafts[newId] = [];
         editingSpotId = newId;
@@ -4046,7 +4157,7 @@
         fileInput.value = '';
         if (labelInput) labelInput.value = '';
         if (b64) {
-          (tempQrDrafts[spot.id] ||= []).push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label, data:storeImageAsset(b64,true), used:false });
+          (tempQrDrafts[spot.id] ||= []).push({ id:makeUniqueId('qr'), label, data:storeImageAsset(b64,true), used:false });
           renderSingleDayItinerary();
           showToast('✅ 已加入 QR Code');
         } else showToast('⚠️ 圖片格式不支援或處理失敗');
@@ -4073,7 +4184,7 @@
         const pendingQrLabel = $(`new-qr-label-${spot.id}`)?.value.trim() || '';
         if (pendingQrInput?.files?.[0]) {
           const qrB64 = await compressImageToDataUrl(pendingQrInput.files[0], true);
-          if (qrB64) spot.qrs.push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label:pendingQrLabel, data:storeImageAsset(qrB64,true), used:false }); else showToast('⚠️ QR 圖片處理失敗，其他行程內容仍已儲存');
+          if (qrB64) spot.qrs.push({ id:makeUniqueId('qr'), label:pendingQrLabel, data:storeImageAsset(qrB64,true), used:false }); else showToast('⚠️ QR 圖片處理失敗，其他行程內容仍已儲存');
         }
 
         delete tempSpotImgDraft[spot.id];
@@ -4096,6 +4207,15 @@
         launchUberWithDestination(spot.mapQuery || spot.title);
       } else if (action === 'view-qrs' && spot) {
         openQrViewerModal(spot.title, spot.qrs);
+      } else if ((action === 'move-up' || action === 'move-down') && spot) {
+        const visibleIds = day.items.filter(x => dayTagFilter === 'ALL' || x.tag === dayTagFilter).map(x => x.id);
+        const visibleIndex = visibleIds.indexOf(spot.id), targetVisibleIndex = visibleIndex + (action === 'move-up' ? -1 : 1);
+        if (targetVisibleIndex >= 0 && targetVisibleIndex < visibleIds.length) {
+          const otherIndex = day.items.findIndex(x => x.id === visibleIds[targetVisibleIndex]), currentIndex = day.items.findIndex(x => x.id === spot.id);
+          [day.items[currentIndex], day.items[otherIndex]] = [day.items[otherIndex], day.items[currentIndex]];
+          day.items.forEach((item,idx)=>item._order=idx);
+          saveWorkspace(day.items.map(item=>`DAY_ITEM:${day.id}:${item.id}`)); renderSingleDayItinerary();
+        }
       } else if (action === 'delete-spot' && spot) {
         const delIdx = day.items.findIndex(s => s.id === spot.id);
         if (delIdx > -1) {
@@ -4163,54 +4283,6 @@
       }
     });
 
-      // Long-press reordering: only on the unfiltered itinerary, never while editing.
-      (() => {
-        const root = $('itineraryContainer');
-        let drag = null, timer = null;
-        const clear = () => { clearTimeout(timer); timer = null; };
-        function finish(commit) {
-          clear(); if (!drag) return;
-          const state = drag; drag = null;
-          state.card.classList.remove('dragging');
-          root.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
-          if (!commit || !state.active || !state.target || state.target === state.id) return;
-          const trip = workspace.trips.find(t => t.id === state.tripId);
-          const day = trip?.days.find(d => d.id === state.dayId);
-          if (!day) return;
-          const from = day.items.findIndex(i => i.id === state.id);
-          const to = day.items.findIndex(i => i.id === state.target);
-          if (from < 0 || to < 0 || from === to) return;
-          const [moved] = day.items.splice(from, 1);
-          day.items.splice(to, 0, moved);
-          day.items.forEach((item, idx) => { item._order = idx; });
-          saveWorkspace(day.items.map(item => `DAY_ITEM:${day.id}:${item.id}`));
-          renderSingleDayItinerary();
-          showToast('✅ 行程次序已更新並排入雲端同步');
-        }
-        function begin(card, x, y, touch) {
-          if (drag || hasActiveDraft() || dayTagFilter !== 'ALL' || !card) return;
-          const trip = getActiveTrip();
-          drag = { card, id:card.dataset.spotId, dayId:selectedDayId, tripId:trip.id, x, y, active:false, target:null, touch };
-          timer = setTimeout(() => { if (drag) { drag.active=true; card.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(20); showToast('拖曳至目標位置後放開'); } }, 420);
-        }
-        function move(x,y,event) {
-          if (!drag) return;
-          if (!drag.active) { if (Math.hypot(x-drag.x,y-drag.y)>12) finish(false); return; }
-          if (event?.cancelable) event.preventDefault();
-          const over = document.elementFromPoint(x,y)?.closest('.draggable-spot');
-          root.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
-          if (over && over !== drag.card) { over.classList.add('drag-over'); drag.target=over.dataset.spotId; }
-          const edge=65; if(y<edge) window.scrollBy(0,-14); else if(y>window.innerHeight-edge) window.scrollBy(0,14);
-        }
-        root.addEventListener('touchstart', e => { const card=e.target.closest('.draggable-spot'); if (!card || e.target.closest('button,a,input,select,textarea,label')) return; const t=e.touches[0]; if(t) begin(card,t.clientX,t.clientY,true); }, {passive:true});
-        root.addEventListener('touchmove', e => { if (drag?.touch && e.touches[0]) move(e.touches[0].clientX,e.touches[0].clientY,e); }, {passive:false});
-        root.addEventListener('touchend', () => { if(drag?.touch) finish(true); });
-        root.addEventListener('touchcancel', () => { if(drag?.touch) finish(false); });
-        root.addEventListener('pointerdown', e => { if(e.pointerType==='touch'||e.button!==0)return; const card=e.target.closest('.draggable-spot'); if(card && !e.target.closest('button,a,input,select,textarea,label')) begin(card,e.clientX,e.clientY,false); });
-        window.addEventListener('pointermove', e => { if(drag && !drag.touch) move(e.clientX,e.clientY,e); });
-        window.addEventListener('pointerup', () => { if(drag && !drag.touch) finish(true); });
-        window.addEventListener('blur', () => finish(false));
-      })();
     function openQrViewerModal(title, qrs) {
       $('qrViewerTitle').textContent = `📱 ${title}`;
       $('qrViewerList').innerHTML = (qrs || []).map((qr, i) => `
@@ -4337,7 +4409,7 @@
       updateShoppingBudgetSummary();
 
       let visibleCount = 0;
-      
+      const visiblePrepIds = trip.prep.filter(item => editingPrepId === item.id || matchesShopFilter(item)).map(item => item.id);
 
       patchContainerHtml(container, trip.prep.map((item, idx) => {
         if (editingPrepId !== item.id && !matchesShopFilter(item)) return '';
@@ -4518,6 +4590,8 @@
                 <div class="card-actions">
                   <div>${item.qrs.length ? `<button type="button" class="qr-trigger-btn" data-prep-action="view-qrs">📱 QR Code (${item.qrs.length})</button>` : ''}</div>
                   <div style="display:flex; gap:5px; align-items:center;">
+                    <button type="button" class="mini-btn" ${visiblePrepIds.indexOf(item.id) <= 0 ? 'disabled' : ''} data-prep-action="move-up">↑</button>
+                    <button type="button" class="mini-btn" ${visiblePrepIds.indexOf(item.id) >= visiblePrepIds.length - 1 ? 'disabled' : ''} data-prep-action="move-down">↓</button>
                     <button type="button" class="mini-btn" data-prep-action="edit">編輯</button>
                     <button type="button" class="mini-btn del" data-prep-action="delete">刪除</button>
                   </div>
@@ -4594,7 +4668,7 @@
         fileInput.value = '';
         if (labelInput) labelInput.value = '';
         if (b64) {
-          (tempPrepQrDrafts[id] ||= []).push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label, data:storeImageAsset(b64,true), used:false });
+          (tempPrepQrDrafts[id] ||= []).push({ id:makeUniqueId('qr'), label, data:storeImageAsset(b64,true), used:false });
           renderPrepList();
           showToast('✅ 已加入 QR Code');
         } else showToast('⚠️ 圖片格式不支援或處理失敗');
@@ -4623,7 +4697,7 @@
         const extraImgs = await compressFilesSequential(pendingImgFiles, false);
         const extraQr = pendingQrFile ? await compressImageToDataUrl(pendingQrFile, true) : null;
         extraImgs.filter(Boolean).forEach(data => nextItem.imgs.push(storeImageAsset(data, true)));
-        if (extraQr) nextItem.qrs.push({ id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7), label:pendingQrLabel, data:storeImageAsset(extraQr,true), used:false });
+        if (extraQr) nextItem.qrs.push({ id:makeUniqueId('qr'), label:pendingQrLabel, data:storeImageAsset(extraQr,true), used:false });
 
         Object.assign(item,nextItem); delete item.img; delete item.isNew;
         trip.prep.forEach((entry,i)=>entry._order=i);
@@ -4634,6 +4708,10 @@
         openMediaLightbox(actEl.dataset.imgRef || actEl.src, item.title, false);
       } else if (action === 'view-qrs') {
         openQrViewerModal(item.title, item.qrs);
+      } else if (action === 'move-up' || action === 'move-down') {
+        const visibleIds = trip.prep.filter(matchesShopFilter).map(x=>x.id);
+        const vi=visibleIds.indexOf(id), ti=vi+(action==='move-up'?-1:1);
+        if(ti>=0 && ti<visibleIds.length){ const a=trip.prep.findIndex(x=>x.id===id), b=trip.prep.findIndex(x=>x.id===visibleIds[ti]); [trip.prep[a],trip.prep[b]]=[trip.prep[b],trip.prep[a]]; trip.prep.forEach((p,i)=>p._order=i); saveWorkspace(trip.prep.map(p=>`PREP_ITEM:${p.id}`)); renderPrepList(); }
       } else if (action === 'delete') {
         const delIdx = trip.prep.findIndex(p => p.id === id);
         if (delIdx > -1) {
@@ -4684,8 +4762,8 @@
       discardUnsavedDrafts();
       shopFilterMode = 'ALL';
       renderShopFilterPills();
-      const newId = newUniqueId('p');
-      getActiveTrip().prep.unshift({ id: newId, category: '手信', currency: 'JPY', price: '', taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: getTodayIsoString(), linkedDayId: '', url: '', title: '', note: '', done: false, imgs: [], qrs: [], _order: 0, isNew: true });
+      const newId = makeUniqueId('p');
+      getActiveTrip().prep.unshift({ id: newId, _operationId:newId, _createdAt:Date.now(), category: '手信', currency: 'JPY', price: '', taxRefund: 0, taxCompany: '', payment: '信用卡', payer: '我', proxyFor: '', proxyPaid: false, buyDate: getTodayIsoString(), linkedDayId: '', url: '', title: '', note: '', done: false, imgs: [], qrs: [], _order: 0, isNew: true });
       tempPrepImgDrafts[newId] = [];
       tempPrepQrDrafts[newId] = [];
       editingPrepId = newId;
@@ -4720,13 +4798,17 @@
       const count = Math.max(1, Math.min(21, parseInt($('newTripDaysCount').value, 10) || 5));
       const cityLabel = CITY_COORDS[region]?.short || '目的地';
 
-      const newDays = Array.from({ length: count }, (_, i) => ({
-        id: `d-${Date.now()}-${i}`, badge: `DAY ${i + 1}`, isoDate: '', date: `第 ${i + 1} 天`, shortDate: `Day ${i + 1}`, city: cityLabel, region,
-        items: [{ id: `sp-${Date.now()}-${i}`, startTime: '10:00', endTime: '12:00', tag: '景點', reserved: false, title: `${cityLabel} 行程待規劃`, mapQuery: cityLabel, mapCode: '', note: '點擊「編輯」輸入詳細時間與地點。', done: false, img: '', qrs: [] }]
-      }));
+      const newDays = Array.from({ length: count }, (_, i) => {
+        const dayId = makeUniqueId('day'), spotId = makeUniqueId('sp'), createdAt = Date.now();
+        return {
+          id:dayId, _operationId:dayId, _createdAt:createdAt, badge: `DAY ${i + 1}`, isoDate: '', date: `第 ${i + 1} 天`, shortDate: `Day ${i + 1}`, city: cityLabel, region,
+          items: [{ id:spotId, _operationId:spotId, _createdAt:createdAt, startTime: '10:00', endTime: '12:00', tag: '景點', reserved: false, title: `${cityLabel} 行程待規劃`, mapQuery: cityLabel, mapCode: '', note: '點擊「編輯」輸入詳細時間與地點。', done: false, img: '', qrs: [] }]
+        };
+      });
 
+      const newTripId = makeUniqueId('trip');
       const newTrip = {
-        id: newUniqueId('trip'), name, defaultRegion: region, rates: { JPY: 0.052, KRW: 0.0059 },
+        id:newTripId, _operationId:newTripId, _createdAt:Date.now(), name, defaultRegion: region, rates: { JPY: 0.052, KRW: 0.0059 },
         quickInfo: deepClone(DEFAULT_QUICK_INFO), standaloneTickets: [], prep: [], days: newDays
       };
       discardUnsavedDrafts();
@@ -4758,7 +4840,8 @@
       const trip = getActiveTrip();
       const nextNum = trip.days.length + 1;
       const lastRegion = trip.days[trip.days.length - 1]?.region || trip.defaultRegion || 'fukuoka';
-      const newDay = { id: 'day-' + Date.now(), badge: `DAY ${nextNum}`, isoDate: '', date: `第 ${nextNum} 天`, shortDate: `Day ${nextNum}`, city: CITY_COORDS[lastRegion]?.short || '目的地', region: lastRegion, items: [] };
+      const newDayId = makeUniqueId('day');
+      const newDay = { id:newDayId, _operationId:newDayId, _createdAt:Date.now(), badge: `DAY ${nextNum}`, isoDate: '', date: `第 ${nextNum} 天`, shortDate: `Day ${nextNum}`, city: CITY_COORDS[lastRegion]?.short || '目的地', region: lastRegion, items: [] };
       trip.days.push(newDay);
       selectedDayId = newDay.id;
       saveWorkspace(`DAY:${newDay.id}`);
@@ -4909,8 +4992,6 @@
       }
     };
 
-    window.addEventListener('pagehide', persistView);
-    let viewScrollTimer; window.addEventListener('scroll', () => { clearTimeout(viewScrollTimer); viewScrollTimer = setTimeout(persistView, 180); }, {passive:true});
     window.addEventListener('storage', e => {
       if(e.key!==STORAGE_KEY_WORKSPACE||!e.newValue) return;
       try{
@@ -4932,14 +5013,12 @@
       renderWeatherCityButtons();
       initShopFilterDropdown();
       const firstTrip = getActiveTrip();
-      selectedDayId = restoreSelectedDay(firstTrip);
-        if (['view-itinerary','view-shopping','view-tickets','view-weather','view-fx'].includes(restoredView.tabId)) { currentTabId = restoredView.tabId; document.querySelectorAll('.tab-view').forEach(sec => sec.classList.toggle('active', sec.id === currentTabId)); document.querySelectorAll('.bottom-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === currentTabId)); }
+      selectedDayId = pickInitialDayForTrip(firstTrip);
       renderDayNavStrip(true);
       renderSingleDayItinerary();
       updateTicketsNavBadge();
-        renderActiveViewOnly();
-        requestAnimationFrame(() => { if (Number.isFinite(restoredView.scrollY)) window.scrollTo(0, Math.max(0, restoredView.scrollY)); });
-        const firstDay = firstTrip.days.find(d => d.id === selectedDayId) || firstTrip.days[0];
+
+      const firstDay = firstTrip.days.find(d => d.id === selectedDayId) || firstTrip.days[0];
       if (firstDay) {
         const firstSpot = firstDay.items.find(s => !s.done) || firstDay.items[0];
         if (firstSpot) focusMap(firstSpot.mapQuery || firstSpot.title, firstSpot.title, `${firstDay.date} ｜ ${formatSpotTime(firstSpot)}`, firstDay.region);
