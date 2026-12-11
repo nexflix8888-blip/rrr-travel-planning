@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BMjwTwTMAlNB0jD10iD85PSqKkAboNSbvL4NmR8spio='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UDi5IJ6JkYLPTFop/+/5SXzJ6K5x+G2N/vAmhW0/CYI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://travel-plan-7bcd8-default-rtdb.asia-southeast1.firebasedatabase.app https://api.open-meteo.com; frame-src https://maps.google.com https://www.google.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#F9F8F6" />
@@ -2689,7 +2689,7 @@
           else if (oldNode instanceof HTMLSelectElement && document.activeElement !== oldNode) oldNode.value = newNode.value;
         }
         const oldChildren=[...oldNode.childNodes], keyed=new Map(oldChildren.map(n=>[keyOf(n),n]).filter(([k])=>k));
-        [...newNode.childNodes].forEach((next,i)=>{let current=(keyOf(next)&&keyed.get(keyOf(next)))||oldNode.childNodes[i];if(!current){oldNode.appendChild(next.cloneNode(true));return;}if(current!==oldNode.childNodes[i])oldNode.insertBefore(current,oldNode.childNodes[i]||null);sync(current,next);});
+        [...newNode.childNodes].forEach((next,i)=>{const nk=keyOf(next);let current=nk?keyed.get(nk):oldNode.childNodes[i];if(nk)keyed.delete(nk);if(current&&!nk&&keyOf(current))current=null;if(!current){oldNode.insertBefore(next.cloneNode(true),oldNode.childNodes[i]||null);return;}if(current!==oldNode.childNodes[i])oldNode.insertBefore(current,oldNode.childNodes[i]||null);sync(current,next);});
         while(oldNode.childNodes.length>newNode.childNodes.length)oldNode.lastChild.remove();
       };
       const holder=document.createElement(root.tagName||'div'); holder.append(...tpl.content.cloneNode(true).childNodes); sync(root,holder,true);
@@ -2825,6 +2825,7 @@
       item.url = item.url ?? '';
       item.linkedDayId = item.linkedDayId ?? '';
       item.taxRefund = Number(item.taxRefund) || 0;
+        { const pct = Number(item.taxPercent); item.taxPercent = Number.isFinite(pct) && pct > 0 && pct <= 100 ? pct : ''; }
       item.taxCompany = item.taxCompany ?? '';
       item.proxyFor = item.proxyFor ?? '';
       item.proxyPaid = Boolean(item.proxyPaid);
@@ -4385,7 +4386,17 @@
       });
     }
 
-    function isTaxFreeEligible(currency, price, category) {
+    const TAX_PERCENT_RE = /^\s*(\d+(?:\.\d+)?|\.\d+)\s*[%％]\s*$/;
+      function parseTaxPercent(raw) {
+        const m = String(raw ?? '').replace(/[０-９．]/g, c => c === '．' ? '.' : String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).match(TAX_PERCENT_RE);
+        if (!m) return null;
+        const pct = Number(m[1]);
+        return Number.isFinite(pct) && pct >= 0 && pct <= 100 ? pct : Number.NaN;
+      }
+      function calcTaxFromPercent(price, pct) {
+        return Math.round((Number(price) || 0) * pct) / 100;
+      }
+      function isTaxFreeEligible(currency, price, category) {
       if (['現金', '電話卡', '保險', '機票', '酒店', '租車', '門票', '餐廳訂位', '入境Visa'].includes(category)) return false;
       const val = Number(price) || 0;
       return (currency === 'JPY' && val >= 5000) || (currency === 'KRW' && val >= 15000);
@@ -4515,8 +4526,8 @@
                   </div>
                 </div>
                 <div class="form-field-group">
-                  <span class="form-sublabel">🧾 退稅金額（自動扣減，支援算式）</span>
-                  <input type="text" inputmode="decimal" class="edit-input" style="font-weight:700; color:#2B6CB0;" id="prep-tax-${item.id}" data-math-preview="prep-tax-prev-${item.id}" value="${escapeHtml(item.taxRefund ?? '')}" />
+                  <span class="form-sublabel">🧾 退稅金額（自動扣減，支援算式或 %，例如 10%）</span>
+                    <input type="text" inputmode="text" class="edit-input" style="font-weight:700; color:#2B6CB0;" id="prep-tax-${item.id}" data-math-preview="prep-tax-prev-${item.id}" data-tax-for="${escapeHtml(item.id)}" placeholder="金額或 % (例如 10%)" value="${escapeHtml(item.taxPercent ? `${item.taxPercent}%` : (item.taxRefund ?? ''))}" />
                   <span class="math-preview-hint" id="prep-tax-prev-${item.id}"></span>
                 </div>
                 <div class="form-field-group">
@@ -4594,7 +4605,7 @@
           priceHtml = taxVal > 0
             ? `<div class="prep-price-box">
                  <span style="font-size:12px; color:var(--text-sub); text-decoration:line-through;">${grossPrice.toLocaleString()} ${cur}</span>
-                 <span class="prep-tax-deduct">🧾 退稅 -${taxVal.toLocaleString()}</span>
+                 <span class="prep-tax-deduct">🧾 退稅${item.taxPercent ? ` ${item.taxPercent}%` : ''} -${taxVal.toLocaleString()}</span>
                  <span class="prep-orig-price">實付 ${netPrice.toLocaleString()} ${cur}</span>
                  ${cur !== 'HKD' ? `<span class="prep-hkd-conv">≈ ${netHkdVal.toFixed(2)} HKD</span>` : ''}
                </div>`
@@ -4653,12 +4664,26 @@
       hydrateLazyImages(container); restoreFormState(container, formSnapshot); wireFormLabels(container);
     }
 
-    $('prepList').addEventListener('input', (e) => {
-      const targetId = e.target.dataset.mathPreview;
-      if (!targetId) return;
-      const prevEl = $(targetId);
-      if (!prevEl) return;
-      const raw = e.target.value.trim();
+    function updateTaxPercentPreview(id) {
+        const taxInput = $(`prep-tax-${id}`), prevEl = $(`prep-tax-prev-${id}`);
+        if (!taxInput || !prevEl) return false;
+        const pct = parseTaxPercent(taxInput.value);
+        if (pct === null) return false;
+        const priceRaw = $(`prep-price-${id}`)?.value ?? '';
+        const price = String(priceRaw).trim() === '' ? 0 : evaluateMathAmount(priceRaw);
+        if (!Number.isFinite(pct)) prevEl.textContent = '⚠️ 百分比需介乎 0%–100%';
+        else if (!Number.isFinite(price) || price <= 0) prevEl.textContent = '⚠️ 請先輸入含稅原價';
+        else { const tax = calcTaxFromPercent(price, pct); prevEl.textContent = `= ${tax.toLocaleString()}（${price.toLocaleString()} × ${pct}%），實付 ${Math.max(0, price - tax).toLocaleString()}`; }
+        return true;
+      }
+      $('prepList').addEventListener('input', (e) => {
+        if (e.target.id?.startsWith('prep-price-')) updateTaxPercentPreview(e.target.id.slice(11));
+        const targetId = e.target.dataset.mathPreview;
+        if (!targetId) return;
+        const prevEl = $(targetId);
+        if (!prevEl) return;
+        if (e.target.dataset.taxFor && updateTaxPercentPreview(e.target.dataset.taxFor)) return;
+        const raw = e.target.value.trim();
       if (/[+\-*/()]/.test(raw)) {
         const val = evaluateMathAmount(raw);
         prevEl.textContent = Number.isFinite(val) ? `= ${val.toLocaleString()}` : '⚠️ 算式無效';
@@ -4727,13 +4752,17 @@
       } else if (action === 'confirm') {
         if (actEl.disabled) return; actEl.disabled = true;
         const parseAmount = value => String(value ?? '').trim() === '' ? 0 : evaluateMathAmount(value);
-        const parsedPrice=parseAmount($(`prep-price-${id}`).value), parsedTax=parseAmount($(`prep-tax-${id}`).value);
-        if(!Number.isFinite(parsedPrice)||!Number.isFinite(parsedTax)){ actEl.disabled=false; return showToast('⚠️ 價格或退稅算式無效'); }
+        const parsedPrice=parseAmount($(`prep-price-${id}`).value);
+            const taxRaw=$(`prep-tax-${id}`).value, taxPct=parseTaxPercent(taxRaw);
+            if(taxPct!==null && !Number.isFinite(taxPct)){ actEl.disabled=false; return showToast('⚠️ 退稅百分比需介乎 0%–100%'); }
+            const parsedTax = taxPct!==null ? calcTaxFromPercent(parsedPrice, taxPct) : parseAmount(taxRaw);
+            if(!Number.isFinite(parsedPrice)||!Number.isFinite(parsedTax)){ actEl.disabled=false; return showToast('⚠️ 價格或退稅算式無效'); }
+            if(parsedTax>parsedPrice){ actEl.disabled=false; return showToast('⚠️ 退稅金額不可大於含稅原價'); }
 
         const nextItem = {
           category:$(`prep-cat-${id}`).value, payment:$(`prep-pay-${id}`).value, payer:$(`prep-payer-${id}`).value,
           proxyFor:$(`prep-proxy-for-${id}`)?.value.trim()||'', proxyPaid:Boolean($(`prep-proxy-paid-${id}`)?.checked),
-          currency:$(`prep-cur-${id}`).value, price:parsedPrice, taxRefund:parsedTax, taxCompany:$(`prep-tax-co-${id}`).value,
+          currency:$(`prep-cur-${id}`).value, price:parsedPrice, taxRefund:parsedTax, taxPercent:(taxPct!==null && taxPct>0)?taxPct:'', taxCompany:$(`prep-tax-co-${id}`).value,
           buyDate:$(`prep-date-${id}`).value, linkedDayId:$(`prep-linked-day-${id}`).value,
           title:$(`prep-title-${id}`).value.trim()||'未命名購物項目', url:$(`prep-url-${id}`).value.trim(), note:$(`prep-note-${id}`).value.trim(),
           imgs:deepClone(tempPrepImgDrafts[id]||[]), qrs:deepClone(tempPrepQrDrafts[id]||[])
